@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1883" viewBox="0 0 800 1883" role="img">
+<title>xmpp-megabox: signup with a gate, step by step</title>
+<desc>The SIGNUP=gated signup as a board-game trail: nine squares from join.chat.example.com to a chat account, with the hazards that stop or slow a visitor. Authentik runs squares 1 to 7; the chat server runs 8 and 9, so Authentik never learns the chat name. Sources: services/signup/signup.yaml, services/edge/nginx.conf.template, guide chapter 11.</desc>
+<defs>
+<marker id="arr-7A7368-14" markerWidth="14" markerHeight="11.2" refX="13" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L14,5.6 L0,11.2 Z" fill="#7A7368"/></marker>
+</defs>
+<!-- background -->
+<g id="background"><rect x="0" y="0" width="800" height="1883" fill="#F4EFE6"/></g>
+<!-- title block -->
+<g id="title">
+<circle cx="46" cy="46" r="20" fill="none" stroke="#DC241F" stroke-width="7" data-check="ignore"/>
+<rect x="33" y="41" width="26" height="10" fill="#DC241F" rx="2" data-check="ignore"/>
+<text x="82" y="32" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" font-weight="bold" letter-spacing="1"><tspan x="82" dy="0">XMPP-MEGABOX · GUIDE 11</tspan></text>
+<text x="82" y="66" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="30" fill="#1A1A1A" font-weight="bold"><tspan x="82" dy="0">SIGNUP WITH A GATE</tspan></text>
+<text x="24" y="106" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#4A4A4A"><tspan x="24" dy="0">Nine squares from the signup page to a chat account. Authentik never learns the chat</tspan><tspan x="24" dy="20">name.</tspan></text>
+</g>
+<!-- board: trail of squares -->
+<g id="map">
+<rect x="12" y="152" width="776" height="982" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="182" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" letter-spacing="1"><tspan x="28" dy="0">THE TRAIL</tspan></text>
+<rect x="28" y="200" width="16" height="16" fill="#ECE6F4" rx="3" stroke="#6950A1" stroke-width="2"/>
+<text x="52" y="213" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="52" dy="0">Squares 1-7: Authentik, on join.chat.example.com</tspan></text>
+<rect x="28" y="226" width="16" height="16" fill="#E3F1F8" rx="3" stroke="#00648C" stroke-width="2"/>
+<text x="52" y="239" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="52" dy="0">Squares 8-9: the chat server, on chat.example.com</tspan></text>
+<path d="M261,347 L288,347" fill="none" stroke="#7A7368" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-7A7368-14)"/>
+<path d="M512,347 L539,347" fill="none" stroke="#7A7368" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-7A7368-14)"/>
+<path d="M763,347 L768.5,347 Q774,347 774,352.5 L774,636.5 Q774,641 769.5,641 L765,641" fill="none" stroke="#7A7368" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-7A7368-14)"/>
+<path d="M539,641 L512,641" fill="none" stroke="#7A7368" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-7A7368-14)"/>
+<path d="M288,641 L261,641" fill="none" stroke="#7A7368" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-7A7368-14)"/>
+<path d="M37,641 L31.5,641 Q26,641 26,646.5 L26,930.5 Q26,935 30.5,935 L35,935" fill="none" stroke="#7A7368" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-7A7368-14)"/>
+<path d="M261,935 L288,935" fill="none" stroke="#7A7368" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-7A7368-14)"/>
+<path d="M512,935 L539,935" fill="none" stroke="#7A7368" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-7A7368-14)"/>
+<path d="M274.5,852 L274.5,1030" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<text x="274.5" y="844" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A" font-weight="bold" text-anchor="middle" letter-spacing="0.5"><tspan x="274.5" dy="0">HAND-OVER: INVITE LINK</tspan></text>
+<rect x="40" y="272" width="218" height="150" fill="#ECE6F4" rx="12" stroke="#6950A1" stroke-width="2"/>
+<circle cx="64" cy="298" r="15" fill="#6950A1" data-check="ignore"/>
+<text x="64" y="303" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" data-check="ignore"><tspan x="64" dy="0">1</tspan></text>
+<text x="88" y="303" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="88" dy="0">Open the page</tspan></text>
+<text x="52" y="334" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#1A1A1A"><tspan x="52" dy="0">join.chat.example.com</tspan></text>
+<text x="52" y="353" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="52" dy="0">Authentik's signup flow</tspan><tspan x="52" dy="17.5">starts.</tspan></text>
+<rect x="291" y="272" width="218" height="150" fill="#ECE6F4" rx="12" stroke="#6950A1" stroke-width="2"/>
+<circle cx="315" cy="298" r="15" fill="#6950A1" data-check="ignore"/>
+<text x="315" y="303" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" data-check="ignore"><tspan x="315" dy="0">2</tspan></text>
+<text x="339" y="303" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="339" dy="0">CAPTCHA</tspan></text>
+<text x="303" y="334" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="303" dy="0">Cloudflare Turnstile. Most</tspan><tspan x="303" dy="17.5">visitors see no puzzle;</tspan><tspan x="303" dy="17.5">some tick a box.</tspan></text>
+<rect x="542" y="272" width="218" height="150" fill="#ECE6F4" rx="12" stroke="#6950A1" stroke-width="2"/>
+<circle cx="566" cy="298" r="15" fill="#6950A1" data-check="ignore"/>
+<text x="566" y="303" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" data-check="ignore"><tspan x="566" dy="0">3</tspan></text>
+<text x="590" y="303" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="590" dy="0">Email address</tspan></text>
+<text x="554" y="334" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="554" dy="0">Typed once. One account</tspan><tspan x="554" dy="17.5">per email address.</tspan></text>
+<rect x="542" y="566" width="218" height="150" fill="#ECE6F4" rx="12" stroke="#6950A1" stroke-width="2"/>
+<circle cx="566" cy="592" r="15" fill="#6950A1" data-check="ignore"/>
+<text x="566" y="597" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" data-check="ignore"><tspan x="566" dy="0">4</tspan></text>
+<text x="590" y="597" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="590" dy="0">Signup record</tspan></text>
+<text x="554" y="628" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="554" dy="0">Authentik saves a user</tspan><tspan x="554" dy="17.5">whose username is the</tspan><tspan x="554" dy="17.5">email. It is not a chat</tspan><tspan x="554" dy="17.5">account.</tspan></text>
+<rect x="291" y="566" width="218" height="150" fill="#ECE6F4" rx="12" stroke="#6950A1" stroke-width="2"/>
+<circle cx="315" cy="592" r="15" fill="#6950A1" data-check="ignore"/>
+<text x="315" y="597" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" data-check="ignore"><tspan x="315" dy="0">5</tspan></text>
+<text x="339" y="597" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="339" dy="0">Link in an email</tspan></text>
+<text x="303" y="628" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="303" dy="0">Click it to confirm the</tspan><tspan x="303" dy="17.5">address. It works once, for</tspan><tspan x="303" dy="17.5">30 minutes.</tspan></text>
+<rect x="40" y="566" width="218" height="150" fill="#ECE6F4" rx="12" stroke="#6950A1" stroke-width="2"/>
+<circle cx="64" cy="592" r="15" fill="#6950A1" data-check="ignore"/>
+<text x="64" y="597" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" data-check="ignore"><tspan x="64" dy="0">6</tspan></text>
+<text x="88" y="597" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="88" dy="0">One-time codes</tspan></text>
+<text x="52" y="628" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="52" dy="0">Set up a code app (TOTP, 6</tspan><tspan x="52" dy="17.5">digits), the kind a bank</tspan><tspan x="52" dy="17.5">uses.</tspan></text>
+<rect x="40" y="860" width="218" height="150" fill="#ECE6F4" rx="12" stroke="#6950A1" stroke-width="2"/>
+<circle cx="64" cy="886" r="15" fill="#6950A1" data-check="ignore"/>
+<text x="64" y="891" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" data-check="ignore"><tspan x="64" dy="0">7</tspan></text>
+<text x="88" y="891" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="88" dy="0">One invite</tspan></text>
+<text x="52" y="922" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="52" dy="0">Authentik asks the chat</tspan><tspan x="52" dy="17.5">server for one invite, one</tspan><tspan x="52" dy="17.5">per email address.</tspan></text>
+<rect x="291" y="860" width="218" height="150" fill="#E3F1F8" rx="12" stroke="#00648C" stroke-width="2"/>
+<circle cx="315" cy="886" r="15" fill="#00648C" data-check="ignore"/>
+<text x="315" y="891" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" data-check="ignore"><tspan x="315" dy="0">8</tspan></text>
+<text x="339" y="891" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="339" dy="0">Name, password</tspan></text>
+<text x="303" y="922" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="303" dy="0">Picked on a page of the</tspan><tspan x="303" dy="17.5">chat server. Authentik</tspan><tspan x="303" dy="17.5">never sees them.</tspan></text>
+<rect x="542" y="860" width="218" height="150" fill="#E3F1F8" rx="12" stroke="#00782A" stroke-width="4"/>
+<circle cx="566" cy="886" r="15" fill="#00782A" data-check="ignore"/>
+<text x="566" y="891" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" data-check="ignore"><tspan x="566" dy="0">9</tspan></text>
+<text x="590" y="891" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="590" dy="0">Web chat opens</tspan></text>
+<text x="554" y="922" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="554" dy="0">Log in with that name; any</tspan><tspan x="554" dy="17.5">app works from now on.</tspan><tspan x="554" dy="17.5">Without the web profile, a</tspan><tspan x="554" dy="17.5">page confirms the</tspan><tspan x="554" dy="17.5">account.</tspan></text>
+<text x="40" y="262" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#00782A" font-weight="bold" letter-spacing="1"><tspan x="40" dy="0">START</tspan></text>
+<text x="651" y="1036" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#00782A" font-weight="bold" text-anchor="middle" letter-spacing="1"><tspan x="651" dy="0">FINISH</tspan></text>
+<rect x="42" y="438" width="214" height="85" fill="#FFF4E6" rx="8" stroke="#EE7C0E" stroke-width="1.5"/>
+<path d="M61,449 L71.4,467 L50.6,467 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M61,455.3 L61,461.1" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="61" cy="463.9" r="1.3" fill="#FFFFFF" data-check="ignore"/>
+<text x="80" y="458" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7A3E00"><tspan x="80" dy="0">Over 20 requests a</tspan><tspan x="80" dy="16.2">minute (after 40 at</tspan><tspan x="80" dy="16.2">once): 429. Wait a</tspan><tspan x="80" dy="16.2">minute, then reload.</tspan></text>
+<rect x="544" y="438" width="214" height="68.8" fill="#FFF4E6" rx="8" stroke="#EE7C0E" stroke-width="1.5"/>
+<path d="M563,449 L573.4,467 L552.6,467 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M563,455.3 L563,461.1" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="563" cy="463.9" r="1.3" fill="#FFFFFF" data-check="ignore"/>
+<text x="582" y="458" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7A3E00"><tspan x="582" dy="0">Used before: "This email</tspan><tspan x="582" dy="16.2">address has already</tspan><tspan x="582" dy="16.2">signed up."</tspan></text>
+<rect x="293" y="732" width="214" height="68.8" fill="#FFF4E6" rx="8" stroke="#EE7C0E" stroke-width="1.5"/>
+<path d="M312,743 L322.4,761 L301.6,761 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M312,749.3 L312,755.1" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="312" cy="757.9" r="1.3" fill="#FFFFFF" data-check="ignore"/>
+<text x="331" y="752" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7A3E00"><tspan x="331" dy="0">Send Email again: at</tspan><tspan x="331" dy="16.2">most 5 more per address</tspan><tspan x="331" dy="16.2">in 5 minutes.</tspan></text>
+<rect x="42" y="1026" width="214" height="85" fill="#FFF4E6" rx="8" stroke="#EE7C0E" stroke-width="1.5"/>
+<path d="M61,1037 L71.4,1055 L50.6,1055 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M61,1043.3 L61,1049.1" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="61" cy="1051.9" r="1.3" fill="#FFFFFF" data-check="ignore"/>
+<text x="80" y="1046" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7A3E00"><tspan x="80" dy="0">"No invite for this</tspan><tspan x="80" dy="16.2">signup": it already got</tspan><tspan x="80" dy="16.2">one, or the server could</tspan><tspan x="80" dy="16.2">not make one.</tspan></text>
+</g>
+<!-- panels -->
+<g id="panels">
+<rect x="12" y="1150" width="776" height="168" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1180" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">01 WHAT EACH SIDE KEEPS</tspan></text>
+<path d="M28,1189 L772,1189" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="1207.8" r="3.5" fill="#6950A1" data-check="ignore"/>
+<text x="44" y="1212" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Authentik: one user per email that passed the checks. A signup record, not a chat account.</tspan></text>
+<circle cx="32" cy="1231.3" r="3.5" fill="#6950A1" data-check="ignore"/>
+<text x="44" y="1235.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Chat server: the chat name and password. Authentik sends it no email address.</tspan></text>
+<circle cx="32" cy="1254.8" r="3.5" fill="#6950A1" data-check="ignore"/>
+<text x="44" y="1259" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Delete the Authentik user: the chat account stays, and the email can sign up again.</tspan></text>
+<circle cx="32" cy="1278.3" r="3.5" fill="#6950A1" data-check="ignore"/>
+<text x="44" y="1282.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Delete the chat account: the Authentik user stays, so the email cannot sign up again.</tspan></text>
+<rect x="12" y="1332" width="776" height="265" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1362" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">02 LIMITS</tspan></text>
+<path d="M28,1371 L772,1371" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="28" y="1394" width="744" height="30" fill="#E8E1D4" data-check="ignore"/>
+<text x="35" y="1412.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="35" dy="0">What</tspan></text>
+<text x="295" y="1412.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="295" dy="0">Limit</tspan></text>
+<path d="M28,1424 L772,1424" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1442.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">Link in the email</tspan></text>
+<text x="295" y="1442.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="295" dy="0">works once, for 30 minutes</tspan></text>
+<path d="M28,1454 L772,1454" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1472.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">Invite behind it</tspan></text>
+<text x="295" y="1472.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="295" dy="0">1 week</tspan></text>
+<path d="M28,1484 L772,1484" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1502.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">Send Email again</tspan></text>
+<text x="295" y="1502.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="295" dy="0">5 more per address in any 5 minutes</tspan></text>
+<path d="M28,1514 L772,1514" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1532.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">Requests to the page</tspan></text>
+<text x="295" y="1532.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="295" dy="0">20 a minute after a burst of 40, then 429</tspan></text>
+<path d="M28,1544 L772,1544" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1562.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">Accounts per email</tspan></text>
+<text x="295" y="1562.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="295" dy="0">1</tspan></text>
+<path d="M28,1574 L772,1574" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="12" y="1611" width="776" height="168" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1641" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">03 AFTER THE FINISH</tspan></text>
+<path d="M28,1650 L772,1650" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="1668.8" r="3.5" fill="#0098D4" data-check="ignore"/>
+<text x="44" y="1673" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">The account joins no circle: no contacts and no group chat yet.</tspan></text>
+<circle cx="32" cy="1692.3" r="3.5" fill="#0098D4" data-check="ignore"/>
+<text x="44" y="1696.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Add it to one: ./admin.sh, Circles, "Add an account to a circle".</tspan></text>
+<circle cx="32" cy="1715.8" r="3.5" fill="#0098D4" data-check="ignore"/>
+<text x="44" y="1720" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Authentik's admin pages: SSH tunnel to port 9000 (this chapter).</tspan></text>
+<circle cx="32" cy="1739.3" r="3.5" fill="#0098D4" data-check="ignore"/>
+<text x="44" y="1743.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Page off: SIGNUP=invite or SIGNUP=closed, then make deploy.</tspan></text>
+</g>
+<!-- key -->
+<g id="key">
+<text x="16" y="1812" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="16" dy="0">KEY</tspan></text>
+<path d="M66,1807 L106,1807" fill="none" stroke="#7A7368" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-7A7368-14)"/>
+<text x="116" y="1812" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="116" dy="0">next square</tspan></text>
+<path d="M233.7,1798 L244.2,1816 L223.3,1816 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M233.7,1804.3 L233.7,1810.1" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="233.7" cy="1812.9" r="1.3" fill="#FFFFFF" data-check="ignore"/>
+<text x="253.7" y="1812" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="253.7" dy="0">hazard: stops or slows the visitor</tspan></text>
+<path d="M513.2379999999999,1795.0 L513.2379999999999,1819.0" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<text x="527.2" y="1812" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="527.2" dy="0">hand-over to the chat server</tspan></text>
+</g>
+<!-- footer -->
+<g id="footer">
+<text x="16" y="1845" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="16" dy="0">Sources: services/signup/signup.yaml (step order), services/edge/nginx.conf.template (429 limit), guide chapter 11.</tspan></text>
+</g>
+</svg>

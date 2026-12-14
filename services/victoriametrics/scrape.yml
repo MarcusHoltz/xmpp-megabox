@@ -1,0 +1,25 @@
+# OBSERVABILITY=full. Prometheus scrape_config syntax (-promscrape.config).
+# Targets are compose service names; none of these ports is published.
+# A target that stops answering shows as up == 0 (Pipeline dashboard).
+global:
+  scrape_interval: 30s
+
+scrape_configs:
+  - job_name: victoriametrics
+    static_configs:
+      - targets: ["localhost:8428"]
+
+  - job_name: victorialogs
+    static_configs:
+      - targets: ["victorialogs:9428"]
+
+  # Lines in and out, retries, drops.
+  - job_name: fluent-bit
+    metrics_path: /api/v2/metrics/prometheus
+    static_configs:
+      - targets: ["fluent-bit:2020"]
+
+  # mod_http_openmetrics; Prosody answers only the metrics network.
+  - job_name: prosody
+    static_configs:
+      - targets: ["prosody:5280"]

@@ -1,0 +1,209 @@
+version: 1
+metadata:
+  labels:
+    blueprints.goauthentik.io/instantiate: "false"
+  name: xmpp-megabox signup
+entries:
+  - identifiers:
+      slug: signup
+    id: flow
+    model: authentik_flows.flow
+    attrs:
+      name: Signup
+      title: !Format ["Sign up for chat on %s", !Env DOMAIN]
+      designation: enrollment
+      authentication: require_unauthenticated
+
+  - identifiers:
+      name: signup-captcha
+    id: captcha
+    model: authentik_stages_captcha.captchastage
+    attrs:
+      public_key: !Env TURNSTILE_SITEKEY
+      private_key: !Env TURNSTILE_SECRET
+      js_url: https://challenges.cloudflare.com/turnstile/v0/api.js
+      api_url: https://challenges.cloudflare.com/turnstile/v0/siteverify
+      interactive: true
+
+  - identifiers:
+      name: signup-field-email
+    id: field-email
+    model: authentik_stages_prompt.prompt
+    attrs:
+      field_key: email
+      label: Email
+      type: email
+      required: true
+      placeholder: you@example.com
+      placeholder_expression: false
+      order: 0
+
+  - identifiers:
+      name: signup-email-unused
+    id: email-unused
+    model: authentik_policies_expression.expressionpolicy
+    attrs:
+      expression: |
+        email = request.context["prompt_data"]["email"].strip().lower()
+        user = ak_user_by(username=email)
+        if user and user.attributes.get("xmpp_invite_issued"):
+            ak_message("This email address has already signed up.")
+            return False
+        if user:
+            user.delete()
+        return True
+
+  - identifiers:
+      name: signup-prompt-email
+    id: prompt-email
+    model: authentik_stages_prompt.promptstage
+    attrs:
+      fields:
+        - !KeyOf field-email
+      validation_policies:
+        - !KeyOf email-unused
+
+  - identifiers:
+      name: signup-username-from-email
+    id: username-from-email
+    model: authentik_policies_expression.expressionpolicy
+    attrs:
+      expression: |
+        data = context["flow_plan"].context["prompt_data"]
+        data["username"] = data["email"].strip().lower()
+        return True
+
+  - identifiers:
+      name: signup-user-write
+    id: user-write
+    model: authentik_stages_user_write.userwritestage
+    attrs:
+      create_users_as_inactive: true
+      user_creation_mode: always_create
+
+  - identifiers:
+      name: signup-email-verification
+    id: email-verification
+    model: authentik_stages_email.emailstage
+    attrs:
+      use_global_settings: true
+      template: email/account_confirmation.html
+      activate_user_on_success: true
+      subject: !Format ["Confirm your email for chat on %s", !Env DOMAIN]
+
+  - identifiers:
+      name: signup-totp
+    id: totp
+    model: authentik_stages_authenticator_totp.authenticatortotpstage
+    attrs:
+      digits: 6
+
+  - identifiers:
+      name: signup-invite
+    id: invite
+    model: authentik_policies_expression.expressionpolicy
+    attrs:
+      expression: !Format
+        - |
+          plan = context["flow_plan"].context
+          if plan.get("redirect_stage_target"):
+              return True
+          user = ak_user_by(pk=request.user.pk)
+          if not user or user.attributes.get("xmpp_invite_issued"):
+              return False
+          with open("/signup-secrets/invites_api_key") as f:
+              key = f.read().strip()
+          r = requests.get(
+              "http://%s.prosody:5280/invites_api?source=authentik",
+              headers={"Authorization": "Bearer " + key},
+              allow_redirects=False,
+              timeout=10,
+          )
+          location = r.headers.get("Location")
+          if r.status_code != 201 or not location:
+              ak_logger.warning("invites_api failed", status=r.status_code)
+              return False
+          # Straight to the name and password form, then Converse.js;
+          # skips the invite page and its app list.
+          base, sep, token = location.partition("/invites_page?")
+          if not sep or not token:
+              ak_logger.warning("invites_api: unexpected Location", location=location)
+              return False
+          user.attributes["xmpp_invite_issued"] = True
+          user.save(update_fields=["attributes"])
+          plan["redirect_stage_target"] = base + "/register?t=" + token + "&c=converse-js"
+          return True
+        - !Env DOMAIN
+
+  - identifiers:
+      name: signup-redirect
+    id: redirect
+    model: authentik_stages_redirect.redirectstage
+    attrs:
+      mode: static
+      target_static: !Format ["https://%s/", !Env DOMAIN]
+      keep_context: true
+
+  - identifiers:
+      name: signup-no-invite
+    id: no-invite
+    model: authentik_stages_deny.denystage
+    attrs:
+      deny_message: >-
+        No invite for this signup: it already got one, or the chat server
+        could not make one. Ask the server's admin.
+
+  - identifiers:
+      target: !KeyOf flow
+      stage: !KeyOf captcha
+      order: 10
+    model: authentik_flows.flowstagebinding
+  - identifiers:
+      target: !KeyOf flow
+      stage: !KeyOf prompt-email
+      order: 20
+    model: authentik_flows.flowstagebinding
+  - identifiers:
+      target: !KeyOf flow
+      stage: !KeyOf user-write
+      order: 30
+    id: bind-user-write
+    model: authentik_flows.flowstagebinding
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+  - identifiers:
+      target: !KeyOf flow
+      stage: !KeyOf email-verification
+      order: 40
+    model: authentik_flows.flowstagebinding
+  - identifiers:
+      target: !KeyOf flow
+      stage: !KeyOf totp
+      order: 50
+    model: authentik_flows.flowstagebinding
+  - identifiers:
+      target: !KeyOf flow
+      stage: !KeyOf redirect
+      order: 60
+    id: bind-redirect
+    model: authentik_flows.flowstagebinding
+    attrs:
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+  - identifiers:
+      target: !KeyOf flow
+      stage: !KeyOf no-invite
+      order: 70
+    model: authentik_flows.flowstagebinding
+
+  - identifiers:
+      policy: !KeyOf username-from-email
+      target: !KeyOf bind-user-write
+      order: 0
+    model: authentik_policies.policybinding
+  - identifiers:
+      policy: !KeyOf invite
+      target: !KeyOf bind-redirect
+      order: 0
+    model: authentik_policies.policybinding

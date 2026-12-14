@@ -1,0 +1,26 @@
+services:
+  build:
+    image: squidfunk/mkdocs-material:9.8.2
+    profiles: [build]
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ../..:/docs
+    command: ["build", "--strict", "--config-file", "docs/website/mkdocs.yml"]
+  serve:
+    image: squidfunk/mkdocs-material:9.8.2
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ../..:/docs
+    ports:
+      - "127.0.0.1:8018:8000"
+    command: ["serve", "--dev-addr=0.0.0.0:8000", "--config-file", "docs/website/mkdocs.yml"]
+  static:
+    image: squidfunk/mkdocs-material:9.8.2
+    profiles: [static]
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ../..:/docs:ro
+    ports:
+      - "127.0.0.1:8018:8000"
+    entrypoint: ["python", "-m", "http.server"]
+    command: ["--directory", "/docs/site", "8000"]

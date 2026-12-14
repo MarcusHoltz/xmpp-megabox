@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1388" viewBox="0 0 800 1388" role="img">
+<title>xmpp-megabox: what the server does on its own</title>
+<desc>A timetable of the server's scheduled jobs in UTC (country list, blocklist, DB-IP files, WUD image updates, the 10:00 reboot) and which images update themselves, are rebuilt, or are pinned. Sources: deploy/ansible/site.yml, compose.yaml, services/prosody/renew.sh, guide chapters 7, 16, 18.</desc>
+<defs>
+</defs>
+<!-- background -->
+<g id="background"><rect x="0" y="0" width="800" height="1388" fill="#F4EFE6"/></g>
+<!-- title block -->
+<g id="title">
+<circle cx="46" cy="46" r="20" fill="none" stroke="#DC241F" stroke-width="7" data-check="ignore"/>
+<rect x="33" y="41" width="26" height="10" fill="#DC241F" rx="2" data-check="ignore"/>
+<text x="82" y="32" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" font-weight="bold" letter-spacing="1"><tspan x="82" dy="0">XMPP-MEGABOX · GUIDE 18</tspan></text>
+<text x="82" y="66" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="30" fill="#1A1A1A" font-weight="bold"><tspan x="82" dy="0">THE SERVER'S TIMETABLE</tspan></text>
+<text x="24" y="106" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#4A4A4A"><tspan x="24" dy="0">Every time is UTC. Chat is gone only twice: about 2 seconds per updated service, and</tspan><tspan x="24" dy="20">about 30 seconds for a reboot.</tspan></text>
+</g>
+<!-- timetable line -->
+<g id="map">
+<rect x="12" y="152" width="776" height="489.2" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="182" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" letter-spacing="1"><tspan x="28" dy="0">EVERY DAY, TOP TO BOTTOM</tspan></text>
+<text x="772" y="182" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" font-weight="bold" text-anchor="end" letter-spacing="1"><tspan x="772" dy="0">NOT TO SCALE</tspan></text>
+<path d="M120,232 L120,581.2" fill="none" stroke="#7A7368" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="120" cy="232" r="10" fill="#FFFFFF" stroke="#A0A5A9" stroke-width="3.5"/>
+<text x="98" y="237" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#1A1A1A" font-weight="bold" text-anchor="end"><tspan x="98" dy="0">00:00</tspan></text>
+<text x="144" y="237" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="144" dy="0">Day starts</tspan></text>
+<circle cx="120" cy="280" r="10" fill="#FFFFFF" stroke="#00782A" stroke-width="3.5"/>
+<text x="98" y="285" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#1A1A1A" font-weight="bold" text-anchor="end"><tspan x="98" dy="0">02:47</tspan></text>
+<text x="144" y="285" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="144" dy="0">Country list refresh</tspan></text>
+<text x="144" y="305.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5F6366"><tspan x="144" dy="0">With GEO_COUNTRIES. A failed download keeps the last list.</tspan></text>
+<circle cx="120" cy="340.2" r="10" fill="#FFFFFF" stroke="#00782A" stroke-width="3.5"/>
+<text x="98" y="345.2" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#1A1A1A" font-weight="bold" text-anchor="end"><tspan x="98" dy="0">03:17</tspan></text>
+<text x="144" y="345.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="144" dy="0">Threat blocklist refresh</tspan></text>
+<text x="144" y="366" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5F6366"><tspan x="144" dy="0">With GEO_COUNTRIES, unless BLOCKLIST=off.</tspan></text>
+<circle cx="120" cy="400.5" r="10" fill="#FFFFFF" stroke="#00782A" stroke-width="3.5" stroke-dasharray="4 3"/>
+<text x="98" y="405.5" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#1A1A1A" font-weight="bold" text-anchor="end"><tspan x="98" dy="0">04:30</tspan></text>
+<text x="144" y="405.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="144" dy="0">DB-IP country files, on the 3rd of each month</tspan></text>
+<text x="144" y="426.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5F6366"><tspan x="144" dy="0">Used at OBSERVABILITY=full.</tspan></text>
+<circle cx="120" cy="460.8" r="10" fill="#FFFFFF" stroke="#EE7C0E" stroke-width="3.5"/>
+<text x="98" y="465.8" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#1A1A1A" font-weight="bold" text-anchor="end"><tspan x="98" dy="0">09:10</tspan></text>
+<text x="144" y="465.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="144" dy="0">WUD updates images</tspan></text>
+<text x="144" y="486.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5F6366"><tspan x="144" dy="0">Each service with a new image is recreated: down about 2 seconds.</tspan></text>
+<circle cx="120" cy="521" r="10" fill="#FFFFFF" stroke="#DC241F" stroke-width="3.5"/>
+<text x="98" y="526" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#1A1A1A" font-weight="bold" text-anchor="end"><tspan x="98" dy="0">10:00</tspan></text>
+<text x="144" y="526" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="144" dy="0">Reboot, only when an update needs one</tspan></text>
+<text x="144" y="546.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5F6366"><tspan x="144" dy="0">Chat is gone about 30 seconds; apps reconnect.</tspan></text>
+<circle cx="120" cy="581.2" r="10" fill="#FFFFFF" stroke="#A0A5A9" stroke-width="3.5"/>
+<text x="98" y="586.2" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#1A1A1A" font-weight="bold" text-anchor="end"><tspan x="98" dy="0">24:00</tspan></text>
+<text x="144" y="586.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="144" dy="0">Day ends</tspan></text>
+</g>
+<!-- panels -->
+<g id="panels">
+<rect x="12" y="659.2" width="776" height="199" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="689.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">01 NO FIXED TIME</tspan></text>
+<path d="M28,698.2 L772,698.2" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="717" r="3.5" fill="#A0A5A9" data-check="ignore"/>
+<text x="44" y="721.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Debian and Docker updates install every day (unattended-upgrades; Debian's timer picks the time).</tspan><tspan x="44" dy="17.5">A Docker update restarts every container.</tspan></text>
+<circle cx="32" cy="758" r="3.5" fill="#A0A5A9" data-check="ignore"/>
+<text x="44" y="762.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Country list watchdog: every hour, with GEO_COUNTRIES.</tspan></text>
+<circle cx="32" cy="781.5" r="3.5" fill="#A0A5A9" data-check="ignore"/>
+<text x="44" y="785.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Certificate: the certs service checks every 12 hours from its start; coturn picks up a new one within</tspan><tspan x="44" dy="17.5">a minute.</tspan></text>
+<circle cx="32" cy="822.5" r="3.5" fill="#A0A5A9" data-check="ignore"/>
+<text x="44" y="826.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">RETENTION (2 weeks unless set): files, message history and logs older than that are deleted.</tspan></text>
+<rect x="12" y="872.2" width="776" height="412" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="902.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">02 WHICH IMAGES UPDATE THEMSELVES</tspan></text>
+<path d="M28,911.2 L772,911.2" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="28" y="934.2" width="744" height="30" fill="#E8E1D4" data-check="ignore"/>
+<text x="35" y="952.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="35" dy="0">How it updates</tspan></text>
+<text x="235" y="952.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="235" dy="0">Images</tspan></text>
+<path d="M28,964.2 L772,964.2" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="982.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">Newest, by WUD</tspan><tspan x="35" dy="17.5">(latest tag)</tspan></text>
+<text x="235" y="982.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="235" dy="0">edge (nginx), Anubis, coturn, Movim, i2pd,</tspan><tspan x="235" dy="17.5">the gateways (Signal and WhatsApp: latest-arm64</tspan><tspan x="235" dy="17.5">or latest-amd64), matterbridge</tspan></text>
+<path d="M28,1029.2 L772,1029.2" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1047.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">Rebuilt by</tspan><tspan x="35" dy="17.5">make deploy</tspan></text>
+<text x="235" y="1047.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="235" dy="0">Prosody (with lego and Converse.js), Tor,</tspan><tspan x="235" dy="17.5">the IRC gateway</tspan></text>
+<path d="M28,1076.8 L772,1076.8" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1095" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">Patches only,</tspan><tspan x="35" dy="17.5">line pinned</tspan></text>
+<text x="235" y="1095" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="235" dy="0">PostgreSQL 16-alpine and 18-trixie,</tspan><tspan x="235" dy="17.5">Authentik 2026.11, Grafana 13.3</tspan></text>
+<path d="M28,1124.2 L772,1124.2" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1142.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">Pinned exactly,</tspan><tspan x="35" dy="17.5">WUD leaves alone</tspan></text>
+<text x="235" y="1142.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="235" dy="0">WUD 9.8.0, VictoriaLogs v1.55.0,</tspan><tspan x="235" dy="17.5">VictoriaMetrics v1.158.0, Fluent Bit 5.2.1,</tspan><tspan x="235" dy="17.5">Grafana plugins: victoriametrics-logs-</tspan><tspan x="235" dy="17.5">datasource 0.34.0, prometheus 13.3.2</tspan></text>
+<path d="M28,1206.8 L772,1206.8" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="1232.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5F6366"><tspan x="28" dy="0">Rule: anything facing the internet runs the newest release.</tspan></text>
+</g>
+<!-- key -->
+<g id="key">
+<text x="16" y="1317.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="16" dy="0">KEY</tspan></text>
+<circle cx="76" cy="1312.2" r="9" fill="#FFFFFF" stroke="#00782A" stroke-width="3.5"/>
+<text x="96" y="1317.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="96" dy="0">list or file refresh</tspan></text>
+<circle cx="249.4" cy="1312.2" r="9" fill="#FFFFFF" stroke="#00782A" stroke-width="3.5" stroke-dasharray="4 3"/>
+<text x="269.4" y="1317.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="269.4" dy="0">monthly</tspan></text>
+<circle cx="361" cy="1312.2" r="9" fill="#FFFFFF" stroke="#EE7C0E" stroke-width="3.5"/>
+<text x="381" y="1317.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="381" dy="0">service restart</tspan></text>
+<circle cx="516.6" cy="1312.2" r="9" fill="#FFFFFF" stroke="#DC241F" stroke-width="3.5"/>
+<text x="536.6" y="1317.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="536.6" dy="0">server restart</tspan></text>
+</g>
+<!-- footer -->
+<g id="footer">
+<text x="16" y="1350.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="16" dy="0">Sources: deploy/ansible/site.yml (timers, 10:00 reboot), compose.yaml (WUD 09:10, image tags),</tspan><tspan x="16" dy="16.2">services/prosody/renew.sh, guide chapters 7, 16, 18.</tspan></text>
+</g>
+</svg>

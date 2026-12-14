@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1980" viewBox="0 0 800 1980" role="img">
+<title>xmpp-megabox: everything through port 443</title>
+<desc>How the edge service splits port 443: it reads the protocol label (ALPN) first, then the name asked for (SNI), and hands each connection to Prosody, coturn, the certificate service or its own web server, which picks a service by name. Source: services/edge/nginx.conf.template, guide chapters 3, 7 and 13.</desc>
+<defs>
+</defs>
+<!-- background -->
+<g id="background"><rect x="0" y="0" width="800" height="1980" fill="#F4EFE6"/></g>
+<!-- title block -->
+<g id="title">
+<circle cx="46" cy="46" r="20" fill="none" stroke="#DC241F" stroke-width="7" data-check="ignore"/>
+<rect x="33" y="41" width="26" height="10" fill="#DC241F" rx="2" data-check="ignore"/>
+<text x="82" y="32" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" font-weight="bold" letter-spacing="1"><tspan x="82" dy="0">XMPP-MEGABOX · GUIDE 13</tspan></text>
+<text x="82" y="66" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="30" fill="#1A1A1A" font-weight="bold"><tspan x="82" dy="0">EVERYTHING THROUGH 443</tspan></text>
+<text x="24" y="106" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#4A4A4A"><tspan x="24" dy="0">The edge reads two labels before any encryption: the protocol (ALPN) first, then the</tspan><tspan x="24" dy="20">name (SNI).</tspan></text>
+</g>
+<!-- map: sources left, edge in the middle, services right -->
+<g id="map">
+<rect x="12" y="152" width="776" height="738" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="182" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" letter-spacing="1"><tspan x="28" dy="0">PORT 443</tspan></text>
+<text x="772" y="182" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" font-weight="bold" text-anchor="end" letter-spacing="1"><tspan x="772" dy="0">LEFT TO RIGHT →</tspan></text>
+<rect x="252" y="227" width="28" height="503" fill="#E6DFD1" data-check="ignore"/>
+<path d="M232,272 L560,272" fill="none" stroke="#0098D4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232,352 L560,352" fill="none" stroke="#00782A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232,432 L560,432" fill="none" stroke="#EE7C0E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232,512 L560,512" fill="none" stroke="#6950A1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232,592 L452,592" fill="none" stroke="#003688" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452,592 L560,592" fill="none" stroke="#003688" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452,658 L560,658" fill="none" stroke="#003688" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452,724 L560,724" fill="none" stroke="#003688" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452,790 L560,790" fill="none" stroke="#003688" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232,700 L240,700" fill="none" stroke="#A0A5A9" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M245,689 L245,711" fill="none" stroke="#DC241F" stroke-width="6" stroke-linecap="butt" stroke-linejoin="round"/>
+<circle cx="232" cy="272" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<circle cx="232" cy="352" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<circle cx="232" cy="432" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<circle cx="232" cy="512" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<circle cx="232" cy="592" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<circle cx="560" cy="272" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<circle cx="560" cy="352" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<circle cx="560" cy="432" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<circle cx="560" cy="512" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<circle cx="560" cy="592" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<circle cx="560" cy="658" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<circle cx="560" cy="724" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<circle cx="560" cy="790" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<circle cx="232" cy="700" r="9" fill="#FFFFFF" stroke="#A0A5A9" stroke-width="3.5"/>
+<rect x="303" y="261" width="22" height="342" fill="#FFFFFF" rx="11" stroke="#1A1A1A" stroke-width="3.5"/>
+<rect x="441" y="581" width="22" height="220" fill="#FFFFFF" rx="11" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="214" y="267.1" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" text-anchor="end"><tspan x="214" dy="0">Chat apps</tspan></text>
+<text x="214" y="284.6" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" text-anchor="end"><tspan x="214" dy="0">Conversations, Monal, Dino</tspan></text>
+<text x="336" y="261" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#00648C"><tspan x="336" dy="0">ALPN xmpp-client</tspan></text>
+<text x="578" y="267.1" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="578" dy="0">Prosody :5223</tspan></text>
+<text x="578" y="284.6" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="578" dy="0">app logins, Direct TLS</tspan></text>
+<text x="214" y="347.1" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" text-anchor="end"><tspan x="214" dy="0">Other XMPP servers</tspan></text>
+<text x="214" y="364.6" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" text-anchor="end"><tspan x="214" dy="0">federation</tspan></text>
+<text x="336" y="341" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#00782A"><tspan x="336" dy="0">ALPN xmpp-server</tspan></text>
+<text x="578" y="347.1" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="578" dy="0">Prosody :5270</tspan></text>
+<text x="578" y="364.6" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="578" dy="0">other servers, Direct TLS</tspan></text>
+<text x="214" y="418.4" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" text-anchor="end"><tspan x="214" dy="0">Calls on 443-only</tspan><tspan x="214" dy="17.5">networks</tspan></text>
+<text x="214" y="453.4" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" text-anchor="end"><tspan x="214" dy="0">no ALPN, name turns.</tspan></text>
+<text x="336" y="421" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#A85400"><tspan x="336" dy="0">no ALPN, turns.</tspan></text>
+<text x="578" y="427.1" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="578" dy="0">coturn :5349</tspan></text>
+<text x="578" y="444.6" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="578" dy="0">call relay, TURN over TLS</tspan></text>
+<text x="214" y="507.1" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" text-anchor="end"><tspan x="214" dy="0">Let's Encrypt</tspan></text>
+<text x="214" y="524.6" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" text-anchor="end"><tspan x="214" dy="0">from anywhere</tspan></text>
+<text x="336" y="501" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#6950A1"><tspan x="336" dy="0">ALPN acme-tls/1</tspan></text>
+<text x="578" y="507.1" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="578" dy="0">certs</tspan></text>
+<text x="578" y="524.6" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="578" dy="0">the certificate check</tspan></text>
+<text x="214" y="579" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" text-anchor="end"><tspan x="214" dy="0">Browsers</tspan></text>
+<text x="214" y="596.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" text-anchor="end"><tspan x="214" dy="0">web pages, web chat,</tspan><tspan x="214" dy="16.2">signup</tspan></text>
+<text x="336" y="581" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#003688"><tspan x="336" dy="0">other ALPN</tspan></text>
+<text x="578" y="578.4" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="578" dy="0">Anubis, then the front</tspan><tspan x="578" dy="17.5">page</tspan></text>
+<text x="578" y="613.4" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#5F6366"><tspan x="578" dy="0">chat.example.com/</tspan></text>
+<text x="578" y="645" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="578" dy="0">Prosody :5280</tspan></text>
+<text x="578" y="662.5" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#5F6366"><tspan x="578" dy="0">/web /invites_page</tspan><tspan x="578" dy="16.2">/file_share/</tspan></text>
+<text x="578" y="719.1" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="578" dy="0">Movim</tspan></text>
+<text x="578" y="736.6" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#5F6366"><tspan x="578" dy="0">social.chat.example.com</tspan></text>
+<text x="578" y="785.1" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="578" dy="0">Authentik :9000</tspan></text>
+<text x="578" y="802.6" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#5F6366"><tspan x="578" dy="0">join.chat.example.com</tspan></text>
+<text x="214" y="686.4" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5F6366" font-weight="bold" text-anchor="end"><tspan x="214" dy="0">Outside</tspan><tspan x="214" dy="17.5">GEO_COUNTRIES</tspan></text>
+<text x="214" y="721.4" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" text-anchor="end"><tspan x="214" dy="0">closed before encryption</tspan></text>
+<text x="314" y="198" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" text-anchor="middle"><tspan x="314" dy="0">EDGE :443</tspan></text>
+<text x="314" y="216" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" text-anchor="middle"><tspan x="314" dy="0">reads ALPN,</tspan><tspan x="314" dy="16.2">then the name</tspan></text>
+<text x="266" y="750" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" font-weight="bold" text-anchor="middle"><tspan x="266" dy="0">COUNTRY</tspan><tspan x="266" dy="16.2">GATE</tspan></text>
+<text x="432" y="652" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A" font-weight="bold" text-anchor="end"><tspan x="432" dy="0">WEB SERVER</tspan></text>
+<text x="432" y="670" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" text-anchor="end"><tspan x="432" dy="0">picks a</tspan><tspan x="432" dy="16.2">service</tspan><tspan x="432" dy="16.2">by name</tspan></text>
+<text x="28" y="868" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="28" dy="0">Let's Encrypt passes the gate from anywhere.</tspan></text>
+</g>
+<!-- panels -->
+<g id="panels">
+<rect x="12" y="908" width="776" height="282.5" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="938" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">01 ALPN DECIDES FIRST</tspan></text>
+<path d="M28,947 L772,947" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="28" y="970" width="744" height="30" fill="#E8E1D4" data-check="ignore"/>
+<text x="35" y="988.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="35" dy="0">ALPN the app sends</tspan></text>
+<text x="335" y="988.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="335" dy="0">Goes to</tspan></text>
+<path d="M28,1000 L772,1000" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1018.2" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">xmpp-client</tspan></text>
+<text x="335" y="1018.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">Prosody :5223</tspan></text>
+<path d="M28,1030 L772,1030" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1048.2" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">xmpp-server</tspan></text>
+<text x="335" y="1048.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">Prosody :5270</tspan></text>
+<path d="M28,1060 L772,1060" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1078.2" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">acme-tls/1</tspan></text>
+<text x="335" y="1078.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">certs (it skips the country gate)</tspan></text>
+<path d="M28,1090 L772,1090" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1108.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">none</tspan></text>
+<text x="335" y="1108.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">the name decides (02)</tspan></text>
+<path d="M28,1120 L772,1120" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1138.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">anything else</tspan></text>
+<text x="335" y="1138.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">the web server (03)</tspan></text>
+<path d="M28,1150 L772,1150" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="1174" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5F6366"><tspan x="28" dy="0">ALPN: a label the app sends before encryption starts. Most chat apps send one (chapter 3).</tspan></text>
+<rect x="12" y="1204.5" width="776" height="251" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1234.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">02 NO ALPN: THE NAME DECIDES</tspan></text>
+<path d="M28,1243.5 L772,1243.5" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="28" y="1266.5" width="744" height="30" fill="#E8E1D4" data-check="ignore"/>
+<text x="35" y="1284.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="35" dy="0">Name asked for (no ALPN)</tspan></text>
+<text x="335" y="1284.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="335" dy="0">Goes to</tspan></text>
+<path d="M28,1296.5 L772,1296.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1314.7" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">chat.example.com</tspan></text>
+<text x="335" y="1314.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">Prosody :5223</tspan></text>
+<path d="M28,1326.5 L772,1326.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1344.7" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">conference.chat.example.com</tspan></text>
+<text x="335" y="1344.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">Prosody :5270</tspan></text>
+<path d="M28,1356.5 L772,1356.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1374.7" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">turns.chat.example.com</tspan></text>
+<text x="335" y="1374.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">coturn :5349</tspan></text>
+<path d="M28,1386.5 L772,1386.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1404.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">any other name</tspan></text>
+<text x="335" y="1404.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">the web server (03)</tspan></text>
+<path d="M28,1416.5 L772,1416.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="1440.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5F6366"><tspan x="28" dy="0">No domain: an IP address sends no name, so apps without ALPN use port 5222 instead (chapter 3).</tspan></text>
+<rect x="12" y="1469.5" width="776" height="377" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1499.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">03 WEB SERVER: THE NAME PICKS</tspan></text>
+<path d="M28,1508.5 L772,1508.5" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="28" y="1531.5" width="744" height="30" fill="#E8E1D4" data-check="ignore"/>
+<text x="35" y="1549.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="35" dy="0">Name and path</tspan></text>
+<text x="335" y="1549.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="335" dy="0">Goes to</tspan></text>
+<path d="M28,1561.5 L772,1561.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1579.7" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">chat.example.com/</tspan></text>
+<text x="335" y="1579.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">Anubis bot check, then the front page</tspan></text>
+<path d="M28,1591.5 L772,1591.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1609.7" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">/web</tspan></text>
+<text x="335" y="1609.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">web chat, Converse.js (Prosody :5280)</tspan></text>
+<path d="M28,1621.5 L772,1621.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1639.7" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">/invites_page  /register</tspan></text>
+<text x="335" y="1639.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">invite pages (Prosody :5280)</tspan></text>
+<path d="M28,1651.5 L772,1651.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1669.7" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">/xmpp-websocket  /http-bind</tspan></text>
+<text x="335" y="1669.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">web chat connection (Prosody :5280)</tspan></text>
+<path d="M28,1681.5 L772,1681.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1699.7" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">/file_share/</tspan></text>
+<text x="335" y="1699.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">files (Prosody :5280)</tspan></text>
+<path d="M28,1711.5 L772,1711.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1729.7" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">upload.chat.example.com</tspan></text>
+<text x="335" y="1729.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">files at /file_share/ (Prosody :5280)</tspan></text>
+<path d="M28,1741.5 L772,1741.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1759.7" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">social.chat.example.com</tspan></text>
+<text x="335" y="1759.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">Movim</tspan></text>
+<path d="M28,1771.5 L772,1771.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="1789.7" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#1A1A1A"><tspan x="35" dy="0">join.chat.example.com</tspan></text>
+<text x="335" y="1789.7" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="335" dy="0">Authentik :9000, the signup page</tspan></text>
+<path d="M28,1801.5 L772,1801.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="1825.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5F6366"><tspan x="28" dy="0">join.: 20 requests a minute per address after a burst of 40, then 429.</tspan></text>
+</g>
+<!-- key -->
+<g id="key">
+<text x="16" y="1879.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="16" dy="0">KEY</tspan></text>
+<path d="M66,1874.5 L100,1874.5" fill="none" stroke="#0098D4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="1879.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="110" dy="0">chat apps</tspan></text>
+<path d="M202.8,1874.5 L236.8,1874.5" fill="none" stroke="#00782A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="246.8" y="1879.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="246.8" dy="0">other servers</tspan></text>
+<path d="M364.1,1874.5 L398.1,1874.5" fill="none" stroke="#EE7C0E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="408.1" y="1879.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="408.1" dy="0">calls</tspan></text>
+<path d="M463.5,1874.5 L497.5,1874.5" fill="none" stroke="#6950A1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="507.5" y="1879.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="507.5" dy="0">certificate</tspan></text>
+<path d="M602.1,1874.5 L636.1,1874.5" fill="none" stroke="#003688" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="646.1" y="1879.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="646.1" dy="0">web</tspan></text>
+<path d="M66,1904.5 L100,1904.5" fill="none" stroke="#A0A5A9" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M106,1895.5 L106,1913.5" fill="none" stroke="#DC241F" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="120" y="1909.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="120" dy="0">closed</tspan></text>
+<circle cx="198" cy="1904.5" r="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
+<text x="217" y="1909.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="217" dy="0">station</tspan></text>
+<rect x="290.1" y="1893.5" width="16" height="22" fill="#FFFFFF" rx="8" stroke="#1A1A1A" stroke-width="3"/>
+<text x="317.1" y="1909.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="317.1" dy="0">a choice is made here</tspan></text>
+</g>
+<!-- footer -->
+<g id="footer">
+<text x="16" y="1942.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="16" dy="0">Source: services/edge/nginx.conf.template; guide chapters 3, 7, 13. Not shown: the edge's internal hops.</tspan></text>
+</g>
+</svg>

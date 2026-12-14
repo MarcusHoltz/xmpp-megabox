@@ -1,0 +1,5 @@
+#!/bin/sh
+case ${OBSERVABILITY:-off} in
+slim|full) export EDGE_HTTP_LOG='/dev/stdout vcombined' EDGE_STREAM_LOG='/dev/stdout stream if=$stream_log' ;;
+*) export EDGE_HTTP_LOG=off EDGE_STREAM_LOG=off ;;
+esac

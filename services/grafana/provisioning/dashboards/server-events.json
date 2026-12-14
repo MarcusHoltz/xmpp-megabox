@@ -1,0 +1,643 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "description": "Errors and warnings from every program and container on the server (host journal), by service.",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "refresh": "",
+  "schemaVersion": 39,
+  "tags": [
+    "server",
+    "victorialogs"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Server events",
+  "uid": "server-events",
+  "version": 1,
+  "panels": [
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "stat",
+      "title": "Errors",
+      "description": "Error lines. Host programs by journal priority; container lines by the words in them (Docker files every stderr line at priority 3).",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND ((NOT CONTAINER_NAME:* AND PRIORITY:<=3) OR (CONTAINER_NAME:* AND (i(error) OR i(fatal) OR i(panic) OR i(critical) OR i(emerg)))) | stats count() as errors"
+        }
+      ],
+      "id": 1,
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "stat",
+      "title": "Warnings",
+      "description": "Warning lines. Host programs by journal priority; container lines by the words in them (Docker files every stderr line at priority 3).",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND ((NOT CONTAINER_NAME:* AND PRIORITY:4) OR (CONTAINER_NAME:* AND (i(warn) OR i(warning)))) | stats count() as warnings"
+        }
+      ],
+      "id": 2,
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "stat",
+      "title": "Lines",
+      "description": "Every journal line.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" | stats count() as lines"
+        }
+      ],
+      "id": 3,
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "stat",
+      "title": "Seconds since the last line",
+      "description": "Above a few minutes: Fluent Bit or VictoriaLogs stopped (see Pipeline).",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" | stats max(_time) as newest | math round((now() - newest) / 1e9) as age_s | fields age_s"
+        }
+      ],
+      "id": 4,
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "timeseries",
+      "title": "Errors per hour, by service",
+      "description": "Error lines. Host programs by journal priority; container lines by the words in them (Docker files every stderr line at priority 3).",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 40,
+            "lineWidth": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "statsRange",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND ((NOT CONTAINER_NAME:* AND PRIORITY:<=3) OR (CONTAINER_NAME:* AND (i(error) OR i(fatal) OR i(panic) OR i(critical) OR i(emerg)))) | stats by (_time:1h, service) count() as errors",
+          "legendFormat": "{{service}}"
+        }
+      ],
+      "id": 5,
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 5
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "timeseries",
+      "title": "Warnings per hour, by service",
+      "description": "Warning lines. Host programs by journal priority; container lines by the words in them (Docker files every stderr line at priority 3).",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 40,
+            "lineWidth": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "statsRange",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND ((NOT CONTAINER_NAME:* AND PRIORITY:4) OR (CONTAINER_NAME:* AND (i(warn) OR i(warning)))) | stats by (_time:1h, service) count() as warnings",
+          "legendFormat": "{{service}}"
+        }
+      ],
+      "id": 6,
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 5
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "table",
+      "title": "Most frequent errors, grouped by message",
+      "description": "Numbers folded, so one message with different counters is one row.",
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND ((NOT CONTAINER_NAME:* AND PRIORITY:<=3) OR (CONTAINER_NAME:* AND (i(error) OR i(fatal) OR i(panic) OR i(critical) OR i(emerg)))) | collapse_nums prettify | stats by (service, _msg) count() as lines | sort by (lines desc) | limit 25"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "service": 0,
+              "_msg": 1,
+              "lines": 2
+            },
+            "renameByName": {
+              "_msg": "message"
+            }
+          }
+        }
+      ],
+      "id": 7,
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 14
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "table",
+      "title": "Most frequent warnings, grouped by message",
+      "description": "Numbers folded, as above.",
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND ((NOT CONTAINER_NAME:* AND PRIORITY:4) OR (CONTAINER_NAME:* AND (i(warn) OR i(warning)))) | collapse_nums prettify | stats by (service, _msg) count() as lines | sort by (lines desc) | limit 25"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "service": 0,
+              "_msg": 1,
+              "lines": 2
+            },
+            "renameByName": {
+              "_msg": "message"
+            }
+          }
+        }
+      ],
+      "id": 8,
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 23
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "table",
+      "title": "Noisiest services",
+      "description": "Lines per service.",
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" | stats by (service) count() as lines | sort by (lines desc) | limit 25"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "service": 0,
+              "lines": 1
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "id": 9,
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 0,
+        "y": 32
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "timeseries",
+      "title": "Lines per hour, by service",
+      "description": "Every journal line.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 40,
+            "lineWidth": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "statsRange",
+          "editorMode": "code",
+          "expr": "area:\"journal\" | stats by (_time:1h, service) count() as lines",
+          "legendFormat": "{{service}}"
+        }
+      ],
+      "id": 10,
+      "gridPos": {
+        "h": 9,
+        "w": 16,
+        "x": 8,
+        "y": 32
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "logs",
+      "title": "Errors, newest first",
+      "description": "Error lines. Host programs by journal priority; container lines by the words in them (Docker files every stderr line at priority 3).",
+      "options": {
+        "showTime": true,
+        "showLabels": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending",
+        "enableLogDetails": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "instant",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND ((NOT CONTAINER_NAME:* AND PRIORITY:<=3) OR (CONTAINER_NAME:* AND (i(error) OR i(fatal) OR i(panic) OR i(critical) OR i(emerg))))"
+        }
+      ],
+      "id": 11,
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 41
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "logs",
+      "title": "Warnings, newest first",
+      "description": "Warning lines. Host programs by journal priority; container lines by the words in them (Docker files every stderr line at priority 3).",
+      "options": {
+        "showTime": true,
+        "showLabels": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending",
+        "enableLogDetails": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "instant",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND ((NOT CONTAINER_NAME:* AND PRIORITY:4) OR (CONTAINER_NAME:* AND (i(warn) OR i(warning))))"
+        }
+      ],
+      "id": 12,
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 51
+      }
+    }
+  ]
+}

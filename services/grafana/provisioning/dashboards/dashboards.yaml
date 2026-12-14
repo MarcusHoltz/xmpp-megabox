@@ -1,0 +1,9 @@
+# OBSERVABILITY=full. One provider, every JSON file in this folder.
+apiVersion: 1
+
+providers:
+  - name: xmpp-megabox
+    folder: xmpp-megabox
+    type: file
+    options:
+      path: /etc/grafana/provisioning/dashboards

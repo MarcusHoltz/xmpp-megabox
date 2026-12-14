@@ -1,0 +1,549 @@
+services:
+  prosody:
+    build: {context: services/prosody, pull: true, no_cache: true}
+    image: xmpp-megabox/prosody:local
+    labels: [wud.watch=false]
+    user: prosody
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN missing in .env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?ADMIN_EMAIL missing in .env}
+      ADMINS: ${ADMINS:-}
+      SERVER_IP: ${SERVER_IP:-}
+      SIGNUP: ${SIGNUP:-open}
+      USER_INVITES: ${USER_INVITES:-off}
+      FEDERATION: ${FEDERATION:-on}
+      RETENTION: ${RETENTION:-2w}
+      OBSERVABILITY: ${OBSERVABILITY:-off}
+      UPLOAD_MAX_MB: ${UPLOAD_MAX_MB:-100}
+      UPLOAD_TOTAL_GB: ${UPLOAD_TOTAL_GB:-50}
+      PROFILES: ${PROFILES-calls,web,social}
+      BRIDGES: ${BRIDGES:-}
+      WELCOME_MESSAGE: ${WELCOME_MESSAGE:-}
+      CONFIG_SHA256: ${CONFIG_SHA256:-}
+    ports:
+      - "5222:5222"
+      - "5269:5269"
+    networks:
+      default:
+        aliases: ["${DOMAIN}.prosody"]
+      onion:
+        ipv4_address: ${ONION_NET:-10.254.254}.2
+      metrics:
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail -s --max-time 5 -o /dev/null localhost:5280/health"]
+      timeout: 5s
+    volumes:
+      - ./services/prosody/prosody.cfg.lua:/etc/prosody/prosody.cfg.lua:ro
+      - ./data/prosody-data:/var/lib/prosody
+      - ./data/prosody-certs:/etc/prosody/certs
+      - ./data/turn-secret:/turn-secret:ro
+      - ./data/bridge-secrets:/bridge-secrets:ro
+
+  certs:
+    build: {context: services/prosody, pull: true, no_cache: true}
+    image: xmpp-megabox/prosody:local
+    labels: [wud.watch=false]
+    user: root
+    restart: unless-stopped
+    command: ["renew.sh", "loop"]
+    networks:
+      default:
+        aliases: ["${DOMAIN}.certs"]
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN missing in .env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?ADMIN_EMAIL missing in .env}
+      LEGO_PATH: /data
+      LEGO_EMAIL: ${ADMIN_EMAIL}
+      LEGO_ACCOUNT_ID: xmpp-megabox
+      SIGNUP: ${SIGNUP:-open}
+      CERT_PROFILES: ${PROFILES-calls,web,social}
+      LEGO_ACCEPT_TOS: "true"
+      LEGO_TLS: "true"
+      CERTS: ${CERTS:-}
+    env_file:
+      - path: certs.env
+        required: false
+    volumes:
+      - ./services/prosody/prosody.cfg.lua:/etc/prosody/prosody.cfg.lua:ro
+      - ./data/lego:/data
+      - ./data/prosody-certs:/etc/prosody/certs
+      - ./data/prosody-data:/var/lib/prosody
+      - ./data/turn-certs:/turn-certs
+      - ./data/turn-secret:/turn-secret
+      - ./data/bridge-secrets:/bridge-secrets
+
+  edge:
+    image: nginx:latest
+    labels: ["wud.watch.digest=true"]
+    restart: unless-stopped
+    ports:
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN missing in .env}
+      UPLOAD_MAX_MB: ${UPLOAD_MAX_MB:-100}
+      TURN_PRIVATE_IP: ${TURN_PRIVATE_IP:-}
+      OBSERVABILITY: ${OBSERVABILITY:-off}
+      NGINX_ENVSUBST_FILTER: ^(DOMAIN|UPLOAD_MAX_BYTES|TURN_PRIVATE_IP|EDGE_HTTP_LOG|EDGE_STREAM_LOG)$$
+      NGINX_ENVSUBST_OUTPUT_DIR: /etc/nginx
+      EDGE_SHA256: ${EDGE_SHA256:-}
+    volumes:
+      - ./services/edge/nginx.conf.template:/etc/nginx/templates/nginx.conf.template:ro
+      - ./services/edge/15-upload.envsh:/docker-entrypoint.d/15-upload.envsh:ro
+      - ./services/edge/16-obs.envsh:/docker-entrypoint.d/16-obs.envsh:ro
+      - ./services/edge/40-cert-watch.sh:/docker-entrypoint.d/40-cert-watch.sh:ro
+      - ./services/edge/www:/etc/nginx/www:ro
+      - ./services/edge/anubis-img:/etc/nginx/anubis-img:ro
+      - ./data/lego:/lego:ro
+      - /var/lib/xmpp-geo/current:/etc/nginx/geo:ro
+
+  anubis:
+    image: ghcr.io/techarohq/anubis:latest
+    labels: ["wud.watch.digest=true"]
+    restart: unless-stopped
+    environment:
+      BIND: ":8923"
+      TARGET: http://edge:8081
+      ED25519_PRIVATE_KEY_HEX_FILE: /anubis-secret/key
+      REDIRECT_DOMAINS: ${DOMAIN:?DOMAIN missing in .env}
+      POLICY_FNAME: /policy/botPolicy.yaml
+      ANUBIS_SHA256: ${ANUBIS_SHA256:-}
+    networks:
+      default:
+        aliases: ["${DOMAIN:?DOMAIN missing in .env}.anubis"]
+    volumes:
+      - ./data/anubis-secret:/anubis-secret:ro
+      - ./services/anubis/botPolicy.yaml:/policy/botPolicy.yaml:ro
+
+  authentik-db:
+    image: postgres:16-alpine
+    labels: ["wud.tag.include=^16-alpine$$", "wud.watch.digest=true"]
+    profiles: [signup]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: authentik
+      POSTGRES_USER: authentik
+      POSTGRES_PASSWORD_FILE: /signup-secrets/pg_pass
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d authentik -U authentik"]
+      interval: 10s
+      retries: 10
+      start_period: 20s
+      timeout: 5s
+    volumes:
+      - ./data/signup-db:/var/lib/postgresql/data
+      - ./data/signup-secrets:/signup-secrets
+
+  authentik-server:
+    image: ghcr.io/goauthentik/server:2026.11
+    labels: ["wud.tag.include=^2026\\.11$$", "wud.watch.digest=true"]
+    profiles: [signup]
+    restart: unless-stopped
+    command: server
+    depends_on:
+      authentik-db:
+        condition: service_healthy
+    environment: &authentik-env
+      AUTHENTIK_POSTGRESQL__HOST: authentik-db
+      AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_POSTGRESQL__USER: authentik
+      AUTHENTIK_POSTGRESQL__PASSWORD: file:///signup-secrets/pg_pass
+      AUTHENTIK_SECRET_KEY: file:///signup-secrets/secret_key
+      AUTHENTIK_EMAIL__HOST: ${SMTP_HOST:-}
+      AUTHENTIK_EMAIL__PORT: ${SMTP_PORT:-465}
+      AUTHENTIK_EMAIL__USERNAME: ${SMTP_USERNAME:-}
+      AUTHENTIK_EMAIL__PASSWORD: ${SMTP_PASSWORD:-}
+      # Any SMTP provider: SSL from the first byte (465), not STARTTLS
+      # (587). SMTP_USERNAME is also the From address (guide chapter 11).
+      AUTHENTIK_EMAIL__USE_SSL: "true"
+      AUTHENTIK_EMAIL__USE_TLS: "false"
+      AUTHENTIK_EMAIL__FROM: ${SMTP_USERNAME:-}
+      DOMAIN: ${DOMAIN:?DOMAIN missing in .env}
+      TURNSTILE_SITEKEY: ${TURNSTILE_SITEKEY:-}
+      TURNSTILE_SECRET: ${TURNSTILE_SECRET:-}
+    shm_size: 512mb
+    networks:
+      default:
+        aliases: ["${DOMAIN}.authentik"]
+    # Admin pages: the server's own loopback only, reached by SSH tunnel.
+    ports:
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - ./data/signup-secrets:/signup-secrets:ro
+
+  authentik-worker:
+    image: ghcr.io/goauthentik/server:2026.11
+    labels: ["wud.tag.include=^2026\\.11$$", "wud.watch.digest=true"]
+    profiles: [signup]
+    restart: unless-stopped
+    command: worker
+    depends_on:
+      authentik-db:
+        condition: service_healthy
+    environment: *authentik-env
+    shm_size: 512mb
+    volumes:
+      - ./data/signup-secrets:/signup-secrets:ro
+      - ./services/signup:/blueprints/custom:ro
+
+  coturn:
+    image: coturn/coturn:latest
+    labels: ["wud.watch.digest=true"]
+    profiles: [calls]
+    restart: unless-stopped
+    network_mode: host
+    entrypoint: ["sh", "/coturn/run.sh"]
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN missing in .env}
+      SERVER_IP: ${SERVER_IP:-}
+      TURN_PRIVATE_IP: ${TURN_PRIVATE_IP:-}
+      TURN_SHA256: ${TURN_SHA256:-}
+    healthcheck:
+      test: ["CMD-SHELL", "turnutils_stunclient \"$$TURN_PRIVATE_IP\""]
+    volumes:
+      - ./services/coturn:/coturn:ro
+      - ./data/turn-secret:/turn-secret:ro
+      - ./data/turn-certs:/turn-certs:ro
+      - ./data/coturn:/var/lib/coturn
+
+  movim-db:
+    image: postgres:18-trixie
+    labels: ["wud.tag.include=^18-trixie$$", "wud.watch.digest=true"]
+    profiles: [social]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: movim
+      POSTGRES_USER: movim
+      POSTGRES_PASSWORD_FILE: /movim-secret/db_pass
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d movim -U movim"]
+      interval: 5s
+      retries: 20
+    volumes:
+      - ./data/movim-db:/var/lib/postgresql
+      - ./data/movim-secret:/movim-secret
+
+  movim:
+    image: ghcr.io/delonium/movim-container:latest
+    labels: ["wud.watch.digest=true"]
+    profiles: [social]
+    restart: unless-stopped
+    depends_on:
+      movim-db:
+        condition: service_healthy
+    entrypoint: ["sh", "-c", "export DB_PASSWORD=\"$$(cat /movim-secret/db_pass)\" && exec /init"]
+    environment:
+      DB_HOST: movim-db
+      DAEMON_URL: https://social.${DOMAIN:?DOMAIN missing in .env}/
+    networks:
+      default:
+        aliases: ["${DOMAIN}.movim"]
+    volumes:
+      - ./data/movim-secret:/movim-secret:ro
+      - ./data/movim-cache:/var/www/movim/cache
+      - ./data/movim-public:/var/www/movim/public/cache
+      - ./data/movim-images:/var/www/movim/public/images
+      - ./data/movim-emojis:/var/www/movim/public/emojis
+      - ./data/movim-log:/var/www/movim/log
+      - ./data/movim-picture-cache:/var/cache/picture_proxy
+
+  tor:
+    build: {context: services/tor, pull: true, no_cache: true}
+    image: xmpp-megabox/tor:local
+    labels: [wud.watch=false]
+    profiles: [tor]
+    restart: unless-stopped
+    command: ["tor", "-f", "/etc/tor/torrc",
+      "--HiddenServiceDir", "/var/lib/tor/xmpp",
+      "--HiddenServicePort", "5222 ${ONION_NET:-10.254.254}.2:5222",
+      "--HiddenServicePort", "5223 ${ONION_NET:-10.254.254}.2:5223",
+      "--HiddenServicePort", "5269 ${ONION_NET:-10.254.254}.2:5269"]
+    networks:
+      default:
+      onion:
+        ipv4_address: ${ONION_NET:-10.254.254}.3
+    volumes:
+      - ./data/tor-data:/var/lib/tor
+
+  i2pd:
+    image: purplei2p/i2pd:latest
+    labels: ["wud.watch.digest=true"]
+    profiles: [i2p]
+    restart: unless-stopped
+    command: ["--tunconf=/etc/i2pd/tunnels.conf", "--log=stdout", "--loglevel=error",
+      "--http.address=127.0.0.1", "--httpproxy.enabled=false",
+      "--socksproxy.enabled=false", "--sam.enabled=false"]
+    configs:
+      - source: i2p-tunnels
+        target: /etc/i2pd/tunnels.conf
+    networks:
+      default:
+      onion:
+        ipv4_address: ${ONION_NET:-10.254.254}.4
+    volumes:
+      - ./data/i2pd-data:/home/i2pd/data
+
+  bridge-signal:
+    <<: &slidge
+      restart: unless-stopped
+      entrypoint: ["sh", "-c", "export SLIDGE_SECRET=\"$$(cat /secret/secret)\" && exec \"$$0\"", "slidgnal"]
+      environment: &slidge-env
+        SLIDGE_JID: signal.${DOMAIN:?DOMAIN missing in .env}
+        SLIDGE_SERVER: prosody
+        SLIDGE_PORT: "5347"
+        SLIDGE_UPLOAD_SERVICE: upload.${DOMAIN}
+      volumes:
+        - ./data/bridge-signal:/var/lib/slidge
+        - ./data/bridge-secrets/signal:/secret:ro
+    image: codeberg.org/slidge/slidgnal:latest-${BRIDGE_ARCH:-arm64}
+    labels: ["wud.watch.digest=true"]
+    profiles: [bridges]
+
+  bridge-whatsapp:
+    <<: *slidge
+    image: codeberg.org/slidge/slidge-whatsapp:latest-${BRIDGE_ARCH:-arm64}
+    labels: ["wud.watch.digest=true"]
+    profiles: [bridges]
+    entrypoint: ["sh", "-c", "export SLIDGE_SECRET=\"$$(cat /secret/secret)\" && exec \"$$0\"", "slidge-whatsapp"]
+    environment: {<<: *slidge-env, SLIDGE_JID: "whatsapp.${DOMAIN}"}
+    volumes:
+      - ./data/bridge-whatsapp:/var/lib/slidge
+      - ./data/bridge-secrets/whatsapp:/secret:ro
+
+  bridge-telegram:
+    <<: *slidge
+    image: codeberg.org/slidge/slidgram:latest
+    labels: ["wud.watch.digest=true"]
+    profiles: [bridges]
+    entrypoint: ["sh", "-c", "export SLIDGE_SECRET=\"$$(cat /secret/secret)\" && exec \"$$0\"", "slidgram"]
+    environment: {<<: *slidge-env, SLIDGE_JID: "telegram.${DOMAIN}"}
+    volumes:
+      - ./data/bridge-telegram:/var/lib/slidge
+      - ./data/bridge-secrets/telegram:/secret:ro
+
+  bridge-discord:
+    <<: *slidge
+    image: codeberg.org/slidge/slidcord:latest
+    labels: ["wud.watch.digest=true"]
+    profiles: [bridges]
+    entrypoint: ["sh", "-c", "export SLIDGE_SECRET=\"$$(cat /secret/secret)\" && exec \"$$0\"", "slidcord"]
+    environment: {<<: *slidge-env, SLIDGE_JID: "discord.${DOMAIN}"}
+    volumes:
+      - ./data/bridge-discord:/var/lib/slidge
+      - ./data/bridge-secrets/discord:/secret:ro
+
+  bridge-matrix:
+    <<: *slidge
+    image: codeberg.org/slidge/matridge:latest
+    labels: ["wud.watch.digest=true"]
+    profiles: [bridges]
+    entrypoint: ["sh", "-c", "export SLIDGE_SECRET=\"$$(cat /secret/secret)\" && exec \"$$0\"", "matridge"]
+    environment: {<<: *slidge-env, SLIDGE_JID: "matrix.${DOMAIN}"}
+    volumes:
+      - ./data/bridge-matrix:/var/lib/slidge
+      - ./data/bridge-secrets/matrix:/secret:ro
+
+  bridge-mattermost:
+    <<: *slidge
+    image: codeberg.org/slidge/matteridge:latest
+    labels: ["wud.watch.digest=true"]
+    profiles: [bridges]
+    entrypoint: ["sh", "-c", "export SLIDGE_SECRET=\"$$(cat /secret/secret)\" && exec \"$$0\"", "matteridge"]
+    environment: {<<: *slidge-env, SLIDGE_JID: "mattermost.${DOMAIN}"}
+    volumes:
+      - ./data/bridge-mattermost:/var/lib/slidge
+      - ./data/bridge-secrets/mattermost:/secret:ro
+
+  bridge-steam:
+    <<: *slidge
+    image: codeberg.org/slidge/sleamdge:latest
+    labels: ["wud.watch.digest=true"]
+    profiles: [bridges]
+    entrypoint: ["sh", "-c", "export SLIDGE_SECRET=\"$$(cat /secret/secret)\" && exec \"$$0\"", "sleamdge"]
+    environment: {<<: *slidge-env, SLIDGE_JID: "steam.${DOMAIN}"}
+    healthcheck:
+      test: ["CMD-SHELL", "cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | awk '$$3 ~ /:14E3$$/ && $$4 == \"01\" {f=1} END {exit !f}' || { kill -INT 1; exit 1; }"]
+      interval: 30s
+    volumes:
+      - ./data/bridge-steam:/var/lib/slidge
+      - ./data/bridge-secrets/steam:/secret:ro
+
+  bridge-irc:
+    build: {context: services/biboumi, pull: true, no_cache: true}
+    image: xmpp-megabox/biboumi:local
+    labels: [wud.watch=false]
+    profiles: [bridges]
+    restart: unless-stopped
+    user: _biboumi
+    depends_on:
+      prosody:
+        condition: service_healthy
+    entrypoint: ["sh", "-c", "export BIBOUMI_PASSWORD=\"$$(cat /secret/secret)\" && exec biboumi /etc/biboumi/biboumi.cfg"]
+    configs:
+      - source: biboumi
+        target: /etc/biboumi/biboumi.cfg
+    volumes:
+      - ./data/bridge-irc:/var/lib/biboumi
+      - ./data/bridge-secrets/irc:/secret:ro
+
+  bridge-matterbridge:
+    image: ghcr.io/matterbridge-org/matterbridge:latest
+    labels: ["wud.watch.digest=true"]
+    profiles: [bridges]
+    restart: unless-stopped
+    volumes:
+      - ./matterbridge.toml:/matterbridge.toml:ro
+
+  # OBSERVABILITY=full (guide chapter 16): logs and metrics, Grafana
+  # on 127.0.0.1:3000 through an SSH tunnel. None of it is published.
+  victorialogs:
+    # Pinned (internal only, no minor-line tag): change the tag, then make deploy.
+    image: victoriametrics/victoria-logs:v1.55.0
+    labels: [wud.watch=false]
+    profiles: [full]
+    restart: unless-stopped
+    command:
+      - -storageDataPath=/victoria-logs-data
+      - -retentionPeriod=${RETENTION:-2w}
+      - -retention.maxDiskSpaceUsageBytes=5GiB
+    networks: [logs]
+    volumes:
+      - ./data/victorialogs:/victoria-logs-data
+
+  # Root, reads the whole host journal (sshd, sudo, systemd too), not only the stack's lines.
+  fluent-bit:
+    image: fluent/fluent-bit:5.2.1
+    labels: [wud.watch=false]
+    profiles: [full]
+    restart: unless-stopped
+    environment:
+      PROJECT: ${COMPOSE_PROJECT_NAME}
+      FLB_SHA256: ${FLB_SHA256:-}
+    networks: [logs]
+    volumes:
+      - ./services/fluent-bit/fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf:ro
+      - ./services/fluent-bit/parsers.conf:/fluent-bit/etc/parsers.conf:ro
+      - ./services/fluent-bit/obs.lua:/fluent-bit/etc/obs.lua:ro
+      - ./data/fluent-bit:/var/log/flb
+      - ./data/geoip:/geoip:ro
+      - /var/log/journal:/var/log/journal:ro
+
+  victoriametrics:
+    # Pinned (internal only, no minor-line tag): change the tag, then make deploy.
+    image: victoriametrics/victoria-metrics:v1.158.0
+    labels: [wud.watch=false]
+    profiles: [full]
+    restart: unless-stopped
+    command:
+      - -storageDataPath=/victoria-metrics-data
+      - -retentionPeriod=${RETENTION:-2w}
+      - -promscrape.config=/etc/victoriametrics/scrape.yml
+    environment:
+      SCRAPE_SHA256: ${SCRAPE_SHA256:-}
+    networks: [logs, metrics]
+    volumes:
+      - ./data/victoriametrics:/victoria-metrics-data
+      - ./services/victoriametrics/scrape.yml:/etc/victoriametrics/scrape.yml:ro
+
+  grafana:
+    # One release line: patches through WUD; the plugin list below matches 13.3.
+    image: grafana/grafana:13.3
+    labels: ["wud.tag.include=^13\\.3$$", "wud.watch.digest=true"]
+    profiles: [full]
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /grafana-secret/admin_pass
+      # Only these two, pinned. Grafana 13.3 preinstalls 19 plugins unpinned
+      # (pkg/setting/setting_plugins.go); prometheus (VictoriaMetrics) is one of them.
+      GF_PLUGINS_PREINSTALL_SYNC: victoriametrics-logs-datasource@0.34.0,prometheus@13.3.2
+      GF_PLUGINS_PREINSTALL_AUTO_UPDATE: "false"
+      GF_PLUGINS_DISABLE_PLUGINS: "grafana-lokiexplore-app,grafana-pyroscope-app,grafana-exploretraces-app,grafana-metricsdrilldown-app,elasticsearch,tempo,zipkin,opentsdb,stackdriver,mssql,jaeger,loki,mysql,influxdb,cloudwatch,grafana-advisor-app,grafana-postgresql-datasource,grafana-pyroscope-datasource"
+      # No phone-home (conf/defaults.ini in 13.3.2): usage stats, update checks,
+      # plugin signing key fetch, gravatar, news feed. Plugins still download when missing.
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED: "true"
+      GF_SECURITY_DISABLE_GRAVATAR: "true"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      # [log] filters: this logger warns "zero manifests" ~140/h, nothing to act on.
+      GF_LOG_FILTERS: search-manifest-watcher:error
+      GRAFANA_SHA256: ${GRAFANA_SHA256:-}
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [logs, grafana]
+    volumes:
+      - ./data/grafana:/var/lib/grafana
+      - ./data/grafana-secret:/grafana-secret:ro
+      - ./services/grafana/provisioning:/etc/grafana/provisioning:ro
+
+  wud:
+    image: getwud/wud:9.8.0
+    labels: [wud.watch=false]
+    restart: unless-stopped
+    environment:
+      WUD_SERVER_ENABLED: "false"
+      WUD_AUTH_ADMIN_USER: admin
+      WUD_AUTH_ADMIN_PASSWORD__FILE: /store/admin_pass
+      WUD_WATCHER_LOCAL_SOCKET: /var/run/docker.sock
+      WUD_WATCHER_LOCAL_WATCHATSTART: "false"
+      WUD_WATCHER_LOCAL_CRON: "10 9 * * *"
+      WUD_WATCHER_LOCAL_INCLUDE: 'label:^com\.docker\.compose\.project=${COMPOSE_PROJECT_NAME}$$'
+      WUD_TRIGGER_DOCKERCOMPOSE_STACK_FILE: /stack/compose.yaml
+      WUD_TRIGGER_DOCKERCOMPOSE_STACK_BACKUP: "true"
+      WUD_TRIGGER_DOCKERCOMPOSE_STACK_STRICT_DIGEST: "true"
+      WUD_TRIGGER_DOCKERCOMPOSE_STACK_ONCE: "false"
+    networks: [wud]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/stack
+      - ./data/wud-store:/store
+
+  tls-check:
+    image: ghcr.io/testssl/testssl.sh:latest
+    profiles: [tools]
+    labels: [wud.watch=false]
+
+configs:
+  biboumi:
+    content: |
+      hostname=irc.${DOMAIN}
+      xmpp_server_ip=prosody
+      port=5347
+      realname_customization=false
+      realname_from_jid=true
+      db_name=/var/lib/biboumi/biboumi.sqlite
+      ca_file=/etc/ssl/certs/ca-certificates.crt
+      log_level=1
+  i2p-tunnels:
+    content: |
+      [xmpp-c2s]
+      type = server
+      host = ${ONION_NET:-10.254.254}.2
+      port = 5222
+      inport = 5222
+      keys = xmpp.dat
+
+      [xmpp-c2s-tls]
+      type = server
+      host = ${ONION_NET:-10.254.254}.2
+      port = 5223
+      inport = 5223
+      keys = xmpp.dat
+
+networks:
+  onion:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${ONION_NET:-10.254.254}.0/29
+  wud:
+  logs:
+    internal: true
+  # Prosody /metrics to VictoriaMetrics; Prosody allows this subnet only.
+  metrics:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.254.253.0/29
+  grafana:

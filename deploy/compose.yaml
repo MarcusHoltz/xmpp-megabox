@@ -1,0 +1,69 @@
+services:
+  runner:
+    build:
+      context: .
+      args:
+        DEPLOY_UID: ${DEPLOY_UID:-1000}
+        DEPLOY_GID: ${DEPLOY_GID:-1000}
+    image: xmpp-megabox/deploy:1.13.9
+    user: "${DEPLOY_UID:-1000}:${DEPLOY_GID:-1000}"
+    working_dir: /work
+    volumes:
+      - ./:/work
+      - type: bind
+        source: ${HOME}/.oci
+        target: ${HOME}/.oci
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      HOME: /work/.cache
+      TF_PLUGIN_CACHE_DIR: /work/.cache/tofu-plugins
+      TF_IN_AUTOMATION: "1"
+      TF_VAR_tenancy_ocid: ${OCI_TENANCY:-}
+      TF_VAR_user_ocid: ${OCI_USER:-}
+      TF_VAR_fingerprint: ${OCI_FINGERPRINT:-}
+      TF_VAR_private_key_path: ${OCI_KEY_FILE:-}
+      TF_VAR_region: ${OCI_REGION:-}
+      TF_VAR_ssh_password_hash: ${SSH_PASSWORD_HASH:-}
+      TF_VAR_ad_index: ${OCI_AD_INDEX:-0}
+
+  age:
+    build:
+      context: .
+      args:
+        DEPLOY_UID: ${DEPLOY_UID:-1000}
+        DEPLOY_GID: ${DEPLOY_GID:-1000}
+    image: xmpp-megabox/deploy:1.13.9
+    user: "${DEPLOY_UID:-1000}:${DEPLOY_GID:-1000}"
+
+  oci:
+    image: ghcr.io/oracle/oci-cli:20261118
+    volumes:
+      - type: bind
+        source: ${HOME}/.oci
+        target: ${HOME}/.oci
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      HOME: ${HOME}
+      OCI_CLI_SUPPRESS_FILE_PERMISSIONS_WARNING: "True"
+
+  ansible:
+    build:
+      context: ansible
+      args:
+        DEPLOY_UID: ${DEPLOY_UID:-1000}
+        DEPLOY_GID: ${DEPLOY_GID:-1000}
+    image: xmpp-megabox/ansible:2.22.0
+    user: "${DEPLOY_UID:-1000}:${DEPLOY_GID:-1000}"
+    working_dir: /repo/deploy/ansible
+    volumes:
+      - ../:/repo
+    environment:
+      HOME: /repo/deploy/.cache
+      ANSIBLE_CONFIG: /repo/deploy/ansible/ansible.cfg
+
+  lego:
+    image: goacme/lego:v5.6.0

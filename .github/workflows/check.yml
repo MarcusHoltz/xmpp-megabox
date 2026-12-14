@@ -1,0 +1,63 @@
+# Checks the code on every push and pull request. Publishes nothing and
+# needs no secrets: it runs against .env.example, never a real .env.
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: shellcheck
+        run: |
+          docker run --rm -v "$PWD:/mnt:ro" -w /mnt koalaman/shellcheck:v0.11.0 -S warning \
+            admin.sh services/coturn/run.sh services/edge/*.envsh services/edge/*.sh \
+            services/prosody/*.sh
+
+  stack:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: compose config
+        run: |
+          cp .env.example .env
+          docker compose config -q
+          docker compose --profile '*' config -q
+      - name: make doctor
+        # No domain (DOMAIN is the server's address): doctor checks .env
+        # without DNS lookups.
+        run: |
+          sed -i 's/^DOMAIN=.*/DOMAIN=203.0.113.10/; s/^PROFILES=.*/PROFILES=calls,web/' .env
+          make -s doctor
+      - name: guide builds
+        run: |
+          docker run --rm -u "$(id -u):$(id -g)" -e NO_MKDOCS_2_WARNING=1 -v "$PWD:/docs" \
+            squidfunk/mkdocs-material:9.8.2 \
+            build --strict --config-file docs/website/mkdocs.yml --site-dir /tmp/site
+
+  deploy-tools:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: build the deploy images
+        run: |
+          docker build -q -t xmpp-megabox/deploy:ci \
+            --build-arg DEPLOY_UID="$(id -u)" --build-arg DEPLOY_GID="$(id -g)" deploy
+          docker build -q -t xmpp-megabox/ansible:ci \
+            --build-arg DEPLOY_UID="$(id -u)" --build-arg DEPLOY_GID="$(id -g)" deploy/ansible
+      - name: Ansible syntax check
+        run: |
+          docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/repo" \
+            -w /repo/deploy/ansible -e ANSIBLE_CONFIG=/repo/deploy/ansible/ansible.cfg \
+            xmpp-megabox/ansible:ci ansible-playbook --syntax-check -i localhost, site.yml
+      - name: tofu validate
+        run: |
+          docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e TF_IN_AUTOMATION=1 \
+            -v "$PWD/deploy:/work" -w /work xmpp-megabox/deploy:ci \
+            sh -c 'tofu init -backend=false -input=false && tofu validate'

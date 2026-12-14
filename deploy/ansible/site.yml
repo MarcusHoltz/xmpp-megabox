@@ -1,0 +1,820 @@
+- name: Front page
+  hosts: localhost
+  connection: local
+  become: false
+  gather_facts: false
+  tags: [page]
+  vars:
+    repo_root: "{{ playbook_dir }}/../.."
+    page_output: "{{ repo_root }}/services/edge/www/index.html"
+    ansible_remote_tmp: /tmp/ansible-page
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  tasks:
+    - name: Front page folder
+      ansible.builtin.file:
+        path: "{{ page_output | dirname }}"
+        state: directory
+        mode: "0755"
+
+    - name: Render the front page from index.html.j2
+      ansible.builtin.template:
+        src: "{{ repo_root }}/services/edge/index.html.j2"
+        dest: "{{ page_output }}"
+        mode: "0644"
+
+    - name: Front page has no template markers left
+      ansible.builtin.command:
+        cmd: grep -nE '\{\{|\{[%]|\{[#]' "{{ page_output }}"
+      register: page_markers
+      changed_when: false
+      failed_when: page_markers.rc == 0
+
+- name: Host layer
+  hosts: all
+  become: true
+  vars:
+    sysctl_overwrite:
+      net.ipv4.ip_forward: 1
+      net.ipv6.conf.all.accept_ra: 1
+      net.ipv6.conf.default.accept_ra: 1
+      net.ipv6.conf.all.router_solicitations: -1
+      net.ipv6.conf.default.router_solicitations: -1
+      net.ipv6.conf.default.accept_ra_rtr_pref: 1
+      net.ipv6.conf.default.accept_ra_pinfo: 1
+      net.ipv6.conf.default.accept_ra_defrtr: 1
+      net.ipv6.conf.all.autoconf: 1
+      net.ipv6.conf.default.autoconf: 1
+      net.ipv6.conf.default.dad_transmits: 1
+      net.ipv6.conf.default.max_addresses: 16
+    os_filesystem_whitelist: [vfat]
+    # No kernel audit inside a container (LXC: "The audit system is disabled").
+    os_auditd_enabled: "{{ 'container' not in ansible_facts.virtualization_tech_guest }}"
+    os_user_pw_ageing: false
+    ssh_server_password_login: true
+    sshd_authenticationmethods: "publickey password"
+    ssh_max_auth_retries: 6
+    unattended_origins_patterns:
+      - 'origin=Debian,codename=${distro_codename},label=Debian'
+      - 'origin=Debian,codename=${distro_codename},label=Debian-Security'
+      - 'origin=Debian,codename=${distro_codename}-security,label=Debian-Security'
+      - 'origin=Docker,label=Docker CE'
+    unattended_automatic_reboot: true
+    unattended_automatic_reboot_time: "10:00"
+    docker_users: ["{{ ansible_user }}"]
+    # container logs go to the journal, kept for RETENTION (journald
+    # drop-in below); they survive container recreates
+    docker_daemon_options:
+      log-driver: journald
+    # ssh -L only (no -R): the Authentik admin tunnel, guide chapter 11.
+    ssh_allow_tcp_forwarding: local
+
+  pre_tasks:
+    - name: RETENTION is a period journald and Prosody read the same way
+      ansible.builtin.assert:
+        that: page_retention is regex('^([0-9]+[dwy]|never)$')
+        fail_msg: "RETENTION={{ page_retention }}: use <n>d, <n>w, <n>y or never"
+      when: "'server' in group_names"
+
+    - name: RETENTION is a period at OBSERVABILITY=full
+      ansible.builtin.assert:
+        that: page_retention != 'never'
+        fail_msg: "RETENTION=never with OBSERVABILITY=full: the log and metrics stores need a period"
+      when: "'server' in group_names and page_observability == 'full'"
+
+    # Before the roles: their installs fail with 404 on old package lists
+    # (an image or snapshot made months ago).
+    - name: Package lists fresh
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    # Before the docker role: its one restart (log driver change) then
+    # loads this too. journald limits lines per service, and every
+    # container logs as docker.service.
+    - name: No journal rate limit for container logs
+      when: "'server' in group_names"
+      block:
+        - name: docker.service drop-in folder
+          ansible.builtin.file:
+            path: /etc/systemd/system/docker.service.d
+            state: directory
+            mode: "0755"
+
+        - name: docker.service drop-in
+          ansible.builtin.copy:
+            dest: /etc/systemd/system/docker.service.d/journal.conf
+            mode: "0644"
+            content: |
+              [Service]
+              LogRateLimitIntervalSec=0
+          register: docker_journal_dropin
+
+        - name: systemd reads the drop-in
+          ansible.builtin.systemd_service:
+            daemon_reload: true
+          when: docker_journal_dropin is changed
+
+  roles:
+    - devsec.hardening.os_hardening
+    - devsec.hardening.ssh_hardening
+    - hifis.toolkit.unattended_upgrades
+    - role: geerlingguy.docker
+      when: "'server' in group_names"
+
+  tasks:
+    - name: Time zone UTC (the 10:00 reboot and the logs use it)
+      community.general.timezone:
+        name: Etc/UTC
+
+    # No vsock on this VM: it logs "Failed to query local AF_VSOCK CID" at
+    # every daemon-reload. A /dev/null symlink masks it (systemd.generator(7)).
+    - name: systemd generator override folder
+      ansible.builtin.file:
+        path: /etc/systemd/system-generators
+        state: directory
+        mode: "0755"
+
+    - name: systemd-ssh-generator masked
+      ansible.builtin.file:
+        src: /dev/null
+        dest: /etc/systemd/system-generators/systemd-ssh-generator
+        state: link
+
+    - name: journald drop-in folder
+      ansible.builtin.file:
+        path: /etc/systemd/journald.conf.d
+        state: directory
+        mode: "0755"
+      when: "'server' in group_names"
+
+    - name: Journal kept for RETENTION
+      ansible.builtin.copy:
+        dest: /etc/systemd/journald.conf.d/retention.conf
+        mode: "0644"
+        content: |
+          [Journal]
+          Storage=persistent
+          MaxRetentionSec={{ '0' if page_retention == 'never' else page_retention }}
+          MaxFileSec=1day
+      when: "'server' in group_names"
+      notify: Restart journald
+
+    - name: Packages the box needs (firewall, make targets)
+      ansible.builtin.apt:
+        name: [nftables, make, rsync]
+        state: present
+
+    - name: fzf for admin.sh
+      ansible.builtin.apt:
+        name: fzf
+        state: present
+      when: "'server' in group_names"
+
+    - name: Host firewall
+      ansible.builtin.copy:
+        dest: /etc/nftables.conf
+        mode: "0644"
+        content: |
+          #!/usr/sbin/nft -f
+          # Managed by deploy/ansible/site.yml.
+          table inet host
+          delete table inet host
+          table inet host {
+            chain input {
+              type filter hook input priority filter; policy drop;
+              ct state established,related accept
+              ct state invalid drop
+              iif lo accept
+              meta l4proto { icmp, ipv6-icmp } accept
+              udp sport 67 udp dport 68 accept
+              udp dport 546 accept
+          {% if 'relay' in group_names %}
+              tcp dport 22 accept
+              # WireGuard; 51820 is inside the relay range
+              udp dport 41820 accept
+            }
+            # to the home server, source address kept
+            chain prerouting {
+              type nat hook prerouting priority dstnat;
+              iifname "{{ ansible_facts.default_ipv4.interface }}" tcp dport { 443, 3478, 5222, 5269, 5349 } dnat ip to 10.66.0.2
+              iifname "{{ ansible_facts.default_ipv4.interface }}" udp dport { 3478, 49152-65535 } dnat ip to 10.66.0.2
+            }
+            chain postrouting {
+              type nat hook postrouting priority srcnat;
+              oifname "{{ ansible_facts.default_ipv4.interface }}" ip saddr 10.66.0.2 masquerade
+            }
+            chain forward {
+              type filter hook forward priority filter;
+              tcp flags syn tcp option maxseg size set rt mtu
+              # ct status is a bitmask: `!= dnat` would match forwarded packets
+              iifname "{{ ansible_facts.default_ipv4.interface }}" ct status dnat accept
+              iifname "{{ ansible_facts.default_ipv4.interface }}" ct state new drop
+            }
+          {% else %}
+              tcp dport { 22, 443, 3478, 5222, 5269, 5349 } accept
+              udp dport 3478 accept
+              # coturn relay range, as deploy/main.tf
+              udp dport 49152-65535 accept
+            }
+          {% if groups.relay is defined %}
+            # replies to tunnel traffic go back through it (table 66)
+            chain prerouting {
+              type filter hook prerouting priority mangle;
+              iifname "xmpp-relay" ct mark set 0x66
+              iifname != "xmpp-relay" ct mark 0x66 meta mark set 0x66
+            }
+          {% endif %}
+          {% endif %}
+          }
+          # over 300 new connections a minute from one address: banned 1 h
+          table inet ratelimit
+          delete table inet ratelimit
+          table inet ratelimit {
+            set rate4 {
+              type ipv4_addr; flags dynamic, timeout; timeout 1m; size 65536;
+            }
+            set ban4 {
+              type ipv4_addr; flags dynamic, timeout; timeout 1h; size 65536;
+            }
+            chain pre {
+              type filter hook prerouting priority -130; policy accept;
+              iifname != "{{ ansible_facts.default_ipv4.interface }}" accept
+              ip saddr @ban4 tcp dport { 443, 3478, 5222, 5269, 5349 } counter drop
+              ip saddr @ban4 udp dport { 3478, 49152-65535 } counter drop
+              tcp dport { 443, 5222, 5269, 5349 } ct state new update @rate4 { ip saddr limit rate over 300/minute burst 300 packets } add @ban4 { ip saddr } counter drop
+            }
+          }
+      notify: Reload nftables
+
+    - name: nftables drop-in directory
+      ansible.builtin.file:
+        path: /etc/systemd/system/nftables.service.d
+        state: directory
+        mode: "0755"
+
+    - name: nftables stop removes only our tables
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/nftables.service.d/host-table.conf
+        mode: "0644"
+        content: |
+          [Service]
+          ExecStop=
+          ExecStop=-/usr/sbin/nft delete table inet host
+          ExecStop=-/usr/sbin/nft delete table inet ratelimit
+
+    - name: nftables on at boot
+      ansible.builtin.systemd_service:
+        name: nftables
+        enabled: true
+        state: started
+        daemon_reload: true
+
+    - name: IPFire Location
+      ansible.builtin.apt:
+        name: location
+        install_recommends: false
+        state: present
+
+    - name: Debian's location timer off
+      ansible.builtin.systemd_service:
+        name: location-update.timer
+        enabled: false
+        state: stopped
+
+    - name: Country list folders
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop: [/var/lib/xmpp-geo, /var/lib/xmpp-geo/current]
+
+    - name: Country list scripts
+      ansible.builtin.copy:
+        src: "{{ item.src }}"
+        dest: "/usr/local/sbin/{{ item.dest }}"
+        mode: "0755"
+      loop:
+        - { src: nftset-load.py, dest: geo-load }
+        - { src: geo-refresh.py, dest: geo-refresh }
+
+    - name: Country list settings
+      ansible.builtin.copy:
+        dest: /etc/default/xmpp-geo
+        mode: "0644"
+        content: |
+          # Managed by deploy/ansible/site.yml (GEO_COUNTRIES in .env).
+          CODES={{ geo_countries | default('') }}
+          WAN={{ ansible_facts.default_ipv4.interface }}
+
+    - name: Country list units
+      ansible.builtin.copy:
+        dest: "/etc/systemd/system/{{ item.name }}"
+        mode: "0644"
+        content: "{{ item.content }}"
+      loop:
+        - name: geo-load.service
+          content: |
+            [Unit]
+            Description=Country allow list (inet geo), last good list
+            After=nftables.service
+            Before=docker.service
+            ConditionPathExists=/var/lib/xmpp-geo/current/SHA256SUMS
+            [Service]
+            Type=oneshot
+            RemainAfterExit=yes
+            ExecStartPre=-/bin/mv -f /var/lib/xmpp-geo/pending.json /var/lib/xmpp-geo/pending.done
+            ExecStart=/usr/local/sbin/geo-load load
+            [Install]
+            WantedBy=multi-user.target
+        - name: geo-refresh.service
+          content: |
+            [Unit]
+            Description=Country allow list refresh (IPFire Location)
+            Wants=network-online.target
+            After=network-online.target
+            [Service]
+            Type=oneshot
+            ExecStart=/usr/local/sbin/geo-refresh
+        - name: geo-refresh.timer
+          content: |
+            [Unit]
+            Description=Country allow list refresh, daily
+            [Timer]
+            OnCalendar=*-*-* 02:47:00 UTC
+            Persistent=true
+            [Install]
+            WantedBy=timers.target
+        - name: geo-watchdog.service
+          content: |
+            [Unit]
+            Description=Country allow list watchdog
+            [Service]
+            Type=oneshot
+            ExecStart=/usr/local/sbin/geo-load watchdog
+        - name: geo-watchdog.timer
+          content: |
+            [Unit]
+            Description=Country allow list watchdog, hourly
+            [Timer]
+            OnCalendar=hourly
+            [Install]
+            WantedBy=timers.target
+      register: geo_units
+
+    - name: Country list units known to systemd
+      ansible.builtin.systemd_service:
+        daemon_reload: true
+      when: geo_units is changed
+
+    - name: Country list boot load
+      ansible.builtin.systemd_service:
+        name: geo-load.service
+        enabled: "{{ geo_countries | default('') | length > 0 }}"
+
+    - name: Country list timers
+      ansible.builtin.systemd_service:
+        name: "{{ item }}"
+        enabled: "{{ geo_countries | default('') | length > 0 }}"
+        state: "{{ 'started' if geo_countries | default('') | length > 0 else 'stopped' }}"
+      loop: [geo-refresh.timer, geo-watchdog.timer]
+
+    # OBSERVABILITY=full: DB-IP Lite for Fluent Bit (make geoip), monthly.
+    - name: DB-IP refresh units
+      ansible.builtin.copy:
+        dest: "/etc/systemd/system/{{ item.name }}"
+        mode: "0644"
+        content: "{{ item.content }}"
+      loop:
+        - name: xmpp-geoip.service
+          content: |
+            [Unit]
+            Description=DB-IP Lite refresh for Fluent Bit (make geoip)
+            Wants=network-online.target
+            After=network-online.target docker.service
+            [Service]
+            Type=oneshot
+            User={{ ansible_user }}
+            WorkingDirectory=~
+            ExecStart=/usr/bin/make -C {{ stack_dir }} -s geoip
+        - name: xmpp-geoip.timer
+          content: |
+            [Unit]
+            Description=DB-IP Lite refresh, monthly
+            [Timer]
+            OnCalendar=*-*-03 04:30:00 UTC
+            Persistent=true
+            [Install]
+            WantedBy=timers.target
+      register: geoip_units
+      when: "'server' in group_names"
+
+    - name: DB-IP refresh units known to systemd
+      ansible.builtin.systemd_service:
+        daemon_reload: true
+      when: geoip_units is changed
+
+    - name: DB-IP refresh timer
+      ansible.builtin.systemd_service:
+        name: xmpp-geoip.timer
+        enabled: "{{ page_observability == 'full' }}"
+        state: "{{ 'started' if page_observability == 'full' else 'stopped' }}"
+      when: "'server' in group_names"
+
+    - name: Edge include without a list
+      ansible.builtin.copy:
+        dest: /var/lib/xmpp-geo/current/allow.conf
+        mode: "0644"
+        content: |
+          0.0.0.0-9.255.255.255 1;
+          11.0.0.0-126.255.255.255 1;
+          128.0.0.0-172.15.255.255 1;
+          172.32.0.0-192.167.255.255 1;
+          192.169.0.0-255.255.255.254 1;
+        force: "{{ geo_countries | default('') | length == 0 }}"
+
+    - name: Country list state
+      ansible.builtin.command: /usr/local/sbin/geo-load status
+      register: geo_status
+      changed_when: false
+      check_mode: false
+
+    - name: No country filter
+      ansible.builtin.command: /usr/local/sbin/geo-load off
+      when: geo_countries | default('') | length == 0 and
+        'live_generation=none' not in geo_status.stdout_lines
+
+    - name: Probe 5222 from this computer before any list
+      ansible.builtin.wait_for:
+        host: "{{ inventory_hostname }}"
+        port: 5222
+        timeout: 5
+      delegate_to: localhost
+      become: false
+      vars:
+        ansible_remote_tmp: /tmp/ansible-probe
+        ansible_python_interpreter: "{{ ansible_playbook_python }}"
+      when: geo_countries | default('') | length > 0
+      register: pre_probe
+      ignore_errors: true
+      ignore_unreachable: true
+
+    - name: Country list load (deadman 120 s)
+      ansible.builtin.command: /usr/local/sbin/geo-refresh --deadman 120
+      when: geo_countries | default('') | length > 0 and
+        ('live_generation=none' in geo_status.stdout_lines or
+         ('codes=' ~ (geo_countries | upper | split(',') | map('trim') | sort | join(',')))
+           not in geo_status.stdout_lines)
+      register: geo_refresh
+
+    - name: Country list pending
+      ansible.builtin.stat:
+        path: /var/lib/xmpp-geo/pending.json
+      register: geo_pending
+      when: geo_refresh is changed
+
+    - name: Country list load of the last good list (deadman 120 s)
+      ansible.builtin.command: /usr/local/sbin/geo-load load --deadman 120
+      when: geo_refresh is changed and not geo_pending.stat.exists
+
+    - name: Probe 5222 from this computer
+      ansible.builtin.wait_for:
+        host: "{{ inventory_hostname }}"
+        port: 5222
+        timeout: 30
+      delegate_to: localhost
+      become: false
+      vars:
+        ansible_remote_tmp: /tmp/ansible-probe
+        ansible_python_interpreter: "{{ ansible_playbook_python }}"
+      when: geo_refresh is changed and pre_probe is succeeded
+      register: geo_probe
+      ignore_errors: true
+      ignore_unreachable: true
+
+    - name: Country list commit
+      ansible.builtin.command: /usr/local/sbin/geo-load commit
+      when: geo_refresh is changed and geo_probe is succeeded
+
+    - name: Country list rollback
+      ansible.builtin.command: /usr/local/sbin/geo-load rollback
+      when: geo_refresh is changed and geo_probe is failed
+
+    - name: Stop on a failed probe
+      ansible.builtin.fail:
+        msg: "5222 not reachable from this computer with the country list: rolled back"
+      when: geo_refresh is changed and geo_probe is failed
+
+    - name: Threat blocklist on or off
+      ansible.builtin.set_fact:
+        bl_on: "{{ geo_countries | default('') | length > 0 and
+          (blocklist | default('') | lower) != 'off' }}"
+
+    - name: Threat blocklist folders
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop: [/var/lib/xmpp-blocklist, /var/lib/xmpp-blocklist/current]
+
+    - name: Threat blocklist scripts
+      ansible.builtin.copy:
+        src: "{{ item.src }}"
+        dest: "/usr/local/sbin/{{ item.dest }}"
+        mode: "0755"
+      loop:
+        - { src: nftset-load.py, dest: xmpp-blocklist-load }
+        - { src: blocklist-refresh.py, dest: xmpp-blocklist-refresh }
+
+    - name: Threat blocklist settings
+      ansible.builtin.copy:
+        dest: /etc/default/xmpp-blocklist
+        mode: "0644"
+        content: |
+          # Managed by deploy/ansible/site.yml (BLOCKLIST in .env).
+          BLOCKLIST={{ 'on' if bl_on else 'off' }}
+          CAP=10000000
+          WAN={{ ansible_facts.default_ipv4.interface }}
+
+    - name: Threat blocklist units
+      ansible.builtin.copy:
+        dest: "/etc/systemd/system/{{ item.name }}"
+        mode: "0644"
+        content: "{{ item.content }}"
+      loop:
+        - name: xmpp-blocklist-boot.service
+          content: |
+            [Unit]
+            Description=Threat blocklist (inet block), last good list
+            After=nftables.service geo-load.service
+            Before=docker.service
+            ConditionPathExists=/var/lib/xmpp-blocklist/current/SHA256SUMS
+            [Service]
+            Type=oneshot
+            RemainAfterExit=yes
+            ExecStartPre=-/bin/mv -f /var/lib/xmpp-blocklist/pending.json /var/lib/xmpp-blocklist/pending.done
+            ExecStart=/usr/local/sbin/xmpp-blocklist-load load
+            [Install]
+            WantedBy=multi-user.target
+        - name: xmpp-blocklist-refresh.service
+          content: |
+            [Unit]
+            Description=Threat blocklist refresh
+            Wants=network-online.target
+            After=network-online.target
+            [Service]
+            Type=oneshot
+            ExecStart=/usr/local/sbin/xmpp-blocklist-refresh
+        - name: xmpp-blocklist-refresh.timer
+          content: |
+            [Unit]
+            Description=Threat blocklist refresh, daily
+            [Timer]
+            OnCalendar=*-*-* 03:17:00 UTC
+            Persistent=true
+            [Install]
+            WantedBy=timers.target
+      register: bl_units
+
+    - name: Threat blocklist units known to systemd
+      ansible.builtin.systemd_service:
+        daemon_reload: true
+      when: bl_units is changed
+
+    - name: Threat blocklist boot load
+      ansible.builtin.systemd_service:
+        name: xmpp-blocklist-boot.service
+        enabled: "{{ bl_on }}"
+
+    - name: Threat blocklist timer
+      ansible.builtin.systemd_service:
+        name: xmpp-blocklist-refresh.timer
+        enabled: "{{ bl_on }}"
+        state: "{{ 'started' if bl_on else 'stopped' }}"
+
+    - name: Threat blocklist state
+      ansible.builtin.command: /usr/local/sbin/xmpp-blocklist-load status
+      register: bl_status
+      changed_when: false
+      check_mode: false
+
+    - name: No threat blocklist
+      ansible.builtin.command: /usr/local/sbin/xmpp-blocklist-load off
+      when: not bl_on and 'live_generation=none' not in bl_status.stdout_lines
+
+    - name: Threat blocklist refresh (deadman 120 s)
+      ansible.builtin.command: /usr/local/sbin/xmpp-blocklist-refresh --deadman 120
+      when: bl_on and
+        ('live_generation=none' in bl_status.stdout_lines or
+         ('codes=' ~ (geo_countries | upper | split(',') | map('trim') | sort | join(',')))
+           not in bl_status.stdout_lines)
+      register: bl_refresh
+      failed_when: false
+
+    - name: Threat blocklist load of the last good list (deadman 120 s)
+      ansible.builtin.command:
+        cmd: /usr/local/sbin/xmpp-blocklist-load load --deadman 120
+        creates: /var/lib/xmpp-blocklist/pending.json
+        removes: /var/lib/xmpp-blocklist/current/SHA256SUMS
+      when: bl_refresh is changed
+
+    - name: Threat blocklist pending
+      ansible.builtin.stat:
+        path: /var/lib/xmpp-blocklist/pending.json
+      register: bl_pending
+      when: bl_refresh is changed
+
+    - name: Probe 5222 from this computer with the blocklist
+      ansible.builtin.wait_for:
+        host: "{{ inventory_hostname }}"
+        port: 5222
+        timeout: 30
+      delegate_to: localhost
+      become: false
+      vars:
+        ansible_remote_tmp: /tmp/ansible-probe
+        ansible_python_interpreter: "{{ ansible_playbook_python }}"
+      when: bl_refresh is changed and bl_pending.stat.exists and pre_probe is succeeded
+      register: bl_probe
+      ignore_errors: true
+      ignore_unreachable: true
+
+    - name: Threat blocklist commit
+      ansible.builtin.command: /usr/local/sbin/xmpp-blocklist-load commit
+      when: bl_refresh is changed and bl_pending.stat.exists and bl_probe is succeeded
+
+    - name: Threat blocklist rollback
+      ansible.builtin.command: /usr/local/sbin/xmpp-blocklist-load rollback
+      when: bl_refresh is changed and bl_pending.stat.exists and bl_probe is failed
+
+    - name: Stop on a failed blocklist probe
+      ansible.builtin.fail:
+        msg: "5222 not reachable from this computer with the blocklist: rolled back"
+      when: bl_refresh is changed and bl_pending.stat.exists and bl_probe is failed
+
+    - name: Services on the box
+      ansible.builtin.service_facts:
+
+    - name: resolved drop-in directory
+      ansible.builtin.file:
+        path: /etc/systemd/resolved.conf.d
+        state: directory
+        mode: "0755"
+
+    - name: LLMNR off
+      ansible.builtin.copy:
+        dest: /etc/systemd/resolved.conf.d/no-llmnr.conf
+        mode: "0644"
+        content: |
+          [Resolve]
+          LLMNR=no
+      notify: Restart systemd-resolved
+
+    - name: Docker on this box
+      ansible.builtin.stat:
+        path: /usr/bin/dockerd
+      register: dockerd
+
+    - name: Docker forwards for the relay
+      ansible.builtin.copy:
+        dest: /etc/docker/daemon.json
+        mode: "0644"
+        content: |
+          {"ip-forward-no-drop": true}
+      when: "'relay' in group_names and dockerd.stat.exists"
+      notify: Restart Docker
+
+    - name: No drop policy left from Docker
+      ansible.builtin.iptables:
+        chain: FORWARD
+        policy: ACCEPT
+      when: "'relay' in group_names and dockerd.stat.exists"
+
+    - name: Docker settings on this box
+      ansible.builtin.slurp:
+        path: /etc/docker/daemon.json
+      register: daemon_json
+      failed_when: false
+      when: "'server' in group_names"
+
+    - name: No relay forwarding on a server
+      ansible.builtin.file:
+        path: /etc/docker/daemon.json
+        state: absent
+      when: "'server' in group_names and daemon_json.content is defined and
+        (daemon_json.content | b64decode | trim) == '{\"ip-forward-no-drop\": true}'"
+      notify: Restart Docker
+
+  handlers:
+    - name: Reload nftables
+      ansible.builtin.systemd_service:
+        name: nftables
+        state: reloaded
+
+    - name: Restart systemd-resolved
+      ansible.builtin.systemd_service:
+        name: systemd-resolved
+        state: restarted
+      when: "'systemd-resolved.service' in ansible_facts.services"
+
+    - name: Restart Docker
+      ansible.builtin.systemd_service:
+        name: docker
+        state: restarted
+
+    - name: Restart journald
+      ansible.builtin.systemd_service:
+        name: systemd-journald
+        state: restarted
+
+- name: Tunnel to the relay
+  hosts: all
+  become: true
+  vars:
+    wg_conf: /etc/wireguard/xmpp-relay.conf
+    wg_key: /etc/wireguard/xmpp-relay.key
+  tasks:
+    - name: No relay, no tunnel
+      when: groups.relay is not defined
+      block:
+        - name: Tunnel config on this box
+          ansible.builtin.stat:
+            path: "{{ wg_conf }}"
+          register: wg_old
+
+        - name: Tunnel down
+          ansible.builtin.systemd_service:
+            name: wg-quick@xmpp-relay
+            state: stopped
+            enabled: false
+          when: wg_old.stat.exists
+
+        - name: Tunnel config and key removed
+          ansible.builtin.file:
+            path: "{{ item }}"
+            state: absent
+          loop: ["{{ wg_conf }}", "{{ wg_key }}"]
+
+        - name: Tunnel play ends here
+          ansible.builtin.meta: end_play
+
+    - name: WireGuard tools
+      ansible.builtin.apt:
+        name: wireguard-tools
+        state: present
+
+    - name: WireGuard key, made once on this box
+      ansible.builtin.shell: umask 077 && wg genkey > {{ wg_key }}
+      args:
+        creates: "{{ wg_key }}"
+
+    - name: WireGuard public key
+      ansible.builtin.shell: wg pubkey < {{ wg_key }}
+      register: wg_pub
+      changed_when: false
+
+    - name: Tunnel config
+      ansible.builtin.copy:
+        dest: "{{ wg_conf }}"
+        mode: "0600"
+        content: |
+          # Managed by deploy/ansible/site.yml. Private key: {{ wg_key }}
+          [Interface]
+          PostUp = wg set %i private-key {{ wg_key }}
+          {% if 'relay' in group_names %}
+          Address = 10.66.0.1/24
+          ListenPort = 41820
+          MTU = 1420
+
+          [Peer]
+          PublicKey = {{ hostvars[groups.server[0]].wg_pub.stdout }}
+          AllowedIPs = 10.66.0.2/32
+          {% else %}
+          Address = 10.66.0.2/24
+          MTU = 1420
+          Table = off
+          PostUp = sysctl -qw net.ipv4.conf.%i.rp_filter=2
+          PostUp = ip rule add fwmark 0x66 lookup 66 priority 66
+          PostUp = ip rule add from 10.66.0.2 lookup 66 priority 67
+          PostUp = ip route add default dev %i table 66
+          PreDown = ip rule del priority 66
+          PreDown = ip rule del priority 67
+
+          [Peer]
+          PublicKey = {{ hostvars[groups.relay[0]].wg_pub.stdout }}
+          Endpoint = {{ groups.relay[0] }}:41820
+          AllowedIPs = 0.0.0.0/0
+          PersistentKeepalive = 25
+          {% endif %}
+      notify: Restart tunnel
+
+    - name: Tunnel on at boot
+      ansible.builtin.systemd_service:
+        name: wg-quick@xmpp-relay
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Restart tunnel
+      ansible.builtin.systemd_service:
+        name: wg-quick@xmpp-relay
+        state: restarted

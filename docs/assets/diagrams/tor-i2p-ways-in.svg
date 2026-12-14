@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200" role="img">
+<title>xmpp-megabox: same account, three ways in</title>
+<desc>What works through the domain, the Tor onion address and the I2P address: rows are features, columns are the three ways in. Only the app's connection changes; the address stays you@chat.example.com. Sources: guide chapters 7, 16, 17, 20.</desc>
+<defs>
+</defs>
+<!-- background -->
+<g id="background"><rect x="0" y="0" width="800" height="1200" fill="#F4EFE6"/></g>
+<!-- title block -->
+<g id="title">
+<circle cx="46" cy="46" r="20" fill="none" stroke="#DC241F" stroke-width="7" data-check="ignore"/>
+<rect x="33" y="41" width="26" height="10" fill="#DC241F" rx="2" data-check="ignore"/>
+<text x="82" y="32" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" font-weight="bold" letter-spacing="1"><tspan x="82" dy="0">XMPP-MEGABOX · GUIDES 17 AND 20</tspan></text>
+<text x="82" y="66" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="30" fill="#1A1A1A" font-weight="bold"><tspan x="82" dy="0">THREE WAYS IN</tspan></text>
+<text x="24" y="106" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#4A4A4A"><tspan x="24" dy="0">Only the app's connection changes. The address stays you@chat.example.com.</tspan></text>
+</g>
+<!-- matrix -->
+<g id="map">
+<rect x="12" y="132" width="776" height="64" fill="#E8E1D4" rx="10" data-check="ignore"/>
+<text x="28" y="170" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Feature</tspan></text>
+<rect x="198" y="146" width="8" height="36" fill="#0098D4" data-check="ignore"/>
+<text x="216" y="161" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="216" dy="0">Your domain</tspan></text>
+<text x="216" y="180" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#5F6366"><tspan x="216" dy="0">chat.example.com</tspan></text>
+<rect x="398" y="146" width="8" height="36" fill="#6950A1" data-check="ignore"/>
+<text x="416" y="161" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="416" dy="0">Tor</tspan></text>
+<text x="416" y="180" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#5F6366"><tspan x="416" dy="0">....onion</tspan></text>
+<rect x="598" y="146" width="8" height="36" fill="#00A4A7" data-check="ignore"/>
+<text x="616" y="161" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="616" dy="0">I2P</tspan></text>
+<text x="616" y="180" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#5F6366"><tspan x="616" dy="0">....b32.i2p</tspan></text>
+<rect x="12" y="200" width="776" height="107.2" fill="#FBF8F2" data-check="ignore"/>
+<text x="28" y="222" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Log in</tspan></text>
+<circle cx="210" cy="217" r="10" fill="#00782A" data-check="ignore"/>
+<path d="M205,217 L209,221.2 L215.5,212.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="228" y="222" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="228" dy="0">Port 443 or 5222.</tspan></text>
+<circle cx="410" cy="217" r="10" fill="#00782A" data-check="ignore"/>
+<path d="M405,217 L409,221.2 L415.5,212.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="428" y="222" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="428" dy="0">Onion address, port</tspan><tspan x="428" dy="16.2">5222, the app sent</tspan><tspan x="428" dy="16.2">through Tor (Android:</tspan><tspan x="428" dy="16.2">Orbot).</tspan></text>
+<circle cx="610" cy="217" r="10" fill="#00782A" data-check="ignore"/>
+<path d="M605,217 L609,221.2 L615.5,212.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="628" y="222" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="628" dy="0">I2P address, port</tspan><tspan x="628" dy="16.2">5222, through the I2P</tspan><tspan x="628" dy="16.2">router's SOCKS proxy</tspan><tspan x="628" dy="16.2">(i2pd:</tspan><tspan x="628" dy="16.2">127.0.0.1:4447).</tspan></text>
+<path d="M12,307.25 L788,307.25" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="329.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Account and</tspan><tspan x="28" dy="18.8">certificate</tspan></text>
+<circle cx="210" cy="324.2" r="10" fill="#00782A" data-check="ignore"/>
+<path d="M205,324.2 L209,328.4 L215.5,319.8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="228" y="329.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="228" dy="0">you@chat.example.com.</tspan></text>
+<circle cx="410" cy="324.2" r="10" fill="#00782A" data-check="ignore"/>
+<path d="M405,324.2 L409,328.4 L415.5,319.8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="428" y="329.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="428" dy="0">Same account. The</tspan><tspan x="428" dy="16.2">app checks the</tspan><tspan x="428" dy="16.2">certificate against</tspan><tspan x="428" dy="16.2">your domain.</tspan></text>
+<circle cx="610" cy="324.2" r="10" fill="#00782A" data-check="ignore"/>
+<path d="M605,324.2 L609,328.4 L615.5,319.8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="628" y="329.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="628" dy="0">Same account. The</tspan><tspan x="628" dy="16.2">app checks the</tspan><tspan x="628" dy="16.2">certificate against</tspan><tspan x="628" dy="16.2">your domain.</tspan></text>
+<path d="M12,398.25 L788,398.25" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="12" y="398.2" width="776" height="107.2" fill="#FBF8F2" data-check="ignore"/>
+<text x="28" y="420.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Files, blogs, web</tspan><tspan x="28" dy="18.8">chat</tspan></text>
+<circle cx="210" cy="415.2" r="10" fill="#00782A" data-check="ignore"/>
+<path d="M205,415.2 L209,419.4 L215.5,410.8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="228" y="420.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="228" dy="0">upload., social. and</tspan><tspan x="228" dy="16.2">/web.</tspan></text>
+<circle cx="410" cy="415.2" r="10" fill="#0098D4" data-check="ignore"/>
+<path d="M405,415.2 L415,415.2 M410.5,412.2 L415,415.2 L410.5,418.2" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="428" y="420.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="428" dy="0">Only at their normal</tspan><tspan x="428" dy="16.2">names, through Tor if</tspan><tspan x="428" dy="16.2">the app sends</tspan><tspan x="428" dy="16.2">everything through</tspan><tspan x="428" dy="16.2">Tor.</tspan></text>
+<circle cx="610" cy="415.2" r="10" fill="#0098D4" data-check="ignore"/>
+<path d="M605,415.2 L615,415.2 M610.5,412.2 L615,415.2 L610.5,418.2" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="628" y="420.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="628" dy="0">Only at their normal</tspan><tspan x="628" dy="16.2">names, not over I2P.</tspan></text>
+<path d="M12,505.5 L788,505.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="527.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Other servers</tspan></text>
+<circle cx="210" cy="522.5" r="10" fill="#00782A" data-check="ignore"/>
+<path d="M205,522.5 L209,526.7 L215.5,518" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="228" y="527.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="228" dy="0">Federation as usual.</tspan></text>
+<circle cx="410" cy="522.5" r="10" fill="#DC241F" data-check="ignore"/>
+<path d="M405.8,518.3 L414.2,526.7 M414.2,518.3 L405.8,526.7" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="428" y="527.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="428" dy="0">Servers that exist only</tspan><tspan x="428" dy="16.2">as an onion. Normal</tspan><tspan x="428" dy="16.2">domains: as always.</tspan></text>
+<circle cx="610" cy="522.5" r="10" fill="#DC241F" data-check="ignore"/>
+<path d="M605.8,518.3 L614.2,526.7 M614.2,518.3 L605.8,526.7" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="628" y="527.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="628" dy="0">Not over I2P.</tspan></text>
+<path d="M12,580.25 L788,580.25" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="12" y="580.2" width="776" height="58.5" fill="#FBF8F2" data-check="ignore"/>
+<text x="28" y="602.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Calls</tspan></text>
+<circle cx="210" cy="597.2" r="10" fill="#00782A" data-check="ignore"/>
+<path d="M205,597.2 L209,601.5 L215.5,592.8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="228" y="602.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="228" dy="0">Through the relay on</tspan><tspan x="228" dy="16.2">your server.</tspan></text>
+<circle cx="410" cy="597.2" r="10" fill="#FFFFFF" stroke="#A0A5A9" stroke-width="2.5" data-check="ignore"/>
+<path d="M406.5,594.8 Q406.5,591 410,591 Q414,591 414,595 Q414,597.5 410,598.5 L410,600" fill="none" stroke="#A0A5A9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="410" cy="602.8" r="1.2" fill="#A0A5A9" data-check="ignore"/>
+<text x="428" y="602.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="428" dy="0">Not known to work.</tspan><tspan x="428" dy="16.2">Tor carries only TCP.</tspan></text>
+<circle cx="610" cy="597.2" r="10" fill="#FFFFFF" stroke="#A0A5A9" stroke-width="2.5" data-check="ignore"/>
+<path d="M606.5,594.8 Q606.5,591 610,591 Q614,591 614,595 Q614,597.5 610,598.5 L610,600" fill="none" stroke="#A0A5A9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="610" cy="602.8" r="1.2" fill="#A0A5A9" data-check="ignore"/>
+<text x="628" y="602.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="628" dy="0">The guide does not</tspan><tspan x="628" dy="16.2">cover it.</tspan></text>
+<path d="M12,638.75 L788,638.75" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="660.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Country filter</tspan></text>
+<circle cx="210" cy="655.8" r="10" fill="#00782A" data-check="ignore"/>
+<path d="M205,655.8 L209,660 L215.5,651.2" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="228" y="660.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="228" dy="0">Applies when</tspan><tspan x="228" dy="16.2">GEO_COUNTRIES is</tspan><tspan x="228" dy="16.2">set.</tspan></text>
+<circle cx="410" cy="655.8" r="10" fill="#DC241F" data-check="ignore"/>
+<path d="M405.8,651.5 L414.2,660 M414.2,651.5 L405.8,660" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="428" y="660.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="428" dy="0">Not filtered: the filter</tspan><tspan x="428" dy="16.2">does not see Tor</tspan><tspan x="428" dy="16.2">users.</tspan></text>
+<circle cx="610" cy="655.8" r="10" fill="#DC241F" data-check="ignore"/>
+<path d="M605.8,651.5 L614.2,660 M614.2,651.5 L605.8,660" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="628" y="660.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="628" dy="0">Not filtered.</tspan></text>
+<path d="M12,713.5 L788,713.5" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="12" y="713.5" width="776" height="74.8" fill="#FBF8F2" data-check="ignore"/>
+<text x="28" y="735.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Wrong-password</tspan><tspan x="28" dy="18.8">limit</tspan></text>
+<path d="M210,721.5 L220.4,739.5 L199.6,739.5 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M210,727.8 L210,733.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="210" cy="736.4" r="1.3" fill="#FFFFFF" data-check="ignore"/>
+<text x="228" y="735.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="228" dy="0">Per address. Apps on</tspan><tspan x="228" dy="16.2">443 share the edge's</tspan><tspan x="228" dy="16.2">address.</tspan></text>
+<path d="M410,721.5 L420.4,739.5 L399.6,739.5 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M410,727.8 L410,733.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="410" cy="736.4" r="1.3" fill="#FFFFFF" data-check="ignore"/>
+<text x="428" y="735.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="428" dy="0">Every Tor login counts</tspan><tspan x="428" dy="16.2">as one address.</tspan></text>
+<path d="M610,721.5 L620.4,739.5 L599.6,739.5 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M610,727.8 L610,733.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="610" cy="736.4" r="1.3" fill="#FFFFFF" data-check="ignore"/>
+<text x="628" y="735.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="628" dy="0">Every I2P login counts</tspan><tspan x="628" dy="16.2">as one address.</tspan></text>
+<path d="M12,788.25 L788,788.25" fill="none" stroke="#D9D2C5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<!-- panels -->
+<g id="panels">
+<rect x="12" y="806.2" width="776" height="158" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="836.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">01 TURN IT ON</tspan></text>
+<path d="M28,845.2 L772,845.2" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="864" r="3.5" fill="#6950A1" data-check="ignore"/>
+<text x="44" y="868.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Add tor or i2p to PROFILES in .env, then make deploy.</tspan></text>
+<circle cx="32" cy="887.5" r="3.5" fill="#6950A1" data-check="ignore"/>
+<text x="44" y="891.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Expect up: onion &lt;address&gt;.onion or up: i2p &lt;address&gt;.b32.i2p. The front page shows both</tspan><tspan x="44" dy="17.5">addresses.</tspan></text>
+<circle cx="32" cy="928.5" r="3.5" fill="#6950A1" data-check="ignore"/>
+<text x="44" y="932.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">A new I2P address can take up to 10 minutes before I2P finds it.</tspan></text>
+<rect x="12" y="978.2" width="776" height="134.5" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1008.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">02 KEEP THE ADDRESS</tspan></text>
+<path d="M28,1017.2 L772,1017.2" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="1036" r="3.5" fill="#00A4A7" data-check="ignore"/>
+<text x="44" y="1040.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Each address comes from a key in data/tor-data or data/i2pd-data on the server. A new key is a new</tspan><tspan x="44" dy="17.5">address.</tspan></text>
+<circle cx="32" cy="1077" r="3.5" fill="#00A4A7" data-check="ignore"/>
+<text x="44" y="1081.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">make deploy and restarts keep the key; make backup copies it (chapter 18).</tspan></text>
+</g>
+<!-- key -->
+<g id="key">
+<text x="16" y="1145.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="16" dy="0">KEY</tspan></text>
+<circle cx="76" cy="1140.8" r="10" fill="#00782A" data-check="ignore"/>
+<path d="M71,1140.8 L75,1145 L81.5,1136.2" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="96" y="1145.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="96" dy="0">yes</tspan></text>
+<circle cx="154.2" cy="1140.8" r="10" fill="#DC241F" data-check="ignore"/>
+<path d="M150,1136.5 L158.4,1145 M158.4,1136.5 L150,1145" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="174.2" y="1145.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="174.2" dy="0">no</tspan></text>
+<circle cx="225.6" cy="1140.8" r="10" fill="#0098D4" data-check="ignore"/>
+<path d="M220.6,1140.8 L230.6,1140.8 M226.1,1137.8 L230.6,1140.8 L226.1,1143.8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<text x="245.6" y="1145.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="245.6" dy="0">at the normal name instead</tspan></text>
+<circle cx="475.1" cy="1140.8" r="10" fill="#FFFFFF" stroke="#A0A5A9" stroke-width="2.5" data-check="ignore"/>
+<path d="M471.6,1138.2 Q471.6,1134.5 475.1,1134.5 Q479.1,1134.5 479.1,1138.5 Q479.1,1141 475.1,1142 L475.1,1143.5" fill="none" stroke="#A0A5A9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="475.1" cy="1146.2" r="1.2" fill="#A0A5A9" data-check="ignore"/>
+<text x="495.1" y="1145.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="495.1" dy="0">not known</tspan></text>
+<path d="M602.4,1131.8 L612.8,1149.8 L592,1149.8 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M602.4,1138 L602.4,1143.8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="602.4" cy="1146.7" r="1.3" fill="#FFFFFF" data-check="ignore"/>
+<text x="622.4" y="1145.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="622.4" dy="0">shared limit</tspan></text>
+</g>
+<!-- footer -->
+<g id="footer">
+<text x="16" y="1178.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="16" dy="0">Sources: guide chapters 7, 16, 17, 20.</tspan></text>
+</g>
+</svg>

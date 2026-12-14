@@ -1,0 +1,62 @@
+# ─────────────────────────────────────────────────────────────────────
+# Guide site → GitLab Pages.
+#
+# Nothing here publishes on its own:
+#
+#   docs:check   automatic  builds the guide with --strict; never publishes
+#   pages        manual     builds and publishes to Pages (default branch)
+#
+# A push to the default branch runs docs:check. When it is green, open
+# Build ▸ Pipelines, open the pipeline, and press ▶ on `pages`. A push
+# never publishes anything by itself.
+#
+# Custom domain (optional)
+#   1. Deploy ▸ Pages ▸ Add domain: add docs.example.com
+#   2. DNS: CNAME docs.example.com → <namespace>.gitlab.io
+#   3. Settings ▸ CI/CD ▸ Variables: DOCS_CNAME=docs.example.com
+# ─────────────────────────────────────────────────────────────────────
+stages: [validate, deploy]
+
+default:
+  image:
+    name: squidfunk/mkdocs-material:9.8.2
+    entrypoint: [""]
+
+variables:
+  MKDOCS_CONFIG: docs/website/mkdocs.yml
+  NO_MKDOCS_2_WARNING: "1"
+
+# Build only. Catches broken links and nav entries before anyone deploys.
+docs:check:
+  stage: validate
+  script:
+    - mkdocs build --strict --config-file "$MKDOCS_CONFIG" --site-dir /tmp/docs-check
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "web"
+  interruptible: true
+
+# The only job that publishes. It is a button, never a push trigger.
+pages:
+  stage: deploy
+  script:
+    - |
+      set -eu
+      if [ -n "${DOCS_CNAME:-}" ]; then
+        SITE_URL="https://${DOCS_CNAME%/}/"
+      else
+        SITE_URL="${CI_PAGES_URL%/}/"
+      fi
+      export SITE_URL
+      echo "Publishing the guide to $SITE_URL"
+      mkdocs build --strict --config-file "$MKDOCS_CONFIG" --site-dir "$CI_PROJECT_DIR/public"
+      test -f "$CI_PROJECT_DIR/public/index.html"
+      echo "Published: $SITE_URL"
+  artifacts:
+    paths: [public]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+  allow_failure: true
+  resource_group: pages

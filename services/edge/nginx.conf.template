@@ -1,0 +1,306 @@
+worker_processes auto;
+error_log /dev/stderr warn;
+pid /run/nginx.pid;
+
+events {
+    worker_connections 1024;
+}
+
+stream {
+    resolver 127.0.0.11 valid=10s ipv6=off;
+
+    map $ssl_preread_server_name $acme_route {
+        hostnames;
+        default ${DOMAIN}.certs:443;
+    }
+    map $ssl_preread_server_name $web_route {
+        hostnames;
+        default 127.0.0.1:8443;
+    }
+    map $ssl_preread_server_name $no_alpn_route {
+        ${DOMAIN} ${DOMAIN}.prosody:5223;
+        conference.${DOMAIN} ${DOMAIN}.prosody:5270;
+        turns.${DOMAIN} ${TURN_PRIVATE_IP}:5349;
+        default $web_route;
+    }
+    map $ssl_preread_alpn_protocols $route {
+        ~\bacme-tls/1\b   $acme_route;
+        ~\bxmpp-client\b  ${DOMAIN}.prosody:5223;
+        ~\bxmpp-server\b  ${DOMAIN}.prosody:5270;
+        ""                $no_alpn_route;
+        default           $web_route;
+    }
+
+    map $route $outer_route {
+        127.0.0.1:8443 127.0.0.1:8443;
+        default        127.0.0.1:15000;
+    }
+
+    geo $geo_ok {
+        ranges;
+        default 0;
+        10.0.0.0-10.255.255.255 1;
+        127.0.0.0-127.255.255.255 1;
+        172.16.0.0-172.31.255.255 1;
+        192.168.0.0-192.168.255.255 1;
+        include /etc/nginx/geo/allow.conf;
+    }
+    map $ssl_preread_alpn_protocols $acme {
+        ~\bacme-tls/1\b 1;
+        default         0;
+    }
+    map "$geo_ok$acme" $gated {
+        "00"    127.0.0.1:15001;
+        default $outer_route;
+    }
+    map $gated $stream_log {
+        127.0.0.1:15001 0;
+        default         1;
+    }
+    log_format stream '$remote_addr [$time_local] $ssl_preread_server_name '
+                      '"$ssl_preread_alpn_protocols" $route $status '
+                      '$bytes_sent $bytes_received $session_time';
+
+    server {
+        listen 443;
+        ssl_preread on;
+        access_log ${EDGE_STREAM_LOG};
+        proxy_pass $gated;
+        proxy_protocol on;
+        proxy_connect_timeout 10s;
+        proxy_timeout 24h;
+    }
+
+    server {
+        listen 127.0.0.1:15000 proxy_protocol;
+        ssl_preread on;
+        proxy_pass $route;
+        proxy_connect_timeout 10s;
+        proxy_timeout 24h;
+    }
+
+    server {
+        listen 127.0.0.1:15001;
+        error_log /dev/stderr crit;
+        proxy_pass 127.0.0.1:15005;
+    }
+    server {
+        listen 127.0.0.1:15005;
+        ssl_preread on;
+        return "";
+    }
+}
+
+http {
+    include /etc/nginx/mime.types;
+    log_format vcombined '$host $remote_addr - $remote_user [$time_local] '
+                         '"$request" $status $body_bytes_sent '
+                         '"$http_referer" "$http_user_agent"';
+    access_log ${EDGE_HTTP_LOG};
+    resolver 127.0.0.11 valid=10s ipv6=off;
+    server_tokens off;
+    set_real_ip_from 127.0.0.1;
+    real_ip_header proxy_protocol;
+
+    ssl_certificate /run/edge/cert.pem;
+    ssl_certificate_key /run/edge/key.pem;
+    ssl_protocols TLSv1.3;
+
+    log_format anubis '$time_iso8601 $http_x_real_ip "$request" $status '
+                      'rule=$http_x_anubis_rule action=$http_x_anubis_action '
+                      'status=$http_x_anubis_status "$http_user_agent"';
+    server {
+        listen 8081;
+        access_log /dev/stdout anubis;
+        root /etc/nginx/www;
+    }
+
+    server {
+        listen 127.0.0.1:8443 ssl default_server proxy_protocol;
+        http2 on;
+        server_name ${DOMAIN};
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header X-Frame-Options SAMEORIGIN always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        proxy_hide_header Strict-Transport-Security;
+        proxy_hide_header X-Content-Type-Options;
+        proxy_hide_header X-Frame-Options;
+        proxy_hide_header Referrer-Policy;
+        location / {
+            return 404;
+        }
+        location = / {
+            set $anubis ${DOMAIN}.anubis:8923;
+            proxy_pass http://$anubis;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Http-Version $server_protocol;
+            proxy_set_header X-TLS-SNI-Name $ssl_server_name;
+        }
+        location /.within.website/ {
+            set $anubis ${DOMAIN}.anubis:8923;
+            proxy_pass http://$anubis;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Http-Version $server_protocol;
+            proxy_set_header X-TLS-SNI-Name $ssl_server_name;
+        }
+        location ~ ^/\.within\.website/x/cmd/anubis/static/img/(happy|pensive|reject)\.webp$ {
+            alias /etc/nginx/anubis-img/$1.webp;
+        }
+        location ~ ^/\.well-known/host-meta(\.json)?$ {
+            set $prosody_http ${DOMAIN}.prosody:5280;
+            proxy_pass http://$prosody_http;
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $remote_addr;
+        }
+        location ~ ^/(invites_page|register|register_apps|share)(/|$) {
+            set $prosody_http ${DOMAIN}.prosody:5280;
+            proxy_pass http://$prosody_http;
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $remote_addr;
+        }
+        location /web/theme/ {
+            alias /etc/nginx/www/theme/;
+            access_log off;
+        }
+        location /web {
+            set $prosody_http ${DOMAIN}.prosody:5280;
+            proxy_pass http://$prosody_http;
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $remote_addr;
+        }
+        location /xmpp-websocket {
+            set $prosody_http ${DOMAIN}.prosody:5280;
+            proxy_pass http://$prosody_http;
+            proxy_set_header Host $host;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_read_timeout 24h;
+            proxy_send_timeout 24h;
+        }
+        location /http-bind {
+            set $prosody_http ${DOMAIN}.prosody:5280;
+            proxy_pass http://$prosody_http;
+            proxy_set_header Host $host;
+            proxy_http_version 1.1;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_read_timeout 180s;
+        }
+        location /file_share/ {
+            set $prosody_http ${DOMAIN}.prosody:5280;
+            client_max_body_size ${UPLOAD_MAX_BYTES};
+            proxy_pass http://$prosody_http;
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_http_version 1.1;
+            proxy_request_buffering off;
+            proxy_buffering off;
+        }
+    }
+
+    server {
+        listen 127.0.0.1:8443 ssl proxy_protocol;
+        http2 on;
+        server_name join.${DOMAIN};
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header X-Frame-Options DENY always;
+        add_header Referrer-Policy same-origin always;
+        proxy_hide_header Strict-Transport-Security;
+        proxy_hide_header X-Content-Type-Options;
+        proxy_hide_header X-Frame-Options;
+        proxy_hide_header Referrer-Policy;
+        set $authentik ${DOMAIN}.authentik:9000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        location / {
+            return 404;
+        }
+        location = / {
+            return 302 https://$host/if/flow/signup/;
+        }
+        location /static/ {
+            proxy_pass http://$authentik;
+        }
+        location ~ ^/(if/flow|api/v3/flows/executor)/signup/$ {
+            limit_req zone=signup burst=40 nodelay;
+            proxy_pass http://$authentik;
+        }
+        location = /ws/client/ {
+            limit_req zone=signup_ws burst=40 nodelay;
+            proxy_pass http://$authentik;
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_set_header X-Forwarded-Proto https;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
+        }
+    }
+    limit_req_zone $binary_remote_addr zone=signup:1m rate=20r/m;
+    limit_req_zone $binary_remote_addr zone=signup_ws:1m rate=20r/m;
+    limit_req_status 429;
+
+    map $http_upgrade $connection_upgrade {
+        default upgrade;
+        ''      close;
+    }
+    server {
+        listen 127.0.0.1:8443 ssl proxy_protocol;
+        http2 on;
+        server_name social.${DOMAIN};
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header X-Frame-Options SAMEORIGIN always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        proxy_hide_header Strict-Transport-Security;
+        proxy_hide_header X-Content-Type-Options;
+        proxy_hide_header X-Frame-Options;
+        proxy_hide_header Referrer-Policy;
+        client_max_body_size ${UPLOAD_MAX_BYTES};
+        location / {
+            set $movim ${DOMAIN}.movim:80;
+            proxy_pass http://$movim;
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_set_header X-Forwarded-Proto https;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection $connection_upgrade;
+            proxy_read_timeout 1800s;
+            proxy_send_timeout 1800s;
+        }
+    }
+
+    server {
+        listen 127.0.0.1:8443 ssl proxy_protocol;
+        http2 on;
+        server_name upload.${DOMAIN};
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header X-Frame-Options SAMEORIGIN always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        proxy_hide_header Strict-Transport-Security;
+        proxy_hide_header X-Content-Type-Options;
+        proxy_hide_header X-Frame-Options;
+        proxy_hide_header Referrer-Policy;
+        client_max_body_size ${UPLOAD_MAX_BYTES};
+        location / {
+            return 404;
+        }
+        location /file_share/ {
+            set $prosody_http ${DOMAIN}.prosody:5280;
+            proxy_pass http://$prosody_http;
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_http_version 1.1;
+            proxy_request_buffering off;
+            proxy_buffering off;
+        }
+    }
+}

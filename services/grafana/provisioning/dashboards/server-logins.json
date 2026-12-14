@@ -1,0 +1,677 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "description": "SSH logins to the server (accepted and failed) and every sudo command, from the host journal. Journal lines carry no country: the address is as sshd wrote it.",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "refresh": "",
+  "schemaVersion": 39,
+  "tags": [
+    "server",
+    "victorialogs"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Server logins",
+  "uid": "server-logins",
+  "version": 1,
+  "panels": [
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "stat",
+      "title": "SSH logins",
+      "description": "Accepted ssh logins.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND service:in(\"sshd-session\",\"sshd\") AND (_msg:\"Accepted publickey\" OR _msg:\"Accepted password\" OR _msg:\"Accepted keyboard-interactive\") | stats count() as logins"
+        }
+      ],
+      "id": 1,
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "stat",
+      "title": "Failed SSH attempts",
+      "description": "Wrong password, unknown user or key refused. Port 22 is open to the internet, so this is never zero; fail2ban bans after 5 in 10 minutes.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND service:in(\"sshd-session\",\"sshd\") AND (_msg:\"Failed\" OR _msg:\"Invalid user\" OR _msg:\"authenticating user\") | stats count() as failed"
+        }
+      ],
+      "id": 2,
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "stat",
+      "title": "sudo commands",
+      "description": "Commands run with sudo.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND service:\"sudo\" AND _msg:\"COMMAND=\" AND NOT (_msg:\"incorrect password\" OR _msg:\"NOT in sudoers\" OR _msg:\"command not allowed\") | stats count() as commands"
+        }
+      ],
+      "id": 3,
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "stat",
+      "title": "sudo refused",
+      "description": "Wrong password, not in sudoers, or command not allowed.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND service:\"sudo\" AND (_msg:\"incorrect password\" OR _msg:\"NOT in sudoers\" OR _msg:\"command not allowed\" OR _msg:\"authentication failure\") | stats count() as refused"
+        }
+      ],
+      "id": 4,
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "table",
+      "title": "Logins by account, address and key",
+      "description": "One row per account, source address and key type. A new account or address here is the thing to check.",
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND service:in(\"sshd-session\",\"sshd\") AND (_msg:\"Accepted publickey\" OR _msg:\"Accepted password\" OR _msg:\"Accepted keyboard-interactive\") | extract \"Accepted <method> for <user> from <ip> port \" from _msg | extract \"ssh2: <keytype> \" from _msg | stats by (user, ip, method, keytype) count() as logins | sort by (logins desc)"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "user": 0,
+              "ip": 1,
+              "method": 2,
+              "keytype": 3,
+              "logins": 4
+            },
+            "renameByName": {
+              "user": "account",
+              "ip": "from",
+              "keytype": "key"
+            }
+          }
+        }
+      ],
+      "id": 5,
+      "gridPos": {
+        "h": 8,
+        "w": 14,
+        "x": 0,
+        "y": 5
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "timeseries",
+      "title": "Logins per hour, by account",
+      "description": "When each account logged in.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 40,
+            "lineWidth": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "statsRange",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND service:in(\"sshd-session\",\"sshd\") AND (_msg:\"Accepted publickey\" OR _msg:\"Accepted password\" OR _msg:\"Accepted keyboard-interactive\") | extract \"Accepted <_> for <user> from \" from _msg | stats by (_time:1h, user) count() as logins",
+          "legendFormat": "{{user}}"
+        }
+      ],
+      "id": 6,
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 14,
+        "y": 5
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "table",
+      "title": "Failed SSH attempts by address",
+      "description": "Addresses that tried and failed, most attempts first.",
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND service:in(\"sshd-session\",\"sshd\") AND (_msg:\"Failed\" OR _msg:\"Invalid user\" OR _msg:\"authenticating user\") | extract_regexp `from (?P<ip>[0-9a-fA-F.:]+) port` from _msg | stats by (ip) count() as attempts | sort by (attempts desc) | limit 25"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "ip": 0,
+              "attempts": 1
+            },
+            "renameByName": {
+              "ip": "from"
+            }
+          }
+        }
+      ],
+      "id": 7,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 13
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "table",
+      "title": "sudo by account and run-as",
+      "description": "Who ran sudo, as whom.",
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND service:\"sudo\" AND _msg:\"COMMAND=\" AND NOT (_msg:\"incorrect password\" OR _msg:\"NOT in sudoers\" OR _msg:\"command not allowed\") | extract_regexp `^\\s*(?P<user>\\S+) :` from _msg | extract \"USER=<runas> ;\" from _msg | stats by (user, runas) count() as commands | sort by (commands desc)"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "user": 0,
+              "runas": 1,
+              "commands": 2
+            },
+            "renameByName": {
+              "user": "account",
+              "runas": "as"
+            }
+          }
+        }
+      ],
+      "id": 8,
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 8,
+        "y": 13
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "table",
+      "title": "Most-run sudo commands",
+      "description": "The 25 commands run most often.",
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "stats",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND service:\"sudo\" AND _msg:\"COMMAND=\" AND NOT (_msg:\"incorrect password\" OR _msg:\"NOT in sudoers\" OR _msg:\"command not allowed\") | extract \"COMMAND=<cmd>\" from _msg | stats by (cmd) count() as runs | sort by (runs desc) | limit 25"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "cmd": 0,
+              "runs": 1
+            },
+            "renameByName": {
+              "cmd": "command"
+            }
+          }
+        }
+      ],
+      "id": 9,
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 14,
+        "y": 13
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "table",
+      "title": "sudo commands, newest first",
+      "description": "Last 200 sudo commands with working directory.",
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "instant",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND service:\"sudo\" AND _msg:\"COMMAND=\" AND NOT (_msg:\"incorrect password\" OR _msg:\"NOT in sudoers\" OR _msg:\"command not allowed\") | extract_regexp `^\\s*(?P<user>\\S+) :` from _msg | extract \"PWD=<pwd> ;\" from _msg | extract \"USER=<runas> ;\" from _msg | extract \"COMMAND=<cmd>\" from _msg | sort by (_time desc) | limit 200 | fields _time, user, runas, pwd, cmd"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "_time": 0,
+              "user": 1,
+              "runas": 2,
+              "pwd": 3,
+              "cmd": 4
+            },
+            "renameByName": {
+              "_time": "time",
+              "user": "account",
+              "runas": "as",
+              "pwd": "in",
+              "cmd": "command"
+            }
+          }
+        }
+      ],
+      "id": 10,
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 21
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "logs",
+      "title": "SSH logins, newest first",
+      "description": "Accepted ssh logins.",
+      "options": {
+        "showTime": true,
+        "showLabels": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending",
+        "enableLogDetails": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "instant",
+          "editorMode": "code",
+          "expr": "area:\"journal\" AND service:in(\"sshd-session\",\"sshd\") AND (_msg:\"Accepted publickey\" OR _msg:\"Accepted password\" OR _msg:\"Accepted keyboard-interactive\")"
+        }
+      ],
+      "id": 11,
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 31
+      }
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "type": "logs",
+      "title": "Failed SSH attempts and refused sudo, newest first",
+      "description": "Expect failed SSH from the internet; refused sudo should be empty.",
+      "options": {
+        "showTime": true,
+        "showLabels": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending",
+        "enableLogDetails": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "queryType": "instant",
+          "editorMode": "code",
+          "expr": "(area:\"journal\" AND service:in(\"sshd-session\",\"sshd\") AND (_msg:\"Failed\" OR _msg:\"Invalid user\" OR _msg:\"authenticating user\")) OR (area:\"journal\" AND service:\"sudo\" AND (_msg:\"incorrect password\" OR _msg:\"NOT in sudoers\" OR _msg:\"command not allowed\" OR _msg:\"authentication failure\"))"
+        }
+      ],
+      "id": 12,
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 39
+      }
+    }
+  ]
+}

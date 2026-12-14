@@ -1,0 +1,186 @@
+# ======================================================================
+#  xmpp-megabox .gitignore
+#  What never belongs in this repo: secrets, server state, generated
+#  output, and per-machine files from editors, operating systems and AI
+#  coding assistants.
+# ======================================================================
+
+
+# ----------------------------------------------------------------------
+#  Secrets
+# ----------------------------------------------------------------------
+
+# Your settings, passwords and the backup key. .env.example (tracked)
+# documents every key; the glob catches copies like .env.old too.
+.env
+.env.*
+!.env.example
+
+# Private keys and certificates, wherever they land.
+*.pem
+*.key
+
+# DNS provider API credentials for CERTS=dns:<provider>, copied from
+# .env to the server by make deploy.
+certs.env
+
+
+# ----------------------------------------------------------------------
+#  Server state and your data
+# ----------------------------------------------------------------------
+
+# Accounts, messages and certificates, made on the server at first start.
+/data/
+
+# make backup and make pack write here. Encrypted, but still your data.
+backups/
+
+# Bridge config with real room names and tokens; the example in
+# services/matterbridge/ is tracked.
+/matterbridge.toml
+
+
+# ----------------------------------------------------------------------
+#  Deploy: OpenTofu and Ansible
+# ----------------------------------------------------------------------
+
+# OpenTofu state holds the server's IDs and address. Losing it from git
+# is fine; leaking it is not. deploy/.terraform.lock.hcl IS tracked.
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfplan
+crash.log
+crash.*.log
+deploy/oracle.auto.tfvars
+
+# The deploy key, known_hosts, plugin and image caches.
+deploy/.cache/
+
+# Ansible writes these after a failed run.
+*.retry
+
+
+# ----------------------------------------------------------------------
+#  Generated output
+# ----------------------------------------------------------------------
+
+# The guide website (docs/website, and public/ in GitLab CI), rebuilt
+# on demand.
+site/
+/public/
+
+# make report output (GoAccess traffic page) and its partial download.
+/goaccess.html
+/goaccess.html.part
+
+# The front page is rendered at deploy time; only the theme is source.
+/services/edge/www/*
+!/services/edge/www/theme/
+
+# Python bytecode and virtual environments.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Dependency trees. Nothing here installs packages on the host; if one
+# appears, someone ran a package manager outside Docker.
+node_modules/
+
+
+# ----------------------------------------------------------------------
+#  AI coding assistants
+#  Per-machine settings, chat history and instruction files. They
+#  describe one person's setup, not the project.
+# ----------------------------------------------------------------------
+
+# Claude Code
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+
+# Planning files some assistant plugins write at the repo root.
+/task_plan.md
+/findings.md
+/progress.md
+
+# Cursor
+.cursor/
+.cursorrules
+.cursorignore
+.cursorindexingignore
+
+# GitHub Copilot
+.github/copilot-instructions.md
+
+# Aider
+.aider*
+
+# Continue
+.continue/
+
+# Windsurf and Codeium
+.windsurf/
+.windsurfrules
+.codeium/
+
+# Cline, Roo Code, Kilo Code
+.clinerules
+.cline/
+.roo/
+.roomodes
+.kilocode/
+
+# Gemini CLI
+.gemini/
+GEMINI.md
+
+# OpenAI Codex CLI, opencode, and the shared AGENTS.md convention
+.codex/
+.opencode/
+AGENTS.md
+
+# Others: SpecStory chat history, Serena, JetBrains Junie, Amazon Q
+.specstory/
+.serena/
+.junie/
+.amazonq/
+
+
+# ----------------------------------------------------------------------
+#  Editors
+# ----------------------------------------------------------------------
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+\#*\#
+.#*
+.*.kate-swp
+
+
+# ----------------------------------------------------------------------
+#  Operating systems and sync tools
+# ----------------------------------------------------------------------
+
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+.directory
+.~lock.*#
+.syncthing.*.tmp
+
+
+# ----------------------------------------------------------------------
+#  Backup and scratch copies
+# ----------------------------------------------------------------------
+
+*.bak
+*.orig
+*.rej
+*.tmp

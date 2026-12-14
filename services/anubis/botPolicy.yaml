@@ -1,0 +1,16 @@
+# Front page policy: deny known bad clients, challenge everyone else.
+# No ALLOW rules: search crawlers, curl and scripts get the same
+# proof-of-work check as browsers, and fail it without JavaScript.
+bots:
+  - import: (data)/bots/_deny-pathological.yaml
+  - import: (data)/meta/ai-block-aggressive.yaml
+  - import: (data)/common/domain-fronting.yaml
+  - import: (data)/crawlers/xai.yaml
+  - name: challenge-everyone
+    path_regex: .*
+    action: CHALLENGE
+    challenge:
+      algorithm: hashx
+      difficulty: 18
+      extensions:
+        - css-load

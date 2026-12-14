@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1967" viewBox="0 0 800 1967" role="img">
+<title>xmpp-megabox: bridges to other networks</title>
+<desc>One XMPP account reaches ten networks: Prosody hands messages to a gateway on your server for each network (SMS goes to JMP instead, nothing on the server). Each row gives the gateway software, its address, how you sign in and its limits. Sources: guide chapter 21 and its bridges pages.</desc>
+<defs>
+</defs>
+<!-- background -->
+<g id="background"><rect x="0" y="0" width="800" height="1967" fill="#F4EFE6"/></g>
+<!-- title block -->
+<g id="title">
+<circle cx="46" cy="46" r="20" fill="none" stroke="#DC241F" stroke-width="7" data-check="ignore"/>
+<rect x="33" y="41" width="26" height="10" fill="#DC241F" rx="2" data-check="ignore"/>
+<text x="82" y="32" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" font-weight="bold" letter-spacing="1"><tspan x="82" dy="0">XMPP-MEGABOX · GUIDE 21</tspan></text>
+<text x="82" y="66" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="30" fill="#1A1A1A" font-weight="bold"><tspan x="82" dy="0">BRIDGES TO OTHER NETWORKS</tspan></text>
+<text x="24" y="106" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#4A4A4A"><tspan x="24" dy="0">Your contacts there show up in your app as addresses like</tspan><tspan x="24" dy="20">alice@signal.chat.example.com.</tspan></text>
+</g>
+<!-- map: trunk from your account through the gateways -->
+<g id="map">
+<rect x="12" y="152" width="776" height="1171.8" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="182" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" letter-spacing="1"><tspan x="28" dy="0">ONE ACCOUNT, TEN NETWORKS</tspan></text>
+<text x="772" y="182" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" font-weight="bold" text-anchor="end" letter-spacing="1"><tspan x="772" dy="0">TOP TO BOTTOM</tspan></text>
+<rect x="116" y="350" width="68" height="851.2" fill="#EFE9DE" rx="10" stroke="#1A1A1A" stroke-width="1.5" data-check="ignore" stroke-dasharray="6 5"/>
+<path d="M197.1,368.9 L197.1,363.9 Q197.1,358.4 202,358.4 Q206.9,358.4 206.9,361.8" fill="none" stroke="#DC241F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<rect x="193.8" y="368.4" width="16.5" height="12.6" fill="#DC241F" rx="2" data-check="ignore"/>
+<text x="222" y="368" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="222" dy="0">GATEWAYS ON YOUR SERVER</tspan></text>
+<text x="222" y="386" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="222" dy="0">They see your messages: end-to-end encryption ends here.</tspan></text>
+<path d="M56,228 L56,1132.5" fill="none" stroke="#7A7368" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M56,406 L150,406" fill="none" stroke="#003688" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="406" r="10" fill="#FFFFFF" stroke="#003688" stroke-width="3.5"/>
+<text x="200" y="411" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="200" dy="0">Matrix · matridge</tspan></text>
+<text x="200" y="429.8" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#003688"><tspan x="200" dy="0">matrix.chat.example.com</tspan></text>
+<text x="200" y="447" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="200" dy="0">Homeserver, user and password.</tspan></text>
+<path d="M56,484.5 L150,484.5" fill="none" stroke="#00A4A7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="484.5" r="10" fill="#FFFFFF" stroke="#00A4A7" stroke-width="3.5"/>
+<text x="200" y="489.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="200" dy="0">Mattermost · matteridge</tspan></text>
+<text x="200" y="508.2" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#00686A"><tspan x="200" dy="0">mattermost.chat.example.com</tspan></text>
+<text x="200" y="525.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="200" dy="0">Server address and an MMAUTH_TOKEN.</tspan></text>
+<path d="M56,563 L150,563" fill="none" stroke="#B36305" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="563" r="10" fill="#FFFFFF" stroke="#B36305" stroke-width="3.5"/>
+<text x="200" y="568" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="200" dy="0">IRC · biboumi</tspan></text>
+<text x="200" y="586.8" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#B36305"><tspan x="200" dy="0">irc.chat.example.com</tspan></text>
+<text x="200" y="604" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="200" dy="0">No sign-up. Join #channel%irc.example.net@irc.chat.example.com.</tspan></text>
+<path d="M56,641.5 L150,641.5" fill="none" stroke="#F3A9BB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="641.5" r="10" fill="#FFFFFF" stroke="#F3A9BB" stroke-width="3.5"/>
+<text x="200" y="646.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="200" dy="0">Mirrored room · matterbridge</tspan></text>
+<text x="200" y="665.2" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#A8506A"><tspan x="200" dy="0">conference.chat.example.com</tspan></text>
+<text x="200" y="682.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="200" dy="0">A bot mirrors one group chat into rooms on other networks: [irc] &lt;bob&gt; hello. Set</tspan><tspan x="200" dy="17.5">up in matterbridge.toml next to .env.</tspan></text>
+<path d="M209,708.3 L217.4,722.7 L200.6,722.7 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M209,713.3 L209,717.9" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="209" cy="720.3" r="1" fill="#FFFFFF" data-check="ignore"/>
+<text x="224" y="719.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7A3E00"><tspan x="224" dy="0">Not Libera.Chat: it forbids double bridging.</tspan></text>
+<path d="M56,757.8 L150,757.8" fill="none" stroke="#0098D4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="757.8" r="10" fill="#FFFFFF" stroke="#0098D4" stroke-width="3.5"/>
+<text x="200" y="762.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="200" dy="0">Signal · slidgnal</tspan></text>
+<text x="200" y="781.5" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#00648C"><tspan x="200" dy="0">signal.chat.example.com</tspan></text>
+<text x="200" y="798.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="200" dy="0">QR code: the gateway becomes a linked device.</tspan></text>
+<path d="M209,807 L217.4,821.5 L200.6,821.5 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M209,812.1 L209,816.7" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="209" cy="819" r="1" fill="#FFFFFF" data-check="ignore"/>
+<text x="224" y="818.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7A3E00"><tspan x="224" dy="0">Files from XMPP to Signal fail.</tspan></text>
+<path d="M56,856.5 L150,856.5" fill="none" stroke="#00782A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="856.5" r="10" fill="#FFFFFF" stroke="#00782A" stroke-width="3.5"/>
+<text x="200" y="861.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="200" dy="0">WhatsApp · slidge-whatsapp</tspan></text>
+<text x="200" y="880.2" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#00782A"><tspan x="200" dy="0">whatsapp.chat.example.com</tspan></text>
+<text x="200" y="897.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="200" dy="0">QR code: the gateway becomes a linked device.</tspan></text>
+<path d="M209,905.8 L217.4,920.2 L200.6,920.2 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M209,910.8 L209,915.4" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="209" cy="917.8" r="1" fill="#FFFFFF" data-check="ignore"/>
+<text x="224" y="917" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7A3E00"><tspan x="224" dy="0">Sign-in unconfirmed. WhatsApp may lock an account it catches.</tspan></text>
+<path d="M56,955.2 L150,955.2" fill="none" stroke="#6950A1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="955.2" r="10" fill="#FFFFFF" stroke="#6950A1" stroke-width="3.5"/>
+<text x="200" y="960.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="200" dy="0">Telegram · slidgram</tspan></text>
+<text x="200" y="979" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#6950A1"><tspan x="200" dy="0">telegram.chat.example.com</tspan></text>
+<text x="200" y="996.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="200" dy="0">Phone number, API ID and hash, then a code.</tspan></text>
+<path d="M56,1033.8 L150,1033.8" fill="none" stroke="#9B0056" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="1033.8" r="10" fill="#FFFFFF" stroke="#9B0056" stroke-width="3.5"/>
+<text x="200" y="1038.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="200" dy="0">Discord · slidcord</tspan></text>
+<text x="200" y="1057.5" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#9B0056"><tspan x="200" dy="0">discord.chat.example.com</tspan></text>
+<text x="200" y="1074.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="200" dy="0">Your Discord token.</tspan></text>
+<path d="M209,1083 L217.4,1097.5 L200.6,1097.5 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M209,1088.1 L209,1092.7" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="209" cy="1095" r="1" fill="#FFFFFF" data-check="ignore"/>
+<text x="224" y="1094.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7A3E00"><tspan x="224" dy="0">Discord may lock an account it catches.</tspan></text>
+<path d="M56,1132.5 L150,1132.5" fill="none" stroke="#FFD329" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="1132.5" r="10" fill="#FFFFFF" stroke="#FFD329" stroke-width="3.5"/>
+<text x="200" y="1137.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="200" dy="0">Steam · sleamdge</tspan></text>
+<text x="200" y="1156.2" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#8A6D00"><tspan x="200" dy="0">steam.chat.example.com</tspan></text>
+<text x="200" y="1173.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="200" dy="0">Username, password, then a 2FA code.</tspan></text>
+<path d="M209,1181.8 L217.4,1196.2 L200.6,1196.2 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M209,1186.8 L209,1191.4" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="209" cy="1193.8" r="1" fill="#FFFFFF" data-check="ignore"/>
+<text x="224" y="1193" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7A3E00"><tspan x="224" dy="0">Group chats unconfirmed.</tspan></text>
+<path d="M56,1132.5 L56,1217.2 Q56,1231.2 70,1231.2 L150,1231.2" fill="none" stroke="#A0A5A9" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<circle cx="150" cy="1231.2" r="10" fill="#FFFFFF" stroke="#A0A5A9" stroke-width="3.5" stroke-dasharray="4 3"/>
+<text x="200" y="1236.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="200" dy="0">SMS · JMP, hosted at cheogram.com</tspan></text>
+<text x="200" y="1256" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#333333"><tspan x="200" dy="0">$4.99 USD a month. Nothing on your server.</tspan></text>
+<path d="M209,1264.3 L217.4,1278.7 L200.6,1278.7 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M209,1269.3 L209,1273.9" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="209" cy="1276.3" r="1" fill="#FFFFFF" data-check="ignore"/>
+<text x="224" y="1275.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#7A3E00"><tspan x="224" dy="0">Unconfirmed.</tspan></text>
+<circle cx="56" cy="406" r="4" fill="#1A1A1A" data-check="ignore"/>
+<circle cx="56" cy="484.5" r="4" fill="#1A1A1A" data-check="ignore"/>
+<circle cx="56" cy="563" r="4" fill="#1A1A1A" data-check="ignore"/>
+<circle cx="56" cy="641.5" r="4" fill="#1A1A1A" data-check="ignore"/>
+<circle cx="56" cy="757.8" r="4" fill="#1A1A1A" data-check="ignore"/>
+<circle cx="56" cy="856.5" r="4" fill="#1A1A1A" data-check="ignore"/>
+<circle cx="56" cy="955.2" r="4" fill="#1A1A1A" data-check="ignore"/>
+<circle cx="56" cy="1033.8" r="4" fill="#1A1A1A" data-check="ignore"/>
+<circle cx="56" cy="228" r="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+<text x="82" y="233" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="82" dy="0">You: you@chat.example.com, any XMPP app</tspan></text>
+<rect x="43" y="277" width="26" height="34" fill="#FFFFFF" rx="13" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="82" y="299" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="82" dy="0">Prosody, your chat server</tspan></text>
+</g>
+<!-- panels -->
+<g id="panels">
+<rect x="12" y="1341.8" width="776" height="181.5" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1371.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">01 TURN IT ON</tspan></text>
+<path d="M28,1380.8 L772,1380.8" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="1399.5" r="3.5" fill="#00782A" data-check="ignore"/>
+<text x="44" y="1403.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">In .env: add bridges to PROFILES, list the networks in BRIDGES (for example</tspan><tspan x="44" dy="17.5">BRIDGES=matrix,mattermost,irc).</tspan></text>
+<circle cx="32" cy="1440.5" r="3.5" fill="#00782A" data-check="ignore"/>
+<text x="44" y="1444.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Run make deploy. Expect: up: bridges running: matrix mattermost irc.</tspan></text>
+<circle cx="32" cy="1464" r="3.5" fill="#00782A" data-check="ignore"/>
+<text x="44" y="1468.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">A network taken out of BRIDGES is stopped; its data stays in data/bridge-&lt;name&gt;.</tspan></text>
+<circle cx="32" cy="1487.5" r="3.5" fill="#00782A" data-check="ignore"/>
+<text x="44" y="1491.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">WUD moves every gateway except IRC to its newest image.</tspan></text>
+<rect x="12" y="1537.2" width="776" height="164" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1567.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">02 REGISTER, FROM YOUR OWN ACCOUNT</tspan></text>
+<path d="M28,1576.2 L772,1576.2" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="1595" r="3.5" fill="#0098D4" data-check="ignore"/>
+<text x="44" y="1599.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Gajim, Movim, Cheogram: the Register command on the gateway's address (no @).</tspan></text>
+<circle cx="32" cy="1618.5" r="3.5" fill="#0098D4" data-check="ignore"/>
+<text x="44" y="1622.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Conversations: send the chat message register to that address.</tspan></text>
+<circle cx="32" cy="1642" r="3.5" fill="#0098D4" data-check="ignore"/>
+<text x="44" y="1646.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">The gateway's address is not an account: logging in to it fails with host-unknown.</tspan></text>
+<circle cx="32" cy="1665.5" r="3.5" fill="#0098D4" data-check="ignore"/>
+<text x="44" y="1669.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Unregister before you delete your XMPP account, or the gateway goes on logging in for it.</tspan></text>
+<rect x="12" y="1715.2" width="776" height="134.5" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1745.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">03 BEFORE ANYONE REGISTERS</tspan></text>
+<path d="M28,1754.2 L772,1754.2" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="1773" r="3.5" fill="#EE7C0E" data-check="ignore"/>
+<text x="44" y="1777.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Whoever runs the server can read bridged messages and holds your login for the other network.</tspan><tspan x="44" dy="17.5">OMEMO between two XMPP accounts is not affected.</tspan></text>
+<circle cx="32" cy="1814" r="3.5" fill="#EE7C0E" data-check="ignore"/>
+<text x="44" y="1818.2" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Without a domain, bridges are unconfirmed: names become signal.203.0.113.10.</tspan></text>
+</g>
+<!-- key -->
+<g id="key">
+<text x="16" y="1882.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="16" dy="0">KEY</tspan></text>
+<path d="M66,1877.8 L100,1877.8" fill="none" stroke="#0098D4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="1882.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="110" dy="0">through a gateway</tspan></text>
+<path d="M266.7,1877.8 L300.7,1877.8" fill="none" stroke="#A0A5A9" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="310.7" y="1882.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="310.7" dy="0">outside service</tspan></text>
+<path d="M446.9,1876.8 L446.9,1872.8 Q446.9,1868.3 450.9,1868.3 Q455,1868.3 455,1871" fill="none" stroke="#DC241F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<rect x="444.2" y="1876.4" width="13.5" height="10.3" fill="#DC241F" rx="1.6" data-check="ignore"/>
+<text x="470.9" y="1882.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="470.9" dy="0">end-to-end encryption ends</tspan></text>
+<path d="M76,1899.7 L85.4,1915.8 L66.6,1915.8 Z" fill="#EE7C0E" data-check="ignore"/>
+<path d="M76,1905.3 L76,1910.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-check="ignore"/>
+<circle cx="76" cy="1913.1" r="1.2" fill="#FFFFFF" data-check="ignore"/>
+<text x="96" y="1912.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="96" dy="0">limit or risk</tspan></text>
+</g>
+<!-- footer -->
+<g id="footer">
+<text x="16" y="1945.8" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="16" dy="0">Sources: guide chapter 21 and its bridges pages.</tspan></text>
+</g>
+</svg>

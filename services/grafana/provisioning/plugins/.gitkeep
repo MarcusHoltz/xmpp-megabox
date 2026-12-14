@@ -1,0 +1,3 @@
+Placeholder, ship it: keeps this folder in git. Grafana logs an error at
+every start when provisioning/plugins is missing (README, log noise).
+Do not remove while the folder is otherwise empty.

@@ -1,0 +1,20 @@
+# OBSERVABILITY=full. VictoriaLogs through its plugin
+# (GF_PLUGINS_PREINSTALL_SYNC in compose.yaml); VictoriaMetrics through
+# Grafana's built-in Prometheus datasource.
+apiVersion: 1
+
+datasources:
+  - name: VictoriaLogs
+    uid: victorialogs
+    type: victoriametrics-logs-datasource
+    access: proxy
+    url: http://victorialogs:9428
+    isDefault: true
+
+  - name: VictoriaMetrics
+    uid: victoriametrics
+    type: prometheus
+    access: proxy
+    url: http://victoriametrics:8428
+    jsonData:
+      timeInterval: 30s

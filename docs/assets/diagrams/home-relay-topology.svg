@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320" role="img">
+<title>xmpp-megabox deployment topologies</title>
+<desc>Three ways to run the xmpp-megabox server: a VPS with a direct public IP, a home box behind a router port forward, and a home box behind CGNAT reached through a WireGuard relay VPS. Shows ports, addresses, and tunnel details from guide 19.</desc>
+<defs>
+<marker id="arr-blue" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M0,0 L10,4 L0,8 Z" fill="#0098D4"/></marker>
+<marker id="arr-green" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M0,0 L10,4 L0,8 Z" fill="#00782A"/></marker>
+<marker id="arr-purple" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M0,0 L10,4 L0,8 Z" fill="#6950A1"/></marker>
+<marker id="arr-orange" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M0,0 L10,4 L0,8 Z" fill="#EE7C0E"/></marker>
+<marker id="arr-grey" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M0,0 L10,4 L0,8 Z" fill="#A0A5A9"/></marker>
+<marker id="arr-red" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M0,0 L10,4 L0,8 Z" fill="#DC241F"/></marker>
+<marker id="arr-teal" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M0,0 L10,4 L0,8 Z" fill="#00A4A7"/></marker>
+</defs>
+<g id="background"><rect x="0" y="0" width="1800" height="1320" fill="#F4EFE6"/></g>
+<g id="title">
+<rect x="40" y="28" width="64" height="64" rx="32" fill="none" stroke="#DC241F" stroke-width="8"/>
+<rect x="58" y="52" width="28" height="16" rx="2" fill="#DC241F"/>
+<text x="124" y="58" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#5F6366" letter-spacing="0">
+<tspan x="124" dy="0">XMPP-MEGABOX · GUIDE 19</tspan>
+</text>
+<text x="124" y="100" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="42" font-weight="800" text-anchor="start" fill="#1A1A1A" letter-spacing="0">
+<tspan x="124" dy="0">THREE WAYS TO RUN YOUR SERVER</tspan>
+</text>
+<text x="124" y="132" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#5F6366" letter-spacing="0">
+<tspan x="124" dy="0">Same make deploy. Different network shape. Pick the one that matches your box.</tspan>
+</text>
+</g>
+<g id="bands">
+<rect x="60" y="170" width="1680" height="300" fill="white" stroke="#D8D2C8" stroke-width="1.5" rx="10" opacity="0.7"/>
+<text x="84" y="200" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="#1A1A1A">A  VPS / DIRECT PUBLIC IP</text>
+<text x="84" y="222" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#5F6366">Server has its own public IPv4. Simplest shape (Oracle or any VPS).</text>
+<rect x="60" y="490" width="1680" height="290" fill="white" stroke="#D8D2C8" stroke-width="1.5" rx="10" opacity="0.7"/>
+<text x="84" y="520" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="#1A1A1A">B  HOME BEHIND A ROUTER (PORT FORWARD)</text>
+<text x="84" y="542" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#5F6366">Router forwards chat/call ports to the box. SSH stays inside home.</text>
+<rect x="60" y="800" width="1680" height="360" fill="white" stroke="#D8D2C8" stroke-width="1.5" rx="10" opacity="0.7"/>
+<text x="84" y="830" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="#1A1A1A">C  HOME BEHIND CGNAT (RELAY TUNNEL)</text>
+<text x="84" y="852" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#5F6366">No port forward possible. A small VPS relay lends its public address via WireGuard.</text>
+</g>
+<g id="map">
+<circle cx="180" cy="310" r="16" fill="white" stroke="#0098D4" stroke-width="4"/>
+<text x="180" y="346" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#1A1A1A">INTERNET / USERS</text>
+<text x="180" y="362" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#5F6366">apps, browsers,</text>
+<text x="180" y="378" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#5F6366">other servers</text>
+<line x1="196" y1="310" x2="520" y2="310" stroke="#0098D4" stroke-width="8" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<text x="360" y="296" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#00648C">TCP 443, 3478, 5222, 5269, 5349</text>
+<text x="360" y="328" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#00648C">UDP 3478, 49152-65535</text>
+<rect x="500" y="255" width="260" height="110" fill="#F7F4EE" stroke="#1A1A1A" stroke-width="2.5" rx="8"/>
+<text x="630" y="282" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" text-anchor="middle" fill="#1A1A1A">YOUR SERVER</text>
+<text x="630" y="304" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#5F6366">SERVER_IP = public IPv4</text>
+<text x="630" y="322" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#5F6366">SERVER_SSH = you@SERVER_IP</text>
+<text x="630" y="342" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#5F6366">Debian 13 · make deploy</text>
+<circle cx="930" cy="270" r="6" fill="#0098D4" stroke="#0098D4" stroke-width="2"/>
+<text x="946" y="274" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A">edge / Prosody / web</text>
+<text x="1150" y="274" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" fill="#5F6366">443 · 5222 · 5269</text>
+<circle cx="930" cy="310" r="6" fill="#00782A" stroke="#00782A" stroke-width="2"/>
+<text x="946" y="314" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A">coturn (calls relay)</text>
+<text x="1150" y="314" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" fill="#5F6366">3478 · 5349 · UDP 49152-65535</text>
+<circle cx="930" cy="350" r="6" fill="#A85400" stroke="#A85400" stroke-width="2"/>
+<text x="946" y="354" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A">data/</text>
+<text x="1150" y="354" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" fill="#5F6366">accounts, messages, keys, certs</text>
+<line x1="760" y1="310" x2="910" y2="310" stroke="#A0A5A9" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 7"/>
+<text x="1360" y="290" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#00782A">SSH (22) from your computer</text>
+<text x="1360" y="308" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#5F6366">Ansible runs make deploy</text>
+<line x1="1345" y1="298" x2="1235" y2="298" stroke="#00782A" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 7" marker-end="url(#arr-green)"/>
+<circle cx="1600" cy="310" r="14" fill="white" stroke="#00782A" stroke-width="3"/>
+<text x="1600" y="344" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#1A1A1A">YOUR COMPUTER</text>
+<text x="1600" y="360" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#5F6366">repo + .env</text>
+<text x="1600" y="376" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#5F6366">make deploy</text>
+<circle cx="180" cy="640" r="16" fill="white" stroke="#0098D4" stroke-width="4"/>
+<text x="180" y="676" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#1A1A1A">INTERNET / USERS</text>
+<text x="180" y="692" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#5F6366">apps, browsers,</text>
+<text x="180" y="708" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#5F6366">other servers</text>
+<line x1="196" y1="640" x2="430" y2="640" stroke="#0098D4" stroke-width="8" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<text x="315" y="626" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#00648C">TCP 443, 3478, 5222, 5269, 5349</text>
+<text x="315" y="658" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#00648C">UDP 3478, 49152-65535</text>
+<rect x="430" y="585" width="250" height="110" fill="#F7F4EE" stroke="#6950A1" stroke-width="2.5" rx="8"/>
+<text x="555" y="612" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" text-anchor="middle" fill="#1A1A1A">ROUTER</text>
+<text x="555" y="634" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#5F6366">SERVER_IP = public address</text>
+<text x="555" y="652" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#5F6366">forwards chat/call ports → box</text>
+<text x="555" y="672" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#6950A1">public address must not change</text>
+<line x1="680" y1="640" x2="860" y2="640" stroke="#0098D4" stroke-width="8" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<text x="770" y="626" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#00648C">forwarded ports</text>
+<rect x="860" y="585" width="260" height="110" fill="#F7F4EE" stroke="#1A1A1A" stroke-width="2.5" rx="8"/>
+<text x="990" y="612" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" text-anchor="middle" fill="#1A1A1A">HOME BOX</text>
+<text x="990" y="634" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#5F6366">SERVER_SSH = you@192.168.1.20</text>
+<text x="990" y="652" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#5F6366">LAN address (example)</text>
+<text x="990" y="672" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#5F6366">Debian 13 · make deploy</text>
+<line x1="320" y1="580" x2="430" y2="605" stroke="#A0A5A9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="10 7"/>
+<text x="270" y="572" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#5F6366">port 22: NOT forwarded</text>
+<line x1="348" y1="562" x2="362" y2="576" stroke="#DC241F" stroke-width="3"/>
+<line x1="362" y1="562" x2="348" y2="576" stroke="#DC241F" stroke-width="3"/>
+<circle cx="1600" cy="640" r="14" fill="white" stroke="#00782A" stroke-width="3"/>
+<text x="1600" y="674" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#1A1A1A">YOUR COMPUTER</text>
+<text x="1600" y="690" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#5F6366">on home network /</text>
+<text x="1600" y="706" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#5F6366">can reach LAN box</text>
+<line x1="1584" y1="640" x2="1136" y2="640" stroke="#00782A" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 7" marker-end="url(#arr-green)"/>
+<text x="1365" y="630" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#00782A">SSH to LAN address</text>
+<circle cx="180" cy="960" r="16" fill="white" stroke="#0098D4" stroke-width="4"/>
+<text x="180" y="996" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#1A1A1A">INTERNET / USERS</text>
+<text x="180" y="1012" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#5F6366">apps, browsers,</text>
+<text x="180" y="1028" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#5F6366">other servers</text>
+<line x1="196" y1="960" x2="430" y2="960" stroke="#0098D4" stroke-width="8" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<text x="315" y="946" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#00648C">TCP 443, 3478, 5222, 5269, 5349</text>
+<text x="315" y="978" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#00648C">UDP 3478, 49152-65535</text>
+<rect x="430" y="885" width="300" height="150" fill="#F7F4EE" stroke="#00A4A7" stroke-width="3" rx="8"/>
+<text x="580" y="912" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" text-anchor="middle" fill="#1A1A1A">RELAY VPS</text>
+<text x="580" y="934" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#5F6366">SERVER_IP = 198.51.100.9 (example)</text>
+<text x="580" y="954" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#5F6366">RELAY = you@198.51.100.9</text>
+<text x="580" y="976" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#5F6366">WireGuard 10.66.0.1 · UDP 41820</text>
+<text x="580" y="996" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" text-anchor="middle" fill="#00686A">forwards ports to 10.66.0.2</text>
+<text x="580" y="1014" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" text-anchor="middle" fill="#00686A">country/blocklist/conn limit run here</text>
+<path d="M 730 960 C 820 960, 860 960, 950 960" stroke="#6950A1" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<text x="840" y="922" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#6950A1">WireGuard tunnel</text>
+<text x="840" y="940" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#6950A1">UDP 41820 · MTU 1420</text>
+<text x="840" y="984" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10" text-anchor="middle" fill="#5F6366">sender address kept;</text>
+<text x="840" y="998" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10" text-anchor="middle" fill="#5F6366">answers return via tunnel</text>
+<rect x="950" y="885" width="300" height="150" fill="#F7F4EE" stroke="#1A1A1A" stroke-width="2.5" rx="8"/>
+<text x="1100" y="912" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" text-anchor="middle" fill="#1A1A1A">HOME BOX (CGNAT)</text>
+<text x="1100" y="934" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#5F6366">SERVER_SSH = you@192.168.1.20</text>
+<text x="1100" y="954" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#5F6366">tunnel: 10.66.0.2</text>
+<text x="1100" y="976" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#5F6366">no incoming ports at home</text>
+<text x="1100" y="996" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" text-anchor="middle" fill="#5F6366">coturn uses tunnel address</text>
+<text x="1100" y="1014" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" text-anchor="middle" fill="#5F6366">(calls work only through relay)</text>
+<text x="1100" y="1060" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#A85400">ISP CGNAT: shared public address, no port forward</text>
+<line x1="1100" y1="850" x2="1100" y2="880" stroke="#A0A5A9" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 7"/>
+<text x="1100" y="842" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" text-anchor="middle" fill="#5F6366">no direct inbound from internet</text>
+<line x1="1188" y1="832" x2="1204" y2="848" stroke="#DC241F" stroke-width="2.5"/>
+<line x1="1204" y1="832" x2="1188" y2="848" stroke="#DC241F" stroke-width="2.5"/>
+<circle cx="1600" cy="930" r="14" fill="white" stroke="#00782A" stroke-width="3"/>
+<text x="1600" y="964" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#1A1A1A">YOUR COMPUTER</text>
+<text x="1600" y="980" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#5F6366">runs make deploy</text>
+<text x="1600" y="996" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#5F6366">(can reach both boxes)</text>
+<path d="M 1584 930 C 1500 925, 1420 900, 1265 910" stroke="#00782A" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#arr-green)"/>
+<text x="1450" y="896" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#00782A">SSH to home box</text>
+<path d="M 1600 1010 C 1500 1080, 1150 1105, 745 1055" stroke="#00782A" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#arr-green)"/>
+<text x="1280" y="1098" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#00782A">SSH to relay (deploy key)</text>
+</g>
+<g id="key">
+<text x="84" y="1185" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#1A1A1A">KEY</text>
+<line x1="140" y1="1180" x2="184" y2="1180" stroke="#0098D4" stroke-width="5" stroke-linecap="round"/>
+<text x="194" y="1184" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A">Chat/call traffic (forwarded ports)</text>
+<line x1="430.976" y1="1180" x2="474.976" y2="1180" stroke="#00782A" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 5"/>
+<text x="484.976" y="1184" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A">SSH / admin (make deploy)</text>
+<line x1="685.292" y1="1180" x2="729.292" y2="1180" stroke="#6950A1" stroke-width="5" stroke-linecap="round"/>
+<text x="739.292" y="1184" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A">WireGuard tunnel (UDP 41820)</text>
+<line x1="962.096" y1="1180" x2="1006.096" y2="1180" stroke="#A0A5A9" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 5"/>
+<text x="1016.096" y="1184" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A">Not forwarded / no direct inbound</text>
+<text x="84" y="1217" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" fill="#5F6366">Forwarded ports: TCP 443, 3478, 5222, 5269, 5349 · UDP 3478, 49152-65535.  SSH (22) is not forwarded in B/C.</text>
+<text x="84" y="1237" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#5F6366">Source: docs/guide/19-home.md</text>
+<text x="1716" y="1237" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" text-anchor="end" fill="#5F6366">same make deploy · different network shape</text>
+</g>
+</svg>

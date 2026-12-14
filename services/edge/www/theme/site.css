@@ -1,0 +1,2229 @@
+/* ==========================================================================
+   Converse site theme
+   --------------------------------------------------------------------------
+   Applies the front-page design language to Converse 14.x.
+
+   The stock Converse build only defines its colour variables for the bundled
+   theme names (classic, dracula, nordic, cyberpunk).  The "site" and
+   "site-dark" names are ours, so the complete variable set is defined here.
+   Colours are the sRGB equivalents of the front page's oklch tokens.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("/web/theme/fonts/hanken-grotesk.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Funnel Display";
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("/web/theme/fonts/funnel-display.woff2") format("woff2");
+}
+
+/* --------------------------------------------------------------------------
+   Shared typography / sizing
+   -------------------------------------------------------------------------- */
+
+.conversejs[data-converse-theme="site"],
+.conversejs[data-converse-theme="site-dark"] {
+  --normal-font: "Hanken Grotesk", Verdana, "Segoe UI", sans-serif;
+  --heading-font: "Funnel Display", "Trebuchet MS", Verdana, sans-serif;
+  --branding-font: "Funnel Display", "Trebuchet MS", Verdana, sans-serif;
+
+  --site-head: "Funnel Display", "Trebuchet MS", Verdana, sans-serif;
+  --site-body: "Hanken Grotesk", Verdana, "Segoe UI", sans-serif;
+  --site-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --font-size: 15px;
+  --message-font-size: 1.12rem;
+
+  --avatar-border-radius: 50%;
+  --chatbox-border-radius: 22px;
+
+  --text-color: var(--site-ink);
+  --message-text-color: var(--site-ink);
+  --separator-text-color: var(--site-ink2);
+  --background-color-lighter: var(--site-raise);
+  --disabled: var(--site-raise);
+
+  font-family: var(--site-body);
+  letter-spacing: 0.012em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   Light theme
+   -------------------------------------------------------------------------- */
+
+.conversejs[data-converse-theme="site"] {
+  color-scheme: light;
+
+  --site-bg: #f5f8fc;
+  --site-well: #dee7f2;
+  --site-surf: #fcfeff;
+  --site-raise: #e9f0f8;
+  --site-line: #cdd5df;
+  --site-ink: #0d1528;
+  --site-ink2: #434d61;
+  --site-accent: #1e59cd;
+  --site-accent-strong: #1646a8;
+  --site-tip: #007840;
+  --site-warn: #a26500;
+  --site-stop: #b71824;
+  --site-on-k: #fcfcfc;
+
+  --foreground-color: var(--site-ink);
+  --background-color: var(--site-surf);
+  --background-color-rgb: 252, 254, 255;
+
+  --blue: var(--site-accent);
+  --blue-rgb: 30, 89, 205;
+  --dark-blue: var(--site-accent-strong);
+  --dark-green: var(--site-tip);
+  --red: var(--site-stop);
+  --red-rgb: 183, 24, 36;
+  --gray: var(--site-ink2);
+  --green: var(--site-tip);
+  --green-rgb: 0, 120, 64;
+  --light-blue: var(--site-accent);
+  --light-blue-rgb: 30, 89, 205;
+  --lighter-blue: var(--site-raise);
+  --orange: var(--site-warn);
+  --orange-rgb: 162, 101, 0;
+  --redder-orange: var(--site-warn);
+
+  --primary-color: var(--site-accent) !important;
+  --primary-rgb: 30, 89, 205;
+  --primary-color-hover: var(--site-accent-strong);
+  --secondary-color: var(--site-ink2) !important;
+  --secondary-rgb: 67, 77, 97;
+  --secondary-color-hover: var(--site-raise);
+  --success-color: var(--site-tip);
+  --success-color-rgb: 0, 120, 64;
+  --success-color-hover: var(--site-tip);
+  --danger-color: var(--site-stop);
+  --danger-color-rgb: 183, 24, 36;
+  --danger-color-hover: var(--site-stop);
+  --warning-color: var(--site-warn);
+  --warning-color-hover: var(--site-warn);
+  --info-color: var(--site-accent);
+  --info-color-rgb: 30, 89, 205;
+
+  --converse-info: var(--site-accent);
+  --converse-info-rgb: 30, 89, 205;
+  --converse-link-color: var(--site-accent) !important;
+  --converse-link-hover-color: var(--site-accent-strong) !important;
+  --converse-success: var(--site-tip);
+  --converse-success-rgb: 0, 120, 64;
+  --converse-danger: var(--site-stop);
+  --converse-danger-rgb: 183, 24, 36;
+
+  --converse-body-bg: var(--site-surf);
+  --converse-body-color: var(--site-ink);
+  --converse-body-bg-rgb: 252, 254, 255;
+  --converse-body-color-rgb: 13, 21, 40;
+  --converse-emphasis-color: var(--site-ink);
+  --converse-emphasis-color-rgb: 13, 21, 40;
+  --converse-secondary-bg: var(--site-raise);
+  --converse-border-color: var(--site-line);
+  --converse-highlight-color: var(--site-raise);
+  --converse-code-color: var(--site-stop);
+  --converse-heading-color: var(--site-ink);
+
+  --converse-btn-bg: var(--site-accent);
+  --converse-btn-color: var(--site-on-k);
+  --converse-btn-border-color: var(--site-accent);
+  --converse-btn-hover-bg: var(--site-accent-strong);
+  --converse-btn-hover-color: var(--site-on-k);
+  --converse-btn-hover-border-color: var(--site-accent-strong);
+  --converse-btn-active-bg: var(--site-accent-strong);
+  --converse-btn-active-color: var(--site-on-k);
+  --converse-btn-active-border-color: var(--site-accent-strong);
+  --converse-btn-disabled-bg: var(--site-raise);
+  --converse-btn-disabled-color: var(--site-ink2);
+  --converse-btn-disabled-border-color: var(--site-line);
+
+  --converse-dropdown-bg: var(--site-surf);
+  --converse-dropdown-color: var(--site-ink);
+  --converse-dropdown-border-color: var(--site-line);
+  --converse-dropdown-divider-bg: var(--site-line);
+  --converse-dropdown-link-color: var(--site-ink);
+  --converse-dropdown-link-hover-color: var(--site-ink);
+  --converse-dropdown-link-hover-bg: var(--site-raise);
+  --converse-dropdown-link-active-color: var(--site-ink);
+  --converse-dropdown-link-active-bg: var(--site-raise);
+
+  --converse-card-bg: var(--site-surf);
+  --converse-card-color: var(--site-ink);
+  --converse-card-border-color: var(--site-line);
+  --converse-card-cap-bg: var(--site-raise);
+  --converse-card-cap-color: var(--site-ink);
+
+  --converse-modal-bg: var(--site-surf);
+  --converse-modal-color: var(--site-ink);
+  --converse-modal-border-color: var(--site-line);
+  --converse-modal-header-border-color: var(--site-line);
+  --converse-modal-footer-border-color: var(--site-line);
+
+  --converse-popover-bg: var(--site-surf);
+  --converse-popover-border-color: var(--site-line);
+  --converse-popover-header-bg: var(--site-raise);
+  --converse-popover-header-color: var(--site-ink);
+  --converse-popover-body-color: var(--site-ink);
+
+  --converse-toast-bg: var(--site-raise);
+  --converse-toast-color: var(--site-ink);
+
+  --converse-list-group-color: var(--site-ink);
+  --converse-list-group-bg: var(--site-surf);
+  --converse-list-group-border-color: var(--site-line);
+  --converse-list-group-hover-bg: var(--site-raise);
+  --converse-list-group-active-color: var(--site-on-k);
+  --converse-list-group-active-bg: var(--site-accent);
+
+  --chat-rgb: 30, 89, 205;
+  --muc-rgb: 162, 101, 0;
+
+  --chat-status-away: var(--site-warn);
+  --chat-status-busy: var(--site-stop);
+  --chat-status-offline: var(--site-ink2);
+  --chat-status-online: var(--site-tip);
+
+  --controlbox-color: var(--site-line);
+  --controlbox-heading-color: var(--site-ink);
+  --disabled-color: var(--site-ink2);
+  --error-color: var(--site-stop);
+  --focus-color: var(--site-accent);
+  --heading-color: var(--site-ink);
+  --link-color: var(--site-accent);
+  --link-color-hover: var(--site-accent-strong);
+  --subdued-color: var(--site-ink2);
+  --selection-color: var(--site-on-k);
+
+  --highlight-color: var(--site-raise);
+  --highlight-color-hover: var(--site-raise);
+
+  --chat-color: var(--site-accent);
+  --chat-color-hover: var(--site-accent-strong);
+  --chat-header-fg-color: var(--site-ink);
+  --chat-header-bg-color: var(--site-surf);
+  --chat-correcting-color: var(--site-raise);
+
+  --muc-color: var(--site-warn);
+  --muc-color-hover: var(--site-warn);
+  --muc-header-fg-color: var(--site-ink);
+  --muc-header-bg-color: var(--site-surf);
+  --chatroom-correcting-color: var(--site-raise);
+
+  --headlines-color: var(--site-warn);
+  --headlines-header-fg-color: var(--site-ink);
+  --headlines-header-bg-color: var(--site-surf);
+
+  --brand-heading-color: var(--site-accent);
+  --global-background-color: var(--site-well);
+}
+
+/* --------------------------------------------------------------------------
+   Dark theme (follows the operating system)
+   -------------------------------------------------------------------------- */
+
+.conversejs[data-converse-theme="site-dark"] {
+  color-scheme: dark;
+
+  --site-bg: #070e1b;
+  --site-well: #030713;
+  --site-surf: #0f1828;
+  --site-raise: #192437;
+  --site-line: #2e3b52;
+  --site-ink: #ecf1f7;
+  --site-ink2: #b6c2d1;
+  --site-accent: #7fb6ff;
+  --site-accent-strong: #a5ccff;
+  --site-tip: #4ed799;
+  --site-warn: #f4bf3f;
+  --site-stop: #ff807f;
+  --site-on-k: #080f1c;
+
+  --foreground-color: var(--site-ink);
+  --background-color: var(--site-surf);
+  --background-color-rgb: 15, 24, 40;
+
+  --blue: var(--site-accent);
+  --blue-rgb: 127, 182, 255;
+  --dark-blue: var(--site-accent-strong);
+  --dark-green: var(--site-tip);
+  --red: var(--site-stop);
+  --red-rgb: 255, 128, 127;
+  --gray: var(--site-ink2);
+  --green: var(--site-tip);
+  --green-rgb: 78, 215, 153;
+  --light-blue: var(--site-accent);
+  --light-blue-rgb: 127, 182, 255;
+  --lighter-blue: var(--site-raise);
+  --orange: var(--site-warn);
+  --orange-rgb: 244, 191, 63;
+  --redder-orange: var(--site-warn);
+
+  --primary-color: var(--site-accent) !important;
+  --primary-rgb: 127, 182, 255;
+  --primary-color-hover: var(--site-accent-strong);
+  --secondary-color: var(--site-ink2) !important;
+  --secondary-rgb: 182, 194, 209;
+  --secondary-color-hover: var(--site-raise);
+  --success-color: var(--site-tip);
+  --success-color-rgb: 78, 215, 153;
+  --success-color-hover: var(--site-tip);
+  --danger-color: var(--site-stop);
+  --danger-color-rgb: 255, 128, 127;
+  --danger-color-hover: var(--site-stop);
+  --warning-color: var(--site-warn);
+  --warning-color-hover: var(--site-warn);
+  --info-color: var(--site-accent);
+  --info-color-rgb: 127, 182, 255;
+
+  --converse-info: var(--site-accent);
+  --converse-info-rgb: 127, 182, 255;
+  --converse-link-color: var(--site-accent) !important;
+  --converse-link-hover-color: var(--site-accent-strong) !important;
+  --converse-success: var(--site-tip);
+  --converse-success-rgb: 78, 215, 153;
+  --converse-danger: var(--site-stop);
+  --converse-danger-rgb: 255, 128, 127;
+
+  --converse-body-bg: var(--site-surf);
+  --converse-body-color: var(--site-ink);
+  --converse-body-bg-rgb: 15, 24, 40;
+  --converse-body-color-rgb: 236, 241, 247;
+  --converse-emphasis-color: var(--site-ink);
+  --converse-emphasis-color-rgb: 236, 241, 247;
+  --converse-secondary-bg: var(--site-raise);
+  --converse-border-color: var(--site-line);
+  --converse-highlight-color: var(--site-raise);
+  --converse-code-color: var(--site-warn);
+  --converse-heading-color: var(--site-ink);
+
+  --converse-btn-bg: var(--site-accent);
+  --converse-btn-color: var(--site-on-k);
+  --converse-btn-border-color: var(--site-accent);
+  --converse-btn-hover-bg: var(--site-accent-strong);
+  --converse-btn-hover-color: var(--site-on-k);
+  --converse-btn-hover-border-color: var(--site-accent-strong);
+  --converse-btn-active-bg: var(--site-accent-strong);
+  --converse-btn-active-color: var(--site-on-k);
+  --converse-btn-active-border-color: var(--site-accent-strong);
+  --converse-btn-disabled-bg: var(--site-raise);
+  --converse-btn-disabled-color: var(--site-ink2);
+  --converse-btn-disabled-border-color: var(--site-line);
+
+  --converse-dropdown-bg: var(--site-surf);
+  --converse-dropdown-color: var(--site-ink);
+  --converse-dropdown-border-color: var(--site-line);
+  --converse-dropdown-divider-bg: var(--site-line);
+  --converse-dropdown-link-color: var(--site-ink);
+  --converse-dropdown-link-hover-color: var(--site-ink);
+  --converse-dropdown-link-hover-bg: var(--site-raise);
+  --converse-dropdown-link-active-color: var(--site-ink);
+  --converse-dropdown-link-active-bg: var(--site-raise);
+
+  --converse-card-bg: var(--site-surf);
+  --converse-card-color: var(--site-ink);
+  --converse-card-border-color: var(--site-line);
+  --converse-card-cap-bg: var(--site-raise);
+  --converse-card-cap-color: var(--site-ink);
+
+  --converse-modal-bg: var(--site-surf);
+  --converse-modal-color: var(--site-ink);
+  --converse-modal-border-color: var(--site-line);
+  --converse-modal-header-border-color: var(--site-line);
+  --converse-modal-footer-border-color: var(--site-line);
+
+  --converse-popover-bg: var(--site-surf);
+  --converse-popover-border-color: var(--site-line);
+  --converse-popover-header-bg: var(--site-raise);
+  --converse-popover-header-color: var(--site-ink);
+  --converse-popover-body-color: var(--site-ink);
+
+  --converse-toast-bg: var(--site-raise);
+  --converse-toast-color: var(--site-ink);
+
+  --converse-list-group-color: var(--site-ink);
+  --converse-list-group-bg: var(--site-surf);
+  --converse-list-group-border-color: var(--site-line);
+  --converse-list-group-hover-bg: var(--site-raise);
+  --converse-list-group-active-color: var(--site-on-k);
+  --converse-list-group-active-bg: var(--site-accent);
+
+  --chat-rgb: 127, 182, 255;
+  --muc-rgb: 244, 191, 63;
+
+  --chat-status-away: var(--site-warn);
+  --chat-status-busy: var(--site-stop);
+  --chat-status-offline: var(--site-ink2);
+  --chat-status-online: var(--site-tip);
+
+  --controlbox-color: var(--site-line);
+  --controlbox-heading-color: var(--site-ink);
+  --disabled-color: var(--site-ink2);
+  --error-color: var(--site-stop);
+  --focus-color: var(--site-accent);
+  --heading-color: var(--site-ink);
+  --link-color: var(--site-accent);
+  --link-color-hover: var(--site-accent-strong);
+  --subdued-color: var(--site-ink2);
+  --selection-color: var(--site-on-k);
+
+  --highlight-color: var(--site-raise);
+  --highlight-color-hover: var(--site-raise);
+
+  --chat-color: var(--site-accent);
+  --chat-color-hover: var(--site-accent-strong);
+  --chat-header-fg-color: var(--site-ink);
+  --chat-header-bg-color: var(--site-surf);
+  --chat-correcting-color: var(--site-raise);
+
+  --muc-color: var(--site-warn);
+  --muc-color-hover: var(--site-warn);
+  --muc-header-fg-color: var(--site-ink);
+  --muc-header-bg-color: var(--site-surf);
+  --chatroom-correcting-color: var(--site-raise);
+
+  --headlines-color: var(--site-warn);
+  --headlines-header-fg-color: var(--site-ink);
+  --headlines-header-bg-color: var(--site-surf);
+
+  --brand-heading-color: var(--site-accent);
+  --global-background-color: var(--site-well);
+}
+
+/* --------------------------------------------------------------------------
+   Page shell
+   -------------------------------------------------------------------------- */
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #f5f8fc;
+}
+
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    background: #070e1b;
+  }
+}
+
+.conversejs.converse-fullscreen {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  background: var(--site-bg);
+}
+
+
+/* --------------------------------------------------------------------------
+   Full-screen two-column shell (desktop only)
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 769px) {
+  .conversejs > converse-chats.converse-fullscreen {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 20.5rem minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0.9rem;
+    overflow: hidden;
+    background: var(--site-well);
+  }
+
+  .conversejs > converse-chats.converse-fullscreen > #controlbox,
+  .conversejs > converse-chats.converse-fullscreen > .chatbox {
+    position: relative;
+    display: block;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: none !important;
+  }
+
+  .conversejs converse-chats.converse-fullscreen > #controlbox > .flyout,
+  .conversejs converse-chats.converse-fullscreen > .chatbox > .flyout {
+    position: absolute;
+    inset: 0;
+    /* Converse sets 83.33% at >=1200px with a higher-specificity rule. */
+    width: 100% !important;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* The sidebar replaces the mobile "back" affordance on desktop. */
+  .conversejs .chatbox .chat-head converse-controlbox-navback {
+    display: none !important;
+  }
+
+  /* Chat surface card */
+  .conversejs .chatbox:not(#controlbox) > .flyout.box-flyout {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+    background: var(--site-surf);
+    border: 1px solid color-mix(in srgb, var(--site-line) 75%, transparent);
+    border-radius: 22px;
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--site-ink) 4%, transparent),
+      0 1px 1px color-mix(in srgb, var(--site-ink) 6%, transparent),
+      0 2px 2px color-mix(in srgb, var(--site-ink) 5%, transparent),
+      0 4px 4px color-mix(in srgb, var(--site-ink) 4%, transparent),
+      0 8px 8px color-mix(in srgb, var(--site-ink) 3%, transparent),
+      0 16px 16px color-mix(in srgb, var(--site-ink) 3%, transparent);
+  }
+
+  /* No chat open: Converse leaves the main column empty. */
+  .conversejs > converse-chats.converse-fullscreen:has(> #controlbox:not(.logged-out)):not(:has(> .chatbox:not(#controlbox):not(.hidden)))::after {
+    content: "Pick a contact to start chatting";
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    background: var(--site-surf);
+    border: 1px solid color-mix(in srgb, var(--site-line) 75%, transparent);
+    border-radius: 22px;
+    color: var(--site-ink2);
+    font: 600 1.2rem/1.4 var(--site-body);
+    text-align: center;
+  }
+
+  /* Logged out: one centred card for the login form. */
+  .conversejs > converse-chats.converse-fullscreen:has(> #controlbox.logged-out) {
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+  }
+
+  .conversejs > converse-chats.converse-fullscreen > #controlbox.logged-out {
+    width: min(30rem, 100%) !important;
+    height: auto;
+    max-height: calc(100vh - 1.8rem);
+  }
+
+  .conversejs > converse-chats.converse-fullscreen > #controlbox.logged-out > .flyout.box-flyout {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    background: var(--site-surf);
+    border: 1px solid var(--site-line);
+    border-radius: 22px;
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--site-line) 60%, transparent),
+      0 4px 4px color-mix(in srgb, var(--site-ink) 6%, transparent),
+      0 16px 16px color-mix(in srgb, var(--site-ink) 6%, transparent);
+    overflow: hidden;
+  }
+}
+
+/* Converse sizes the form by viewport columns (3/12 at xl, 8/12 on
+   phones). Inside the card that is a sliver, so the form fills it. */
+.conversejs #controlbox.logged-out converse-login-form,
+.conversejs #controlbox.logged-out converse-registration-form {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding-inline: 1.25rem !important;
+}
+
+/* The brand line is nowrap at full size and overflows the card. */
+.conversejs #controlbox.logged-out .brand-name-wrapper--fullscreen {
+  font-size: 45%;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar: account card, roster heading and contact rows
+   -------------------------------------------------------------------------- */
+
+.conversejs #controlbox > .flyout.box-flyout {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.conversejs #controlbox converse-user-profile {
+  display: block;
+  flex: none;
+}
+
+.conversejs #controlbox .userinfo {
+  position: relative;
+  margin: 0.4rem 0.5rem 1.8rem;
+  padding: 0.6rem 0.8rem 0.55rem;
+  background: var(--site-surf);
+  border: 2px solid var(--site-line);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--site-ink) 3%, transparent),
+    0 1px 1px color-mix(in srgb, var(--site-ink) 6%, transparent),
+    0 2px 2px color-mix(in srgb, var(--site-ink) 5%, transparent),
+    0 4px 4px color-mix(in srgb, var(--site-ink) 4%, transparent);
+  transition: border-color 0.2s, box-shadow 0.25s;
+}
+
+.conversejs #controlbox .userinfo:hover {
+  border-color: color-mix(in srgb, var(--site-accent) 45%, var(--site-line));
+}
+
+.conversejs #controlbox .userinfo .profile {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.conversejs #controlbox .userinfo .show-profile {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.conversejs #controlbox .userinfo .show-profile:hover {
+  text-decoration: none;
+}
+
+.conversejs #controlbox .userinfo .avatar-initials,
+.conversejs #controlbox .userinfo svg.avatar {
+  flex: none;
+  width: 2.9rem !important;
+  height: 2.9rem !important;
+  border-radius: 50% !important;
+  background-color: var(--site-accent) !important;
+  color: var(--site-on-k) !important;
+  font-family: var(--site-head) !important;
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  line-height: 2.9rem !important;
+  text-align: center;
+}
+
+.conversejs #controlbox .userinfo .username {
+  overflow: hidden;
+  color: var(--site-ink);
+  font: 700 1.2rem/1.15 var(--site-head);
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversejs #controlbox .userinfo .xmpp-status {
+  margin-top: 0.2rem;
+  padding-left: 3.7rem;
+  min-width: 0;
+}
+
+.conversejs #controlbox .userinfo .change-status,
+.conversejs #controlbox .userinfo .xmpp-status__msg {
+  overflow: hidden;
+  color: var(--site-ink2);
+  font: 500 0.78rem/1.35 var(--site-mono);
+  letter-spacing: 0;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversejs #controlbox .userinfo .change-status:hover {
+  color: var(--site-ink);
+  text-decoration: none;
+}
+
+.conversejs #controlbox converse-controlbox-buttons .btn-toolbar {
+  justify-content: flex-end;
+  margin: 0;
+}
+
+.conversejs #controlbox converse-controlbox-buttons .controlbox-heading__btn {
+  display: inline-flex;
+  width: 2.1rem;
+  height: 2.1rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 9px;
+  color: var(--site-ink2);
+}
+
+.conversejs #controlbox converse-controlbox-buttons .controlbox-heading__btn:hover {
+  background: color-mix(in srgb, var(--site-accent) 10%, transparent);
+}
+
+.conversejs #controlbox converse-controlbox-buttons .controlbox-heading__btn svg {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+/* Hide the fullscreen controlbox close button; the sidebar is the layout. */
+@media (min-width: 769px) {
+  .conversejs #controlbox converse-controlbox-buttons .close {
+    display: none;
+  }
+}
+
+.conversejs #controlbox .controlbox-pane {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 0.5rem 1rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Roster heading */
+.conversejs #converse-roster converse-roster {
+  display: block;
+}
+
+.conversejs #converse-roster .d-flex.controlbox-padded {
+  margin: 0 0 0.2rem;
+  padding: 0 0.7rem;
+  align-items: center;
+}
+
+/* Upstream uppercases every controlbox heading; this theme keeps title case. */
+.conversejs #controlbox .controlbox-section .controlbox-heading {
+  text-transform: none !important;
+}
+
+.conversejs #converse-roster .controlbox-heading--contacts {
+  color: var(--site-ink) !important;
+  font: 700 1.3rem/1.1 var(--site-head) !important;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.conversejs #converse-roster .controlbox-heading--contacts .open-contacts-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  color: var(--site-ink) !important;
+  text-decoration: none;
+}
+
+.conversejs #converse-roster .controlbox-heading--contacts .open-contacts-toggle::before {
+  content: "";
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: var(--site-accent);
+  box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--site-accent) 22%, transparent);
+}
+
+.conversejs #converse-roster .controlbox-heading--contacts .open-contacts-toggle::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--site-line);
+}
+
+.conversejs #converse-roster .controlbox-heading--contacts converse-icon {
+  order: 2;
+  color: var(--site-ink2);
+}
+
+.conversejs #converse-roster .controlbox-heading--contacts converse-icon svg {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+.conversejs #converse-roster .dropdown--contacts .btn {
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--site-ink2);
+}
+
+.conversejs #converse-roster .dropdown--contacts .btn:hover {
+  background: color-mix(in srgb, var(--site-accent) 10%, transparent);
+}
+
+.conversejs #converse-roster .dropdown--contacts converse-icon svg {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+/* Roster groups and contact rows */
+.conversejs #converse-roster .roster-contacts {
+  padding: 0;
+}
+
+.conversejs #converse-roster .roster-group {
+  margin: 0;
+}
+
+.conversejs #converse-roster .group-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.9rem 0.4rem 0.3rem;
+  padding: 0 0.3rem;
+  color: var(--site-ink2) !important;
+  font: 600 0.95rem/1.2 var(--site-body);
+  text-decoration: none;
+}
+
+.conversejs #converse-roster .group-toggle converse-icon {
+  color: var(--site-ink2);
+}
+
+.conversejs #converse-roster .group-toggle converse-icon svg {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+.conversejs #converse-roster .items-list {
+  padding: 0 0.1rem;
+  margin: 0;
+  list-style: none;
+}
+
+.conversejs #converse-roster .roster-group-contacts .list-item {
+  height: auto !important;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 14px;
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.conversejs #converse-roster .roster-group-contacts .list-item:hover {
+  background: color-mix(in srgb, var(--site-ink) 6%, transparent);
+}
+
+.conversejs #converse-roster converse-roster-contact {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  white-space: normal;
+}
+
+/* Per-contact actions overlay the row instead of taking a column. */
+.conversejs #converse-roster .contact-actions {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.conversejs #converse-roster .list-item:hover .contact-actions,
+.conversejs #converse-roster .contact-actions:focus-within {
+  opacity: 1;
+}
+
+/* The transform above makes the actions a stacking context, so later rows
+   paint over an open row menu. Lift the row that owns the open menu. */
+.conversejs #converse-roster .list-item:has(.dropdown-menu.show) {
+  position: relative;
+  z-index: 20;
+}
+
+.conversejs #converse-roster .contact-actions .list-item-action {
+  padding: 0;
+  background: transparent;
+}
+
+.conversejs #converse-roster .list-item-link.cbox-list-item.open-chat {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 0.8rem;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 0.6rem 0.7rem;
+  border-radius: 14px;
+  color: var(--site-ink) !important;
+  font-size: var(--font-size);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.conversejs #converse-roster .list-item-link.cbox-list-item.open-chat:hover {
+  color: var(--site-ink) !important;
+  text-decoration: none;
+}
+
+.conversejs #converse-roster .list-item-link > span:first-child {
+  position: relative;
+  display: block;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.conversejs #converse-roster .list-item-link .avatar-initials,
+.conversejs #converse-roster .list-item-link svg.avatar {
+  width: 2.4rem !important;
+  height: 2.4rem !important;
+  border-radius: 50% !important;
+  background-color: var(--site-accent) !important;
+  color: var(--site-on-k) !important;
+  font-family: var(--site-head) !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  line-height: 2.4rem !important;
+}
+
+.conversejs #converse-roster .list-item-link .contact-name {
+  grid-column: 2;
+  grid-row: 1;
+  overflow: hidden;
+  max-width: none;
+  height: auto;
+  color: var(--site-ink);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversejs #converse-roster .list-item-link::after {
+  content: attr(data-jid);
+  grid-column: 2;
+  grid-row: 2;
+  overflow: hidden;
+  color: var(--site-ink2);
+  font: 500 0.8rem/1.35 var(--site-mono);
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Unread count: a red pill on the avatar's top-right corner. Blue on the
+   blue avatar disappeared; the ring cuts it out of the avatar edge. */
+.conversejs #converse-roster .list-item-link .msgs-indicator {
+  position: absolute;
+  top: 0.25rem;
+  left: 2.25rem;
+  z-index: 1;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  margin: 0;
+  padding: 0 0.35rem;
+  border-radius: 99px;
+  background: var(--site-stop);
+  color: var(--site-on-k);
+  font: 700 0.72rem/1.3rem var(--site-body);
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--site-well);
+}
+
+.conversejs #converse-roster .list-item-link converse-icon.chat-status {
+  position: absolute;
+  right: -0.15rem;
+  bottom: -0.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--site-well);
+  border-radius: 50%;
+  background: var(--site-well);
+  font-size: 0.6rem;
+}
+
+/* Presence dot at the end of each roster row, read from li[data-status]. */
+.conversejs #converse-roster .list-item[data-status] .list-item-link.cbox-list-item.open-chat {
+  padding-right: 2.2rem;
+}
+
+.conversejs #converse-roster .list-item[data-status] converse-roster-contact::after {
+  --site-k: var(--site-ink2);
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.9rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2.5px solid var(--site-k);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.conversejs #converse-roster .list-item:is([data-status="online"], [data-status="chat"]) converse-roster-contact::after {
+  --site-k: var(--site-tip);
+  background: var(--site-k);
+}
+
+.conversejs #converse-roster .list-item:is([data-status="away"], [data-status="xa"]) converse-roster-contact::after {
+  --site-k: var(--site-warn);
+  background: linear-gradient(90deg, var(--site-k) 50%, transparent 50%);
+}
+
+.conversejs #converse-roster .list-item[data-status="dnd"] converse-roster-contact::after {
+  --site-k: var(--site-stop);
+  background: linear-gradient(var(--site-k), var(--site-k)) center / 55% 2.5px no-repeat;
+}
+
+/* The row menu button takes the dot's place on hover. */
+.conversejs #converse-roster .list-item:hover converse-roster-contact::after,
+.conversejs #converse-roster .list-item:focus-within converse-roster-contact::after {
+  visibility: hidden;
+}
+
+.conversejs #converse-roster .list-item.open .list-item-link {
+  background: var(--site-surf);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--site-ink) 4%, transparent),
+    0 1px 1px color-mix(in srgb, var(--site-ink) 6%, transparent),
+    0 2px 2px color-mix(in srgb, var(--site-ink) 5%, transparent);
+}
+
+.conversejs #converse-roster .list-item.open .list-item-link::before {
+  content: "";
+  position: absolute;
+  top: 0.7rem;
+  bottom: 0.7rem;
+  left: 0;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--site-accent);
+}
+
+.conversejs #converse-roster .contact-actions .list-item-action {
+  color: var(--site-ink2);
+}
+
+.conversejs #converse-roster .contact-actions converse-icon svg {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+/* --------------------------------------------------------------------------
+   Chat header
+   -------------------------------------------------------------------------- */
+
+.conversejs .chatbox .chat-head.chat-head-chatbox {
+  flex: none;
+  flex-direction: column;
+  margin: 0;
+  background: var(--site-surf) !important;
+  border-bottom: 2px solid var(--site-line) !important;
+}
+
+.conversejs .chatbox .chat-head .chatbox-title {
+  padding: 0.6rem clamp(1rem, 3vw, 2rem) 0.55rem;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.conversejs .chatbox .chat-head .chatbox-title--row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  overflow: visible;
+  width: 100%;
+}
+
+.conversejs .chatbox .chat-head .chatbox-title__text {
+  flex: 1;
+  min-width: 0;
+  overflow: visible;
+  color: var(--site-ink) !important;
+  white-space: normal;
+}
+
+.conversejs .chatbox .chat-head .chatbox-title__text .user {
+  display: block;
+  overflow: hidden;
+  color: var(--site-ink) !important;
+  font: 700 clamp(1.2rem, 1.7vw, 1.5rem)/1.15 var(--site-head);
+  letter-spacing: -0.035em;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversejs .chatbox .chat-head .chatbox-title__text::after {
+  content: attr(title);
+  display: block;
+  overflow: hidden;
+  margin-top: 0.1rem;
+  color: var(--site-ink2);
+  font: 500 0.74rem/1.3 var(--site-mono);
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Hide the header avatar to match the single-column thread design. */
+.conversejs .chatbox .chat-head .chat-msg__avatar,
+.conversejs .chatbox .chat-head .chatbox-title--row > .show-msg-author-modal {
+  display: none !important;
+}
+
+.conversejs .chatbox .chat-head .chat-head__desc {
+  width: 100%;
+  margin: 0;
+  padding: 0 clamp(1rem, 3vw, 2rem) 0.4rem;
+  color: var(--site-ink2);
+  font: 650 1rem/1.4 var(--site-body);
+}
+
+.conversejs .chatbox .chat-head .chatbox-title__buttons {
+  flex: none;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.15rem;
+  margin-top: -0.2rem;
+}
+
+.conversejs .chatbox .chat-head .chatbox-btn {
+  display: inline-flex;
+  width: 2.6rem;
+  height: 2.6rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--site-ink2);
+  font-size: 1rem;
+}
+
+.conversejs .chatbox .chat-head .chatbox-btn:hover {
+  background: color-mix(in srgb, var(--site-accent) 10%, transparent);
+  color: var(--site-ink);
+}
+
+.conversejs .chatbox .chat-head .chatbox-btn converse-icon svg,
+.conversejs .chatbox .chat-head converse-dropdown converse-icon svg {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+.conversejs .chatbox .chat-head .dropdown-menu {
+  background: var(--site-surf);
+  border-color: var(--site-line);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px var(--site-line),
+    0 4px 4px color-mix(in srgb, var(--site-ink) 6%, transparent),
+    0 16px 16px color-mix(in srgb, var(--site-ink) 6%, transparent);
+}
+
+.conversejs .chatbox .chat-head .dropdown-item {
+  color: var(--site-ink);
+  font-family: var(--site-body);
+}
+
+.conversejs .chatbox .chat-head .dropdown-item:hover {
+  background: var(--site-raise);
+  color: var(--site-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Chat body and message thread
+   -------------------------------------------------------------------------- */
+
+.conversejs .chatbox .chat-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+  background: var(--site-surf);
+  border-radius: 0;
+}
+
+.conversejs .chatbox .chat-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: var(--site-surf);
+  font-size: var(--message-font-size);
+  line-height: 1.5;
+}
+
+.conversejs .chatbox .chat-content > converse-chat-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+}
+
+.conversejs .chatbox .chat-content__messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  padding: 1.4rem 0 0.4rem;
+  background: var(--site-surf);
+}
+
+.conversejs .chatbox .chat-content__notifications {
+  margin: 0 clamp(1rem, 3vw, 2rem);
+  padding: 0.3rem 0;
+  color: var(--site-ink2);
+  font-size: 0.9rem;
+}
+
+/* The thread rail */
+.conversejs .chatbox converse-message-history {
+  position: relative;
+  display: block;
+  flex: none;
+  width: auto;
+  max-width: 46rem;
+  margin: 0 clamp(1rem, 3vw, 2rem);
+  padding: 2.6rem 0 0.6rem 3.4rem;
+}
+
+.conversejs .chatbox converse-chat-message {
+  display: block;
+}
+
+.conversejs .chatbox .chat-body {
+  --rail-color: var(--site-warn);
+  --rail: repeating-linear-gradient(
+    to bottom,
+    var(--site-warn) 0 0.45rem,
+    transparent 0 0.85rem
+  );
+}
+
+.conversejs .chatbox .chat-body:has(.toggle-omemo .fa-lock) {
+  --rail-color: var(--site-tip);
+  --rail: var(--site-tip);
+}
+
+.conversejs .chatbox converse-message-history::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: 0.2rem;
+  left: calc(1.2rem - 1px);
+  width: 2px;
+  background: var(--rail);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Plaintext / encrypted "start of thread" marker */
+.conversejs .chatbox converse-message-history::after {
+  content: "Messages are being sent in plaintext";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  min-height: 1.8rem;
+  align-items: center;
+  padding-left: 3.4rem;
+  color: var(--site-ink2);
+  font: 650 0.95rem/1.4 var(--site-body);
+  white-space: nowrap;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at 1.2rem 50%,
+    var(--rail-color) 0 0.35rem,
+    transparent 0.36rem
+  );
+  background-repeat: no-repeat;
+}
+
+.conversejs .chatbox .chat-body:has(.toggle-omemo .fa-lock) converse-message-history::after {
+  content: "Messages are encrypted with OMEMO";
+}
+
+/* Messages */
+.conversejs .chatbox .message.chat-msg {
+  position: relative;
+  display: block;
+  width: auto;
+  padding: 1.05rem 0 0.15rem;
+  border-radius: 0;
+  background: transparent;
+  animation: site-msg-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes site-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+
+.conversejs .chatbox .message.chat-msg:hover {
+  background: transparent;
+}
+
+.conversejs .chatbox .chat-msg > .show-msg-author-modal {
+  position: absolute;
+  top: 1.1rem;
+  left: -3.4rem;
+  display: block;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin: 0;
+}
+
+.conversejs .chatbox .chat-msg > .show-msg-author-modal .avatar-initials,
+.conversejs .chatbox .chat-msg > .show-msg-author-modal svg.avatar {
+  width: 2.4rem !important;
+  height: 2.4rem !important;
+  border-radius: 50% !important;
+  background-color: var(--site-accent) !important;
+  color: var(--site-on-k) !important;
+  font-family: var(--site-head) !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  line-height: 2.4rem !important;
+  box-shadow: 0 0 0 0.32rem var(--site-surf);
+}
+
+.conversejs .chatbox .chat-msg .chat-msg__content {
+  display: flex;
+  flex-direction: column;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.conversejs .chatbox .chat-msg.chat-msg--followup .chat-msg__content,
+.conversejs .chatbox .chat-msg.chat-msg--with-avatar .chat-msg__content {
+  margin-inline-start: 0 !important;
+}
+
+.conversejs .chatbox .chat-msg__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.8rem;
+  width: 100%;
+  margin: 0 0 0.15rem;
+  padding: 0;
+}
+
+.conversejs .chatbox .chat-msg__author {
+  overflow: visible;
+  padding: 0;
+  white-space: normal;
+}
+
+.conversejs .chatbox .chat-msg__author a {
+  color: var(--site-ink) !important;
+  font: 700 1.15rem/1.2 var(--site-head);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.conversejs .chatbox .chat-msg__time {
+  padding: 0;
+  color: var(--site-ink2) !important;
+  font: 500 0.8rem/1.3 var(--site-mono);
+  letter-spacing: 0;
+}
+
+.conversejs .chatbox .chat-msg__heading > converse-icon.fa-lock {
+  align-self: center;
+  color: var(--site-tip);
+}
+
+.conversejs .chatbox .chat-msg__heading > converse-icon.fa-lock svg {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+.conversejs .chatbox .chat-msg__message {
+  display: block;
+  width: 100%;
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+
+.conversejs .chatbox .chat-msg__text {
+  display: block;
+  max-width: 62ch;
+  padding: 0;
+  color: var(--site-ink) !important;
+  font-size: 1.12rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.conversejs .chatbox .chat-msg__text p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.conversejs .chatbox .chat-msg__text a {
+  color: var(--site-accent) !important;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.conversejs .chatbox .chat-msg__text img.emoji {
+  height: 1.4em;
+  width: 1.4em;
+  margin: 0 0.05em 0 0.1em;
+  vertical-align: -0.2em;
+}
+
+.conversejs .chatbox .chat-msg__text--larger {
+  font-size: 1.6em;
+  line-height: 1.4;
+}
+
+.conversejs .chatbox .chat-msg__subject {
+  color: var(--site-ink);
+  font-weight: 700;
+}
+
+.conversejs .chatbox .chat-msg__receipt converse-icon svg {
+  fill: var(--site-tip) !important;
+}
+
+.conversejs .chatbox .chat-msg__error {
+  color: var(--site-stop);
+}
+
+.conversejs .chatbox chat-converse-message-body,
+.conversejs .chatbox converse-chat-message-body {
+  display: block;
+  margin: 0;
+}
+
+/* Day separators */
+.conversejs .chatbox .message.date-separator {
+  display: flex;
+  align-items: center;
+  margin: 1rem 0 0.4rem;
+  padding: 0;
+}
+
+/* Upstream's .message.date-separator .separator adds a blue bottom border,
+   side margins and top: 1em; this selector has to outrank it. */
+.conversejs .chatbox .separator,
+.conversejs .chatbox .message.date-separator .separator {
+  flex: 1;
+  top: 0;
+  margin: 0;
+  border: 0;
+  border-top: 2px solid var(--site-line) !important;
+  opacity: 1;
+}
+
+.conversejs .chatbox .separator-text {
+  flex: none;
+  padding: 0 0.6rem;
+  color: var(--site-ink2);
+  font: 500 0.78rem/1.3 var(--site-mono);
+  letter-spacing: 0;
+}
+
+/* "Would you like to add X as a contact?" */
+.conversejs .chatbox converse-contact-approval-alert {
+  display: block;
+  padding: 0.9rem clamp(1rem, 3vw, 2rem) 0.5rem;
+}
+
+.conversejs .chatbox converse-contact-approval-alert .alert {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: center !important;
+  gap: 0.75rem 1rem;
+  margin: 0;
+  padding: 0.85rem 0.9rem 0.85rem 1rem !important;
+  border: 1px solid color-mix(in oklab, var(--site-accent) 28%, var(--site-line)) !important;
+  border-radius: 16px !important;
+  background: color-mix(in oklab, var(--site-accent) 7%, var(--site-surf)) !important;
+  color: var(--site-ink) !important;
+  text-align: left !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 45%, transparent),
+    0 1px 1px color-mix(in srgb, var(--site-ink) 6%, transparent),
+    0 4px 4px color-mix(in srgb, var(--site-ink) 4%, transparent);
+}
+
+/* Person-plus mark: accent disc with the glyph cut out of it. */
+.conversejs .chatbox converse-contact-approval-alert .alert::before {
+  content: "";
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--site-accent);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5'/%3E%3Cpath d='M19 8v6M16 11h6'/%3E%3C/svg%3E") center / 1.3rem no-repeat,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5'/%3E%3Cpath d='M19 8v6M16 11h6'/%3E%3C/svg%3E") center / 1.3rem no-repeat exclude,
+    linear-gradient(#000 0 0);
+}
+
+.conversejs .chatbox converse-contact-approval-alert .alert > p {
+  flex: 1 1 16rem;
+  min-width: 0;
+  margin: 0 !important;
+  color: var(--site-ink) !important;
+  font: 600 0.98rem/1.4 var(--site-body);
+  overflow-wrap: anywhere;
+}
+
+.conversejs .chatbox converse-contact-approval-alert .btn-group {
+  display: inline-flex;
+  flex: none;
+  gap: 0.5rem;
+}
+
+.conversejs .chatbox converse-contact-approval-alert .btn {
+  height: 2.4rem;
+  margin: 0 !important;
+  padding: 0 1rem !important;
+  border-radius: 12px !important;
+  font: 700 0.95rem/1 var(--site-body);
+}
+
+.conversejs .chatbox converse-contact-approval-alert .btn-success {
+  border: 0 !important;
+  background: var(--site-accent) !important;
+  color: var(--site-on-k) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 25%, transparent),
+    0 2px 2px color-mix(in srgb, var(--site-ink) 10%, transparent);
+}
+
+.conversejs .chatbox converse-contact-approval-alert .btn-success:hover {
+  background: var(--site-accent-strong) !important;
+}
+
+.conversejs .chatbox converse-contact-approval-alert .btn-danger {
+  border: 1px solid var(--site-line) !important;
+  background: var(--site-surf) !important;
+  color: var(--site-ink2) !important;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--site-ink) 8%, transparent);
+}
+
+.conversejs .chatbox converse-contact-approval-alert .btn-danger:hover {
+  background: var(--site-raise) !important;
+  color: var(--site-ink) !important;
+}
+
+.conversejs .chatbox converse-contact-approval-alert .btn:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 2px;
+}
+
+/* Info messages */
+.conversejs .chatbox .message.chat-info {
+  padding: 0.4rem 0;
+  color: var(--site-ink2);
+  font-size: 0.92rem;
+}
+
+.conversejs .chatbox .message.chat-info .chat-info__message {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--site-line);
+  border-radius: 99px;
+  background: var(--site-raise);
+  color: var(--site-ink2);
+}
+
+/* An error reply with no text leaves an empty notice; the pill above
+   would draw it as an empty shape. Upstream shows nothing there. */
+.conversejs .chatbox .message.chat-info:has(> .chat-info__message > converse-texture[text=""]) {
+  display: none;
+}
+
+/* Message actions */
+.conversejs .chatbox converse-message-actions {
+  margin-top: 0.2rem;
+}
+
+.conversejs .chatbox converse-message-actions .btn {
+  color: var(--site-ink2);
+}
+
+.conversejs .chatbox converse-message-actions converse-icon svg {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+/* --------------------------------------------------------------------------
+   Composer
+   -------------------------------------------------------------------------- */
+
+.conversejs .chatbox .bottom-panel {
+  flex: 0 0 auto;
+  padding: 1rem clamp(1rem, 3vw, 2rem) 1.2rem;
+  background: var(--site-raise);
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 1px 0 var(--site-line);
+}
+
+/* .bottom-panel: matches upstream's border-right: 0 !important rule,
+   which otherwise drops the right border. */
+.conversejs .chatbox .bottom-panel .chat-message-form {
+  display: flex;
+  flex-direction: column;
+  width: 100% !important;
+  max-width: 42.6rem;
+  margin: 0 auto !important;
+  padding: 0;
+  overflow: hidden;
+  background: var(--site-surf);
+  border: 2px solid color-mix(in srgb, var(--site-ink) 18%, var(--site-line)) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--site-ink) 4%, transparent),
+    0 1px 1px color-mix(in srgb, var(--site-ink) 6%, transparent),
+    0 2px 2px color-mix(in srgb, var(--site-ink) 5%, transparent),
+    0 4px 4px color-mix(in srgb, var(--site-ink) 4%, transparent);
+  transition: border-color 0.2s, box-shadow 0.25s;
+}
+
+.conversejs .chatbox .bottom-panel .chat-message-form:hover {
+  border-color: color-mix(in srgb, var(--site-accent) 45%, var(--site-line)) !important;
+}
+
+.conversejs .chatbox .bottom-panel .chat-message-form:focus-within {
+  border-color: var(--site-accent) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent),
+    0 0 0 1px var(--site-accent),
+    0 2px 4px color-mix(in srgb, var(--site-ink) 8%, transparent),
+    0 8px 16px color-mix(in srgb, var(--site-ink) 6%, transparent);
+}
+
+.conversejs .chatbox .chat-textarea {
+  order: 1;
+  display: block;
+  width: 100%;
+  min-height: 3.4rem;
+  max-height: 9rem;
+  margin: 0;
+  padding: 0.85rem 1rem 0.4rem;
+  resize: none;
+  border: 0 !important;
+  border-radius: 0;
+  /* Upstream draws a square 1px outline that pokes past the round corners. */
+  outline: 0 !important;
+  background: transparent !important;
+  color: var(--site-ink) !important;
+  caret-color: var(--site-accent);
+  font: 400 1.12rem/1.45 var(--site-body) !important;
+  letter-spacing: 0.012em;
+  field-sizing: content;
+}
+
+.conversejs .chatbox .chat-textarea:focus-visible {
+  outline: 0;
+}
+
+/* Upstream groupchat rule
+     .conversejs converse-muc converse-muc-bottom-panel .chat-message-form
+       .chat-textarea, ... input { outline: 1px solid var(--background-color) !important }
+   is (0,3,2) and its :focus twin (0,4,2) sets 2px. Both outranked the
+   (0,3,0) kill above, so groupchats drew a dark box around the composer.
+   Plain .chat-message-form rules hit the spoiler-hint input in every chat.
+   These are (0,5,0) and (0,6,0): above every upstream composer outline,
+   in 1:1, groupchat and occupant PM, in every state. */
+.conversejs .chatbox .bottom-panel .chat-message-form :is(.chat-textarea, input),
+.conversejs .chatbox .bottom-panel .chat-message-form :is(.chat-textarea, input):is(:hover, :focus, :focus-visible, :active) {
+  outline: 0 !important;
+  outline-width: 0 !important;
+  outline-style: none !important;
+  outline-color: transparent !important;
+}
+
+.conversejs .chatbox .chat-textarea::placeholder {
+  color: var(--site-ink2);
+  opacity: 0.85;
+}
+
+.conversejs .chatbox .chat-message-form .spoiler-hint {
+  order: 2;
+  margin: 0 1rem 0.4rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--site-line);
+  border-radius: 10px;
+  background: var(--site-raise);
+  color: var(--site-ink);
+  font: 500 0.9rem var(--site-body);
+}
+
+.conversejs .chatbox converse-chat-toolbar {
+  position: relative;
+  order: 3;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.45rem 0.55rem 0.55rem;
+  border: 0;
+  border-top: 1px solid var(--site-line);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--site-raise) 60%, var(--site-surf));
+  justify-content: stretch !important;
+}
+
+.conversejs .chatbox converse-chat-toolbar > .toolbar-buttons {
+  grid-column: 1;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0.15rem;
+  /* No group box: Converse puts the Plain text pill inside this group,
+     so a box here wraps the pill too and reads as a dark slab. */
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.conversejs .chatbox converse-chat-toolbar > span:last-child {
+  grid-column: 3;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: none;
+  border: 0;
+}
+
+.conversejs .chatbox converse-chat-toolbar::after {
+  content: "Enter to send";
+  grid-column: 2;
+  grid-row: 1;
+  overflow: hidden;
+  color: var(--site-ink2);
+  font: 500 0.9rem/1.3 var(--site-body);
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Toolbar buttons */
+.conversejs .chatbox .toolbar-buttons .btn,
+.conversejs .chatbox .toolbar-buttons .dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: var(--site-ink2) !important;
+  box-shadow: none !important;
+}
+
+.conversejs .chatbox .toolbar-buttons .btn:hover,
+.conversejs .chatbox .toolbar-buttons .dropdown-toggle:hover,
+.conversejs .chatbox .toolbar-buttons .dropdown-toggle[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--site-accent) 10%, transparent) !important;
+  color: var(--site-ink) !important;
+}
+
+.conversejs .chatbox .toolbar-buttons converse-icon {
+  color: inherit;
+}
+
+.conversejs .chatbox .toolbar-buttons converse-icon svg {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+/* OMEMO / encryption pill */
+.conversejs .chatbox .toolbar-buttons .toggle-omemo {
+  width: auto !important;
+  height: 2.1rem;
+  gap: 0.45rem;
+  margin: 0 0 0 0.15rem !important;
+  padding: 0 0.55rem 0 0.65rem !important;
+  border: 2px solid color-mix(in srgb, var(--site-warn) 55%, var(--site-surf)) !important;
+  border-radius: 99px !important;
+  background: color-mix(in srgb, var(--site-warn) 10%, var(--site-surf)) !important;
+  color: var(--site-warn) !important;
+  font: 700 0.9rem/1 var(--site-body);
+  letter-spacing: 0.01em;
+}
+
+.conversejs .chatbox .toolbar-buttons .toggle-omemo::after {
+  content: "Plain text";
+  white-space: nowrap;
+}
+
+.conversejs .chatbox .toolbar-buttons .toggle-omemo:has(.fa-lock) {
+  border-color: color-mix(in srgb, var(--site-tip) 55%, var(--site-surf)) !important;
+  background: color-mix(in srgb, var(--site-tip) 10%, var(--site-surf)) !important;
+  color: var(--site-tip) !important;
+}
+
+.conversejs .chatbox .toolbar-buttons .toggle-omemo:has(.fa-lock)::after {
+  content: "Encrypted";
+}
+
+.conversejs .chatbox .toolbar-buttons .toggle-omemo[data-disabled="true"] {
+  opacity: 0.5;
+}
+
+.conversejs .chatbox .toolbar-buttons .toggle-omemo converse-icon {
+  color: currentColor;
+}
+
+/* Send button */
+.conversejs .chatbox .send-button {
+  display: inline-flex;
+  height: 2.6rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0 0.95rem !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--site-accent) !important;
+  color: var(--site-on-k) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 25%, transparent),
+    0 2px 2px color-mix(in srgb, var(--site-ink) 10%, transparent);
+  font: 700 1rem/1 var(--site-body);
+}
+
+.conversejs .chatbox .send-button::after {
+  content: "Send";
+}
+
+.conversejs .chatbox .send-button:hover {
+  background: var(--site-accent-strong) !important;
+}
+
+.conversejs .chatbox .send-button:active {
+  box-shadow: inset 0 2px 3px color-mix(in srgb, #000 20%, transparent);
+}
+
+.conversejs .chatbox .send-button:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+.conversejs .chatbox .send-button converse-icon {
+  color: inherit;
+}
+
+.conversejs .chatbox .send-button converse-icon svg {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+/* Emoji picker / location dropdowns inherit the surface colours */
+.conversejs .chatbox converse-emoji-picker,
+.conversejs .chatbox .emoji-picker {
+  background: var(--site-surf);
+  color: var(--site-ink);
+}
+
+/* The toolbar sits under the text box, so the emoji menu opens upward.
+   Popper places it below, where the chat sheet clips it. Same selector
+   as the composer rule above, so this override still wins. */
+.conversejs .chatbox .bottom-panel .chat-message-form {
+  overflow: visible;
+}
+
+.conversejs .chatbox converse-chat-toolbar {
+  border-radius: 0 0 16px 16px;
+}
+
+.conversejs .chatbox converse-emoji-dropdown .dropdown-menu.show {
+  inset: auto auto calc(100% + 0.6rem) 0 !important;
+  transform: none !important;
+  z-index: 1060;
+  width: min(23rem, calc(100vw - 2rem));
+  padding: 0.75rem;
+  border: 1px solid var(--site-line);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--site-ink) 4%, transparent),
+    0 4px 4px color-mix(in srgb, var(--site-ink) 6%, transparent),
+    0 12px 12px color-mix(in srgb, var(--site-ink) 6%, transparent),
+    0 24px 24px color-mix(in srgb, var(--site-ink) 4%, transparent);
+}
+
+.conversejs .chatbox .emoji-skintone-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.conversejs .chatbox .emoji-skintone-picker ul {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 0.25rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.conversejs .chatbox .dropdown-menu {
+  background: var(--site-surf);
+  border-color: var(--site-line);
+  color: var(--site-ink);
+}
+
+.conversejs .chatbox .dropdown-item {
+  color: var(--site-ink);
+}
+
+.conversejs .chatbox .dropdown-item:hover {
+  background: var(--site-raise);
+  color: var(--site-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Login / registration panel
+   -------------------------------------------------------------------------- */
+
+.conversejs #controlbox .controlbox-pane .converse-form,
+.conversejs #controlbox .controlbox-pane form {
+  color: var(--site-ink);
+}
+
+/* Checkboxes excluded: the background shorthand would wipe Converse's
+   checkmark image, so a checked box looked unchecked. */
+.conversejs #controlbox .controlbox-pane .form-control,
+.conversejs #controlbox .controlbox-pane input:not([type=checkbox]),
+.conversejs #controlbox .controlbox-pane select {
+  border: 2px solid var(--site-line);
+  border-radius: 12px;
+  background: var(--site-surf);
+  color: var(--site-ink);
+  font-family: var(--site-body);
+}
+
+.conversejs #controlbox .controlbox-pane .form-control:focus,
+.conversejs #controlbox .controlbox-pane input:not([type=checkbox]):focus,
+.conversejs #controlbox .controlbox-pane select:focus {
+  border-color: var(--site-accent);
+  box-shadow: 0 0 0 1px var(--site-accent);
+}
+
+/* Converse has no setting for the "This is a trusted device" label,
+   so CSS swaps the text. Checked keeps data in the browser; unchecked
+   clears it at logout and turns OMEMO off. */
+.conversejs #controlbox .login-trusted__desc {
+  font-size: 0;
+}
+
+.conversejs #controlbox .login-trusted__desc::after {
+  content: "Checked: saved here, encryption on. Unchecked: erased at logout, encryption off.";
+  font-size: var(--font-size);
+}
+
+.conversejs #controlbox .controlbox-pane .btn-primary {
+  border: 0;
+  border-radius: 12px;
+  background: var(--site-accent);
+  color: var(--site-on-k);
+  font-family: var(--site-body);
+  font-weight: 700;
+}
+
+.conversejs #controlbox .controlbox-pane .btn-primary:hover {
+  background: var(--site-accent-strong);
+}
+
+.conversejs #controlbox .brand-heading {
+  font-family: var(--site-head);
+  color: var(--site-ink);
+}
+
+.conversejs #controlbox .brand-subtitle {
+  color: var(--site-ink2);
+}
+
+/* --------------------------------------------------------------------------
+   Modals, dropdowns and toasts (page-level components)
+   -------------------------------------------------------------------------- */
+
+.conversejs .modal-content,
+.conversejs .modal-body,
+.conversejs .modal-header,
+.conversejs .modal-footer {
+  background: var(--site-surf);
+  color: var(--site-ink);
+  border-color: var(--site-line);
+}
+
+.conversejs .modal-header,
+.conversejs .modal-footer {
+  border-color: var(--site-line);
+}
+
+/* An open menu's toggle gets upstream's .btn.show fill (light accent) while
+   its icon stays pale, so the icon vanishes. Here: tint plus accent icon. */
+.conversejs .dropdown-toggle.show,
+.conversejs .dropdown-toggle[aria-expanded="true"] {
+  background-color: color-mix(in srgb, var(--site-accent) 18%, transparent) !important;
+  border-color: transparent !important;
+  color: var(--site-accent) !important;
+}
+
+.conversejs .dropdown-toggle.show converse-icon svg,
+.conversejs .dropdown-toggle[aria-expanded="true"] converse-icon svg {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+/* Upstream paints the header in the primary colour and the title and close
+   icon in the background colour; on the surface header both vanish. */
+.conversejs .modal-header .modal-title {
+  color: var(--site-ink);
+  font: 700 1.25rem/1.2 var(--site-head);
+  letter-spacing: -0.01em;
+}
+
+.conversejs .modal-header .btn {
+  color: var(--site-ink2);
+}
+
+.conversejs .modal-header .btn:hover {
+  color: var(--site-ink);
+}
+
+.conversejs .modal-header .btn converse-icon svg {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+/* Bootstrap appends the backdrop to <body>, outside .conversejs, so the
+   scoped upstream styles never reach it and nothing behind a modal dims.
+   A body-level backdrop would sit above the modal (converse-root is its
+   own stacking context), so dim with the full-screen modal layer instead. */
+.conversejs .modal.show {
+  background: color-mix(in srgb, #050a14 55%, transparent);
+}
+
+/* Converse sets each initials avatar's colour inline with !important,
+   which no stylesheet can outrank; paint the accent over it instead. */
+.conversejs .avatar-initials {
+  background-image: linear-gradient(var(--site-accent), var(--site-accent)) !important;
+  color: var(--site-on-k) !important;
+}
+
+.conversejs .toast {
+  background: var(--site-raise);
+  color: var(--site-ink);
+  border-color: var(--site-line);
+}
+
+.conversejs .dropdown-menu {
+  background: var(--site-surf);
+  border-color: var(--site-line);
+  color: var(--site-ink);
+}
+
+.conversejs .dropdown-item {
+  color: var(--site-ink);
+}
+
+.conversejs .dropdown-item:hover,
+.conversejs .dropdown-item:focus {
+  background: var(--site-raise);
+  color: var(--site-ink);
+}
+
+.conversejs .dropdown-divider {
+  border-color: var(--site-line);
+}
+
+/* --------------------------------------------------------------------------
+   Mobile: keep Converse's own layout, only tune spacing/typography
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .conversejs .chatbox .chat-head .chatbox-title {
+    padding: 0.55rem 1rem 0.5rem;
+  }
+
+  .conversejs .chatbox .chat-head .chatbox-title__text .user {
+    font-size: 1.2rem;
+  }
+
+  .conversejs .chatbox .chat-head .chatbox-title__text::after {
+    margin-top: 0.1rem;
+  }
+
+  .conversejs .chatbox converse-message-history {
+    max-width: none;
+    margin: 0 1rem;
+    padding: 2.4rem 0 0.4rem 2.9rem;
+  }
+
+  .conversejs .chatbox .chat-msg > .show-msg-author-modal {
+    left: -2.9rem;
+  }
+
+  .conversejs .chatbox converse-message-history::before {
+    left: calc(1rem - 1px);
+    top: 1rem;
+  }
+
+  .conversejs .chatbox converse-message-history::after {
+    padding-left: 2.9rem;
+    background-image: radial-gradient(
+      circle at 1rem 50%,
+      var(--rail-color) 0 0.35rem,
+      transparent 0.36rem
+    );
+  }
+
+  .conversejs .chatbox .chat-content__notifications {
+    margin: 0 1rem;
+  }
+
+  .conversejs .chatbox .bottom-panel {
+    padding: 0.7rem 0.8rem 0.9rem;
+  }
+
+  .conversejs .chatbox converse-chat-toolbar::after {
+    display: none;
+  }
+
+  .conversejs .chatbox converse-chat-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .conversejs .chatbox converse-chat-toolbar > .toolbar-buttons {
+    grid-column: 1;
+  }
+
+  .conversejs .chatbox converse-chat-toolbar > span:last-child {
+    grid-column: 2;
+  }
+
+  /* Icon only on phones, in both states. The :has() line is needed to
+     outrank the "Encrypted" label rule. */
+  .conversejs .chatbox .toolbar-buttons .toggle-omemo::after,
+  .conversejs .chatbox .toolbar-buttons .toggle-omemo:has(.fa-lock)::after {
+    content: none;
+  }
+
+  /* Upstream .btn-group > .btn { flex: 1 1 auto } stretches the lock and
+     paperclip buttons across the empty toolbar. */
+  .conversejs .chatbox .toolbar-buttons > .btn {
+    flex: none;
+  }
+
+  .conversejs .chatbox .toolbar-buttons .toggle-omemo {
+    width: 2.3rem !important;
+    padding: 0 !important;
+    justify-content: center;
+  }
+
+  .conversejs .chatbox .send-button {
+    padding: 0 0.7rem !important;
+  }
+
+  /* Emoji menu spans the composer, so it never runs off the screen edge.
+     Upstream forces width: auto !important, so pin both sides instead,
+     to the toolbar rather than the button group. */
+  .conversejs .chatbox converse-chat-toolbar > .toolbar-buttons {
+    position: static;
+  }
+
+  .conversejs .chatbox converse-emoji-dropdown .dropdown-menu.show {
+    inset: auto 0 calc(100% + 0.6rem) 0 !important;
+  }
+
+  /* The 10 category icons share the row instead of running past the edge. */
+  .conversejs .chatbox converse-emoji-picker .emoji-picker__header ul .emoji-category {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .conversejs .chatbox converse-emoji-picker .emoji-picker__header ul .emoji-category a {
+    padding: 0.25em 0;
+  }
+
+  .conversejs .chatbox .send-button::after {
+    content: "";
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversejs *,
+  .conversejs *::before,
+  .conversejs *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

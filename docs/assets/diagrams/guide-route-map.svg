@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1889" viewBox="0 0 800 1889" role="img">
+<title>xmpp-megabox: route map of the guide</title>
+<desc>Which chapters to read, in which order. Two routes to a running server: Oracle Cloud (chapters 0 to 8) or your own server (chapters 0, 3, 4, 19, 7, 8). Features 9 to 15 follow in order; add-ons 16 to 22 start from chapter 7 in any order. Sources: each chapter's Time, Cost and Starts-from lines.</desc>
+<defs>
+</defs>
+<!-- background -->
+<g id="background"><rect x="0" y="0" width="800" height="1889" fill="#F4EFE6"/></g>
+<!-- title block -->
+<g id="title">
+<circle cx="46" cy="46" r="20" fill="none" stroke="#DC241F" stroke-width="7" data-check="ignore"/>
+<rect x="33" y="41" width="26" height="10" fill="#DC241F" rx="2" data-check="ignore"/>
+<text x="82" y="32" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" font-weight="bold" letter-spacing="1"><tspan x="82" dy="0">XMPP-MEGABOX · START HERE</tspan></text>
+<text x="82" y="66" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="30" fill="#1A1A1A" font-weight="bold"><tspan x="82" dy="0">ROUTE MAP OF THE GUIDE</tspan></text>
+<text x="24" y="106" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#4A4A4A"><tspan x="24" dy="0">Pick a route to a running server, then add what you want.</tspan></text>
+</g>
+<!-- route map -->
+<g id="map">
+<rect x="12" y="132" width="776" height="1066" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="162" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" letter-spacing="1"><tspan x="28" dy="0">READ TOP TO BOTTOM</tspan></text>
+<path d="M60,216 L60,776" fill="none" stroke="#DC241F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90,216 L90,776" fill="none" stroke="#00782A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75,776 L75,1154" fill="none" stroke="#0098D4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75,702 L75,722 Q75,736 89,736 L426,736 Q440,736 440,750 L440,1046" fill="none" stroke="#F4EFE6" stroke-width="13" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M75,702 L75,722 Q75,736 89,736 L426,736 Q440,736 440,750 L440,1046" fill="none" stroke="#6950A1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="46" y="204" width="58" height="24" fill="#FFFFFF" rx="12" stroke="#1A1A1A" stroke-width="3.5" data-check="ignore"/>
+<text x="124" y="215" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">Start here</tspan></text>
+<text x="124" y="233" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="124" dy="0">domain or not</tspan></text>
+<rect x="46" y="258" width="58" height="24" fill="#FFFFFF" rx="12" stroke="#1A1A1A" stroke-width="3.5" data-check="ignore"/>
+<text x="124" y="269" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">0  Accounts and keys</tspan></text>
+<text x="144.9" y="287" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="144.9" dy="0">10 min read</tspan></text>
+<circle cx="60" cy="324" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="124" y="323" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">1  Oracle Cloud account</tspan></text>
+<text x="144.9" y="341" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="144.9" dy="0">Oracle's email</tspan></text>
+<circle cx="60" cy="378" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="124" y="377" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">2  Idle servers, Pay As You Go</tspan></text>
+<circle cx="152.9" cy="391" r="8" fill="#FFD329" stroke="#8A6D00" stroke-width="2" data-check="ignore"/>
+<text x="152.9" y="394.4" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="bold" fill="#5A4700" text-anchor="middle" data-check="ignore">$</text>
+<text x="166.9" y="395" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="166.9" dy="0">5 min read</tspan></text>
+<rect x="46" y="420" width="58" height="24" fill="#FFFFFF" rx="12" stroke="#1A1A1A" stroke-width="3.5" data-check="ignore"/>
+<text x="124" y="431" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">3  Domain name</tspan></text>
+<circle cx="152.9" cy="445" r="8" fill="#FFD329" stroke="#8A6D00" stroke-width="2" data-check="ignore"/>
+<text x="152.9" y="448.4" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="bold" fill="#5A4700" text-anchor="middle" data-check="ignore">$</text>
+<text x="166.9" y="449" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="166.9" dy="0">10 min</tspan></text>
+<rect x="46" y="474" width="58" height="24" fill="#FFFFFF" rx="12" stroke="#1A1A1A" stroke-width="3.5" data-check="ignore"/>
+<text x="124" y="485" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">4  Desktop tools</tspan></text>
+<text x="144.9" y="503" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="144.9" dy="0">20 min, plus a restart</tspan></text>
+<circle cx="60" cy="540" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="124" y="539" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">5  Oracle API key</tspan></text>
+<text x="144.9" y="557" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="144.9" dy="0">5 min</tspan></text>
+<circle cx="60" cy="594" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="124" y="593" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">6  Create the server</tspan></text>
+<text x="144.9" y="611" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="144.9" dy="0">15 min</tspan></text>
+<circle cx="90" cy="648" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="124" y="647" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">19  Own server: VPS or home</tspan></text>
+<circle cx="163.3" cy="661" r="8" fill="#FFD329" stroke="#8A6D00" stroke-width="2" data-check="ignore"/>
+<text x="163.3" y="664.4" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="bold" fill="#5A4700" text-anchor="middle" data-check="ignore">$</text>
+<text x="177.3" y="665" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="177.3" dy="0">20 min</tspan></text>
+<rect x="46" y="690" width="58" height="24" fill="#FFFFFF" rx="12" stroke="#1A1A1A" stroke-width="3.5" data-check="ignore"/>
+<text x="124" y="701" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">7  Install: make deploy</tspan></text>
+<text x="144.9" y="719" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="144.9" dy="0">11 to 15 min a run</tspan></text>
+<rect x="46" y="764" width="58" height="24" fill="#FFFFFF" rx="12" stroke="#1A1A1A" stroke-width="3.5" data-check="ignore"/>
+<text x="124" y="775" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">8  First chat</tspan></text>
+<text x="144.9" y="793" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="144.9" dy="0">10 min</tspan></text>
+<circle cx="75" cy="830" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="124" y="829" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">9  Other servers</tspan></text>
+<text x="144.9" y="847" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="144.9" dy="0">10 min</tspan></text>
+<circle cx="75" cy="884" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="124" y="883" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">10  Groups, encryption, files</tspan></text>
+<text x="155.3" y="901" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="155.3" dy="0">5 min</tspan></text>
+<circle cx="75" cy="938" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="124" y="937" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">11  Invites, phones, push</tspan></text>
+<text x="155.3" y="955" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="155.3" dy="0">5 min</tspan></text>
+<circle cx="75" cy="992" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="124" y="991" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">12  Calls</tspan></text>
+<text x="155.3" y="1009" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="155.3" dy="0">nothing to do</tspan></text>
+<circle cx="75" cy="1046" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="124" y="1045" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">13  Port 443 and the browser</tspan></text>
+<text x="155.3" y="1063" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="155.3" dy="0">5 min</tspan></text>
+<circle cx="75" cy="1100" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="124" y="1099" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">14  Blog and communities</tspan></text>
+<text x="155.3" y="1117" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="155.3" dy="0">5 min</tspan></text>
+<circle cx="75" cy="1154" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="124" y="1153" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="124" dy="0">15  Group calls</tspan></text>
+<text x="155.3" y="1171" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="155.3" dy="0">nothing to do</tspan></text>
+<text x="464" y="741" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="464" dy="0">ADD-ONS: FROM 7, ANY ORDER</tspan></text>
+<circle cx="440" cy="776" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="464" y="775" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="464" dy="0">16  Logs</tspan></text>
+<text x="495.3" y="793" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="495.3" dy="0">1 min</tspan></text>
+<circle cx="440" cy="830" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="464" y="829" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="464" dy="0">17  Tor</tspan></text>
+<text x="495.3" y="847" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="495.3" dy="0">5 min</tspan></text>
+<circle cx="440" cy="884" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="464" y="883" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="464" dy="0">18  Backups and updates</tspan></text>
+<text x="495.3" y="901" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="495.3" dy="0">5 min</tspan></text>
+<circle cx="440" cy="938" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="464" y="937" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="464" dy="0">20  I2P</tspan></text>
+<text x="495.3" y="955" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="495.3" dy="0">a few min</tspan></text>
+<circle cx="440" cy="992" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="464" y="991" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="464" dy="0">21  Bridges</tspan></text>
+<circle cx="503.3" cy="1005" r="8" fill="#FFD329" stroke="#8A6D00" stroke-width="2" data-check="ignore"/>
+<text x="503.3" y="1008.4" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="bold" fill="#5A4700" text-anchor="middle" data-check="ignore">$</text>
+<text x="517.3" y="1009" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="517.3" dy="0">a few min each</tspan></text>
+<circle cx="440" cy="1046" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+<text x="464" y="1045" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold"><tspan x="464" dy="0">22  Run your server</tspan></text>
+<text x="495.3" y="1063" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="495.3" dy="0">1 min a task</tspan></text>
+</g>
+<!-- panels -->
+<g id="panels">
+<rect x="12" y="1216" width="776" height="164" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1246" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">01 TWO ROUTES TO A RUNNING SERVER</tspan></text>
+<path d="M28,1255 L772,1255" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="1273.8" r="3.5" fill="#DC241F" data-check="ignore"/>
+<text x="44" y="1278" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Oracle Cloud: 0, 1, 2, 3, 4, 5, 6, 7, 8.</tspan></text>
+<circle cx="32" cy="1297.3" r="3.5" fill="#DC241F" data-check="ignore"/>
+<text x="44" y="1301.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Own server, VPS or home: 0, 3, 4, 19, 7, 8. Chapter 19 replaces 1, 2, 5 and 6.</tspan></text>
+<circle cx="32" cy="1320.8" r="3.5" fill="#DC241F" data-check="ignore"/>
+<text x="44" y="1325" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Then features 9 to 15, each starting from the one before.</tspan></text>
+<circle cx="32" cy="1344.3" r="3.5" fill="#DC241F" data-check="ignore"/>
+<text x="44" y="1348.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">23 Remove everything starts from 6.</tspan></text>
+<rect x="12" y="1394" width="776" height="205" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1424" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">02 WHAT COSTS MONEY</tspan></text>
+<path d="M28,1433 L772,1433" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="1451.8" r="3.5" fill="#FFD329" data-check="ignore"/>
+<text x="44" y="1456" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">1: nothing. Oracle may place a temporary hold on your card.</tspan></text>
+<circle cx="32" cy="1475.3" r="3.5" fill="#FFD329" data-check="ignore"/>
+<text x="44" y="1479.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">2: reading costs nothing. Pay As You Go: see "Choose" in chapter 2.</tspan></text>
+<circle cx="32" cy="1498.8" r="3.5" fill="#FFD329" data-check="ignore"/>
+<text x="44" y="1503" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">3: a yearly fee at the registrar.</tspan></text>
+<circle cx="32" cy="1522.3" r="3.5" fill="#FFD329" data-check="ignore"/>
+<text x="44" y="1526.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">19: what your server costs.</tspan></text>
+<circle cx="32" cy="1545.8" r="3.5" fill="#FFD329" data-check="ignore"/>
+<text x="44" y="1550" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">21: nothing on the server. Some networks need an account, a phone number or an API id of their</tspan><tspan x="44" dy="17.5">own.</tspan></text>
+<rect x="12" y="1613" width="776" height="158" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1643" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#1A1A1A" font-weight="bold" letter-spacing="0.5"><tspan x="28" dy="0">03 WITHOUT A DOMAIN YOU GET LESS</tspan></text>
+<path d="M28,1652 L772,1652" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="1670.8" r="3.5" fill="#A0A5A9" data-check="ignore"/>
+<text x="44" y="1675" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">No Movim (blogs, communities, group calls in the browser).</tspan></text>
+<circle cx="32" cy="1694.3" r="3.5" fill="#A0A5A9" data-check="ignore"/>
+<text x="44" y="1698.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">No group chats or file sharing with people on other servers; other servers may refuse to talk to</tspan><tspan x="44" dy="17.5">yours at all.</tspan></text>
+<circle cx="32" cy="1735.3" r="3.5" fill="#A0A5A9" data-check="ignore"/>
+<text x="44" y="1739.5" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="44" dy="0">Every address contains the server's IP (you@203.0.113.10), so a new IP renames every account.</tspan></text>
+</g>
+<!-- key -->
+<g id="key">
+<text x="16" y="1804" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="16" dy="0">KEY</tspan></text>
+<path d="M66,1799 L100,1799" fill="none" stroke="#DC241F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="1804" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="110" dy="0">Oracle Cloud</tspan></text>
+<path d="M224,1799 L258,1799" fill="none" stroke="#00782A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268" y="1804" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="268" dy="0">own server, VPS or home</tspan></text>
+<path d="M468,1799 L502,1799" fill="none" stroke="#0098D4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="512" y="1804" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="512" dy="0">features, in order</tspan></text>
+<path d="M66,1829 L100,1829" fill="none" stroke="#6950A1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="1834" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="110" dy="0">add-ons, any order</tspan></text>
+<rect x="266.8" y="1820" width="34" height="18" fill="#FFFFFF" rx="9" stroke="#1A1A1A" stroke-width="3" data-check="ignore"/>
+<text x="310.8" y="1834" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="310.8" dy="0">on both routes</tspan></text>
+<circle cx="446.6" cy="1829" r="8" fill="#FFD329" stroke="#8A6D00" stroke-width="2" data-check="ignore"/>
+<text x="446.6" y="1832.4" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="bold" fill="#5A4700" text-anchor="middle" data-check="ignore">$</text>
+<text x="465.6" y="1834" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A"><tspan x="465.6" dy="0">may cost money</tspan></text>
+</g>
+<!-- footer -->
+<g id="footer">
+<text x="16" y="1867" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="16" dy="0">Sources: each chapter's Time, Cost and Starts-from lines; index.md. Times are the guide's estimates.</tspan></text>
+</g>
+</svg>

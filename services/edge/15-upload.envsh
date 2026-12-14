@@ -1,0 +1,2 @@
+#!/bin/sh
+export UPLOAD_MAX_BYTES=$((${UPLOAD_MAX_MB:-100} * 1024 * 1024 + 16))

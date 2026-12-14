@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img">
+<title>xmpp-megabox ports and DNS map</title>
+<desc>Ports, DNS names, and service routing for xmpp-megabox make deploy. Shows firewall-opened ports, which service receives them, and required DNS records.</desc>
+<defs>
+<marker id="arr-blue" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#0098D4"/></marker>
+<marker id="arr-green" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#00782A"/></marker>
+<marker id="arr-purple" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#6950A1"/></marker>
+<marker id="arr-grey" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#A0A5A9"/></marker>
+<marker id="arr-orange" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#EE7C0E"/></marker>
+<marker id="arr-teal" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#00A4A7"/></marker>
+<marker id="arr-red" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#DC241F"/></marker>
+</defs>
+<g id="background"><rect x="0" y="0" width="1600" height="980" fill="#F4EFE6"/></g>
+<g id="title">
+<rect x="36" y="24" width="58" height="58" rx="29" fill="none" stroke="#DC241F" stroke-width="7"/>
+<rect x="52" y="46" width="26" height="14" rx="2" fill="#DC241F"/>
+<text x="110" y="48" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#5F6366">XMPP-MEGABOX · GUIDE 7</text>
+<text x="110" y="86" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="800" text-anchor="start" fill="#1A1A1A">PORTS, NAMES, AND ROUTING</text>
+<text x="110" y="112" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#5F6366">What make deploy opens, what DNS points where, and which service handles each port.</text>
+</g>
+<g id="panels">
+<rect x="36" y="132" width="980" height="700" fill="white" stroke="#D8D2C8" stroke-width="1.5" rx="10"/>
+<text x="60" y="160" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" text-anchor="start" fill="#5F6366">TRAFFIC MAP</text>
+<text x="170" y="160" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#5F6366">internet  →  firewall  →  server services</text>
+<rect x="1036" y="132" width="528" height="700" fill="white" stroke="#D8D2C8" stroke-width="1.5" rx="10"/>
+<text x="1060" y="160" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" text-anchor="start" fill="#5F6366">DNS RECORDS (chapter 7)</text>
+</g>
+<g id="map">
+<circle cx="150" cy="300" r="16" fill="white" stroke="#0098D4" stroke-width="4"/>
+<text x="150" y="340" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1A1A1A">APPS / BROWSERS</text>
+<text x="150" y="358" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#5F6366">Conversations, Gajim, Monal, Dino,</text>
+<text x="150" y="373" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#5F6366">Movim, Converse.js</text>
+<circle cx="150" cy="500" r="16" fill="white" stroke="#00782A" stroke-width="4"/>
+<text x="150" y="540" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1A1A1A">OTHER XMPP SERVERS</text>
+<text x="150" y="558" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#5F6366">federation (server to server)</text>
+<circle cx="150" cy="670" r="16" fill="white" stroke="#6950A1" stroke-width="4"/>
+<text x="150" y="710" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1A1A1A">YOUR COMPUTER</text>
+<text x="150" y="728" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#5F6366">SSH admin (make deploy)</text>
+<rect x="390" y="240" width="170" height="500" fill="#FBF8F2" stroke="#1A1A1A" stroke-width="2.2" rx="8"/>
+<text x="475" y="275" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#1A1A1A">FIREWALL</text>
+<text x="475" y="296" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#5F6366">nftables / ufw</text>
+<text x="475" y="316" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#5F6366">opens only these ports</text>
+<text x="475" y="700" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#A85400">GEO_COUNTRIES limits</text>
+<text x="475" y="716" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#A85400">most ports (not SSH 22)</text>
+<rect x="700" y="230" width="290" height="520" fill="#FBF8F2" stroke="#1A1A1A" stroke-width="2.2" rx="8"/>
+<text x="845" y="264" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#1A1A1A">YOUR SERVER</text>
+<text x="845" y="284" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="middle" fill="#5F6366">chat.example.com  (SERVER_IP)</text>
+<rect x="725" y="305" width="240" height="62" fill="white" stroke="#0098D4" stroke-width="2" rx="7"/>
+<text x="740" y="327" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1A1A1A">edge / Prosody / web</text>
+<text x="740" y="347" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="start" fill="#5F6366">chat, web, certs, invites</text>
+<text x="950" y="347" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#0098D4">443</text>
+<rect x="725" y="385" width="240" height="62" fill="white" stroke="#00A4A7" stroke-width="2" rx="7"/>
+<text x="740" y="407" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1A1A1A">Prosody (client XMPP)</text>
+<text x="740" y="427" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="start" fill="#5F6366">app login (STARTTLS)</text>
+<text x="950" y="427" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#00A4A7">5222</text>
+<rect x="725" y="465" width="240" height="62" fill="white" stroke="#00782A" stroke-width="2" rx="7"/>
+<text x="740" y="487" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1A1A1A">Prosody (server XMPP)</text>
+<text x="740" y="507" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="start" fill="#5F6366">federation (STARTTLS)</text>
+<text x="950" y="507" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#00782A">5269</text>
+<rect x="725" y="545" width="240" height="62" fill="white" stroke="#EE7C0E" stroke-width="2" rx="7"/>
+<text x="740" y="567" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1A1A1A">coturn (TURN relay)</text>
+<text x="740" y="587" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="start" fill="#5F6366">calls + media relay</text>
+<text x="950" y="587" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#EE7C0E">3478/5349</text>
+<rect x="725" y="640" width="240" height="62" fill="white" stroke="#6950A1" stroke-width="2" rx="7"/>
+<text x="740" y="662" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1A1A1A">SSH (admin)</text>
+<text x="740" y="682" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="normal" text-anchor="start" fill="#5F6366">your computer only</text>
+<text x="950" y="682" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#6950A1">22</text>
+<line x1="170" y1="300" x2="390" y2="340" stroke="#0098D4" stroke-width="7" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<text x="285" y="300" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#00648C">443 (HTTPS / XMPP)</text>
+<line x1="250" y1="365" x2="390" y2="418" stroke="#00A4A7" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<text x="330" y="430" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#00686A">5222</text>
+<line x1="210" y1="430" x2="390" y2="585" stroke="#EE7C0E" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-orange)"/>
+<text x="285" y="618" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#A85400">3478 / 5349 / UDP 49152-65535</text>
+<line x1="230" y1="500" x2="390" y2="496" stroke="#00782A" stroke-width="5" stroke-linecap="round" marker-end="url(#arr-green)"/>
+<text x="320" y="448" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#00782A">5269 (or 443)</text>
+<line x1="230" y1="665" x2="390" y2="672" stroke="#6950A1" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-purple)"/>
+<text x="320" y="656" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#6950A1">22 (SSH)</text>
+<line x1="560" y1="345" x2="725" y2="336" stroke="#0098D4" stroke-width="6" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<line x1="560" y1="418" x2="725" y2="416" stroke="#00A4A7" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<line x1="560" y1="500" x2="725" y2="496" stroke="#00782A" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-green)"/>
+<line x1="560" y1="585" x2="725" y2="576" stroke="#EE7C0E" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-orange)"/>
+<line x1="560" y1="672" x2="725" y2="671" stroke="#6950A1" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-purple)"/>
+<text x="725" y="772" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#5F6366">443 also serves: upload. / turns. / join. / /web</text>
+</g>
+<g id="dns">
+<text x="1060" y="192" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#5F6366">A/AAAA + wildcard point to server. SRV sets ports.</text>
+<text x="1060" y="224" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" text-anchor="start" fill="#5F6366">TYPE</text>
+<text x="1120" y="224" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" text-anchor="start" fill="#5F6366">NAME</text>
+<text x="1410" y="224" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" text-anchor="start" fill="#5F6366">VALUE</text>
+<line x1="1060" y1="232" x2="1540" y2="232" stroke="#D8D2C8" stroke-width="1"/>
+<text x="1060" y="254" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="start" fill="#00648C">A</text>
+<text x="1120" y="254" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#1A1A1A">chat.example.com</text>
+<text x="1120" y="269" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#5F6366">SERVER_IP</text>
+<text x="1060" y="295" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="start" fill="#00648C">A</text>
+<text x="1120" y="295" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#1A1A1A">*.chat.example.com</text>
+<text x="1120" y="310" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#5F6366">SERVER_IP (wildcard)</text>
+<text x="1060" y="336" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="start" fill="#00648C">SRV</text>
+<text x="1120" y="336" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#1A1A1A">_xmpps-client._tcp.chat…</text>
+<text x="1120" y="351" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#5F6366">0 5 443  chat.example.com</text>
+<text x="1060" y="377" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="start" fill="#00648C">SRV</text>
+<text x="1120" y="377" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#1A1A1A">_xmpps-server._tcp.chat…</text>
+<text x="1120" y="392" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#5F6366">0 5 443  chat.example.com</text>
+<text x="1060" y="418" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="start" fill="#00648C">SRV</text>
+<text x="1120" y="418" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#1A1A1A">_xmpp-client._tcp.chat…</text>
+<text x="1120" y="433" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#5F6366">10 5 5222 chat.example.com</text>
+<text x="1060" y="459" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="start" fill="#00648C">SRV</text>
+<text x="1120" y="459" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#1A1A1A">_xmpp-server._tcp.chat…</text>
+<text x="1120" y="474" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#5F6366">10 5 5269 chat.example.com</text>
+<text x="1060" y="500" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="start" fill="#00648C">SRV</text>
+<text x="1120" y="500" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#1A1A1A">_xmpps-server._tcp.conference…</text>
+<text x="1120" y="515" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#5F6366">0 5 443  chat.example.com</text>
+<line x1="1060" y1="533" x2="1540" y2="533" stroke="#D8D2C8" stroke-width="1"/>
+<text x="1060" y="553" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#1A1A1A">Wildcard covers:</text>
+<text x="1060" y="571" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="normal" text-anchor="start" fill="#5F6366">conference. upload. turns. pubsub. comments. social. join.</text>
+<text x="1060" y="591" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#A85400">Cloudflare: "DNS only" (grey cloud).</text>
+<text x="1060" y="607" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#5F6366">SRV priority 0 = try 443 first; 10 = 5222/5269 fallback.</text>
+<line x1="1060" y1="631" x2="1540" y2="631" stroke="#D8D2C8" stroke-width="1"/>
+<text x="1060" y="653" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="800" text-anchor="start" fill="#1A1A1A">make deploy (from your computer)</text>
+<text x="1060" y="673" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1A1A1A">1. Check Oracle server matches state (read-only)</text>
+<text x="1060" y="693" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1A1A1A">2. Harden + install Docker (Ansible)</text>
+<text x="1060" y="713" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1A1A1A">3. Copy repo + chat .env values to server</text>
+<text x="1060" y="733" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1A1A1A">4. doctor (DNS) → certs (Let’s Encrypt) → up</text>
+<text x="1060" y="751" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#5F6366">Chat stops briefly on each run; apps reconnect.</text>
+</g>
+<g id="footer">
+<rect x="36" y="850" width="1528" height="96" fill="white" stroke="#D8D2C8" stroke-width="1.5" rx="10"/>
+<text x="60" y="878" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="800" text-anchor="start" fill="#1A1A1A">KEY</text>
+<line x1="120" y1="873" x2="154" y2="873" stroke="#0098D4" stroke-width="6" stroke-linecap="round"/>
+<text x="162" y="877" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1A1A1A">443 web/XMPP (edge)</text>
+<line x1="340" y1="873" x2="374" y2="873" stroke="#00A4A7" stroke-width="6" stroke-linecap="round"/>
+<text x="382" y="877" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1A1A1A">5222 client XMPP</text>
+<line x1="540" y1="873" x2="574" y2="873" stroke="#00782A" stroke-width="6" stroke-linecap="round"/>
+<text x="582" y="877" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1A1A1A">5269 server federation</text>
+<line x1="780" y1="873" x2="814" y2="873" stroke="#EE7C0E" stroke-width="6" stroke-linecap="round"/>
+<text x="822" y="877" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1A1A1A">3478/5349/49152-65535 calls</text>
+<line x1="1100" y1="873" x2="1134" y2="873" stroke="#6950A1" stroke-width="6" stroke-linecap="round"/>
+<text x="1142" y="877" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1A1A1A">22 SSH admin</text>
+<text x="60" y="908" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#5F6366">Source: docs/guide/07-deploy.md</text>
+<text x="1540" y="908" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#5F6366">GEO_COUNTRIES can restrict most ports (not SSH 22). Tor/I2P are not filtered.</text>
+</g>
+</svg>

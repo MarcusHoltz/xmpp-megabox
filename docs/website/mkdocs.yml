@@ -1,0 +1,102 @@
+site_name: xmpp-megabox
+site_description: Your own XMPP chat server on Oracle Cloud's free tier or any Debian 13 box.
+# Set by the Pages pipelines (SITE_URL); empty for local previews.
+site_url: !ENV [SITE_URL, ""]
+docs_dir: ..
+site_dir: ../../site
+copyright: >-
+  XMPP logo &copy; XMPP Standards Foundation, MIT license.
+  Fonts Exo 2 and Merriweather, SIL Open Font License 1.1.
+theme:
+  name: material
+  logo: assets/xmpp-logo.svg
+  favicon: assets/xmpp-logo.svg
+  font: false               # fonts from assets/fonts
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - toc.follow
+    - content.code.copy
+extra_css:
+  - assets/extra.css
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+exclude_docs: |
+  /website/
+  README.md
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+  nav:
+    omitted_files: warn
+    not_found: warn
+nav:
+  - index.md
+  - Get started:
+      - guide/00-secrets.md
+      - guide/01-oracle-account.md
+      - guide/02-idle-reclamation.md
+      - guide/03-domain.md
+      - guide/04-desktop-tools.md
+      - guide/05-oci-api-key.md
+      - guide/06-create-server.md
+      - guide/19-home.md
+      - guide/07-deploy.md
+      - guide/08-apps.md
+      - guide/omemo.md
+      - guide/11-invites.md
+      - guide/18-backups.md
+  - Features:
+      - guide/09-federation.md
+      - guide/10-groups.md
+      - guide/12-calls.md
+      - guide/13-any-network.md
+      - guide/14-blogs.md
+      - guide/15-group-calls.md
+  - Advanced:
+      - guide/16-logs.md
+      - guide/17-tor.md
+      - guide/20-i2p.md
+      - Bridges:
+          - guide/21-bridges.md
+          - guide/bridges/signal.md
+          - guide/bridges/whatsapp.md
+          - guide/bridges/telegram.md
+          - guide/bridges/discord.md
+          - guide/bridges/matrix.md
+          - guide/bridges/mattermost.md
+          - guide/bridges/steam.md
+          - guide/bridges/irc.md
+          - guide/bridges/sms.md
+          - guide/bridges/mirror.md
+  - Run your server:
+      - guide/helper-cheat-sheet.md
+      - guide/22-run-your-server.md
+      - guide/23-remove-everything.md

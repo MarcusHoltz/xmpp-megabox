@@ -1,0 +1,183 @@
+/* Guide site styled after xmpp.org: dark top bar, navy headings, blue
+   links, Exo 2 for headings and menus, Merriweather for text. Colours are
+   taken from xmpp.org's style.min.css and Bootstrap 5's dark bar.
+   Fonts are served from this site (assets/fonts, SIL OFL 1.1), so the
+   browser loads nothing from anywhere else (theme.font is false). */
+
+@font-face {
+  font-family: "Exo 2";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/Exo2-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Merriweather";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("fonts/Merriweather-latin.woff2") format("woff2");
+}
+
+/* ---- LIGHT ---- */
+[data-md-color-scheme="default"] {
+  --xmpp-heading:                #002b5c;
+  --xmpp-rule:                   #eeeeee;
+  --xmpp-table-border:           #dddddd;
+  --xmpp-table-head:             #f5f5f5;
+  --xmpp-table-even:             #f9f9f9;
+  --xmpp-quote-bg:               #f5f5f5;
+  --xmpp-quote-border:           #cccccc;
+
+  --md-default-bg-color:         #ffffff;
+  --md-default-fg-color:         #212529;
+  --md-default-fg-color--light:  rgba(33, 37, 41, .70);
+  --md-default-fg-color--lighter:rgba(33, 37, 41, .45);
+  --md-default-fg-color--lightest:rgba(33, 37, 41, .10);
+  --md-typeset-color:            #212529;
+  --md-typeset-a-color:          #008cba;
+  --md-accent-fg-color:          #0078a0;
+  --md-accent-fg-color--transparent: rgba(0, 140, 186, .10);
+  --md-code-bg-color:            #f5f5f5;
+}
+
+/* ---- DARK ---- */
+[data-md-color-scheme="slate"] {
+  --xmpp-heading:                #95c0d9;
+  --xmpp-rule:                   #435760;
+  --xmpp-table-border:           #5a5a5a;
+  --xmpp-table-head:             #2c2c2c;
+  --xmpp-table-even:             #2b2b2b;
+  --xmpp-quote-bg:               #2e353a;
+  --xmpp-quote-border:           #56707a;
+
+  --md-default-bg-color:         #212529;
+  --md-default-bg-color--light:  #2b3035;
+  --md-default-bg-color--lighter:#343a40;
+  --md-default-bg-color--lightest:#495057;
+  --md-default-fg-color:         #dee2e6;
+  --md-default-fg-color--light:  rgba(222, 226, 230, .70);
+  --md-default-fg-color--lighter:rgba(222, 226, 230, .45);
+  --md-default-fg-color--lightest:rgba(222, 226, 230, .12);
+  --md-typeset-color:            #dee2e6;
+  --md-typeset-a-color:          #27b7e6;
+  --md-accent-fg-color:          #5ccbef;
+  --md-accent-fg-color--transparent: rgba(39, 183, 230, .12);
+  --md-code-bg-color:            #2b3035;
+  --md-code-fg-color:            #dee2e6;
+}
+
+/* ---- TOP BAR AND MENU: Bootstrap's dark bar, as on xmpp.org ---- */
+:root {
+  --md-primary-fg-color:         #212529;
+  --md-primary-fg-color--light:  #343a40;
+  --md-primary-fg-color--dark:   #1a1d20;
+  --md-primary-bg-color:         #ffffff;
+  --md-primary-bg-color--light:  rgba(255, 255, 255, .55);
+  --md-footer-bg-color:          #212529;
+  --md-footer-bg-color--dark:    #1a1d20;
+  --md-footer-fg-color:          #cccccc;
+  --md-footer-fg-color--light:   rgba(255, 255, 255, .55);
+  --md-footer-fg-color--lighter: rgba(255, 255, 255, .35);
+}
+.md-header {
+  background-color: #212529;
+  box-shadow: none;
+}
+.md-header__title {
+  font-family: "Exo 2", sans-serif;
+  font-weight: 700;
+}
+.md-header__button.md-logo img {
+  height: 1.5rem;            /* 30px, xmpp.org's .navbar-logo */
+}
+.md-tabs {
+  background-color: #212529;
+  border-bottom: 1px solid #495057;
+}
+.md-tabs__link {
+  font-family: "Exo 2", sans-serif;
+  font-weight: 700;
+  font-size: .7rem;
+  color: rgba(255, 255, 255, .55);
+  opacity: 1;
+}
+.md-tabs__link:hover,
+.md-tabs__item--active .md-tabs__link {
+  color: #ffffff;
+}
+
+/* ---- SIDEBARS ---- */
+.md-nav {
+  font-family: "Exo 2", sans-serif;
+}
+.md-nav__item--section > .md-nav__link {
+  color: var(--xmpp-heading);
+  font-weight: 700;
+}
+
+/* ---- TEXT ---- */
+html {
+  font-size: 125%;           /* no growth to 137.5% and 150% on wide screens */
+}
+.md-typeset {
+  font-family: "Merriweather", serif;
+  font-size: .7rem;          /* 14px; Material's .8rem is 16px */
+  line-height: 1.6;
+}
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-family: "Exo 2", sans-serif;
+  font-weight: 700;
+  color: var(--xmpp-heading);
+  letter-spacing: 0;
+}
+.md-typeset h1 {
+  padding-bottom: .4rem;
+  border-bottom: 1px solid var(--xmpp-rule);
+}
+.md-typeset strong {
+  font-weight: 700;
+}
+.md-typeset a:hover,
+.md-typeset a:focus {
+  color: var(--md-accent-fg-color);
+}
+
+/* ---- TABLES ---- */
+.md-typeset table:not([class]) {
+  font-size: .65rem;
+  line-height: 1.5;
+  border: 1px solid var(--xmpp-table-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+.md-typeset table:not([class]) th {
+  font-family: "Exo 2", sans-serif;
+  font-weight: 700;
+  background-color: var(--xmpp-table-head);
+  min-width: 0;
+}
+.md-typeset table:not([class]) tbody tr:nth-of-type(even) {
+  background-color: var(--xmpp-table-even);
+}
+
+/* ---- QUOTES ---- */
+.md-typeset blockquote {
+  background: var(--xmpp-quote-bg);
+  border-left: 10px solid var(--xmpp-quote-border);
+  color: var(--md-typeset-color);
+  padding: .5rem .5rem .5rem 1rem;
+}
+
+/* ---- FOOTER ---- */
+.md-footer-meta {
+  font-family: "Exo 2", sans-serif;
+}
+.md-footer-meta a {
+  color: #cccccc;
+}

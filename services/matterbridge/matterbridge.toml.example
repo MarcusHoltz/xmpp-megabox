@@ -1,0 +1,35 @@
+# cp services/matterbridge/matterbridge.toml.example matterbridge.toml (guide: Mirrored room)
+[xmpp.a]
+Server="chat.example.com:5222"
+Jid="mirror@chat.example.com"
+Password=""
+Muc="conference.chat.example.com"
+Nick="mirror"
+RemoteNickFormat="[{PROTOCOL}] <{NICK}> "
+
+[irc.net]
+Server="irc.example.net:6667"
+Nick="mirror"
+RemoteNickFormat="[{PROTOCOL}] <{NICK}> "
+
+[matrix.home]
+Server="https://matrix.example.org"
+Login=""
+Password=""
+RemoteNickFormat="[{PROTOCOL}] <{NICK}> "
+
+[[gateway]]
+name="mirror"
+enable=true
+
+    [[gateway.inout]]
+    account="xmpp.a"
+    channel="mirror"
+
+    [[gateway.inout]]
+    account="irc.net"
+    channel="#mirror"
+
+    [[gateway.inout]]
+    account="matrix.home"
+    channel="#mirror:example.org"

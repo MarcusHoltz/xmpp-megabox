@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1524" viewBox="0 0 800 1524" role="img">
+<title>xmpp-megabox: OMEMO 1 and OMEMO 2, which apps read each other</title>
+<desc>Two people chat encrypted only when their apps share an OMEMO version. Panel 01: what Gajim, Kaidan, Converse.js and Thunderbird OMEMO read and send. Panel 02: a grid of which pairs of these apps chat encrypted. Panel 03: the messages you see when versions do not match. Source: test session December 2026, Gajim issue 12790.</desc>
+<defs>
+</defs>
+<!-- background -->
+<g id="background"><rect x="0" y="0" width="800" height="1524" fill="#F4EFE6"/></g>
+<!-- title block -->
+<g id="title">
+<circle cx="46" cy="46" r="20" fill="none" stroke="#DC241F" stroke-width="7" data-check="ignore"/>
+<rect x="33" y="41" width="26" height="10" fill="#DC241F" rx="2" data-check="ignore"/>
+<text x="82" y="32" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" font-weight="bold" letter-spacing="1"><tspan x="82" dy="0">XMPP-MEGABOX · GUIDE: OMEMO</tspan></text>
+<text x="82" y="66" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="30" fill="#1A1A1A" font-weight="bold"><tspan x="82" dy="0">OMEMO 1 AND OMEMO 2</tspan></text>
+<text x="24" y="106" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#4A4A4A"><tspan x="24" dy="0">Two people chat encrypted only when their apps share a version.</tspan><tspan x="24" dy="20.0">Gajim speaks only 1, Kaidan only 2: they never do.</tspan></text>
+</g>
+<!-- 01 what each app speaks -->
+<g id="speaks">
+<rect x="12" y="140" width="776" height="386" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="170" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" letter-spacing="1"><tspan x="28" dy="0">01 WHAT EACH APP SPEAKS</tspan></text>
+<path d="M28,180 L772,180" fill="none" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="206" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#5F6366" font-weight="bold" letter-spacing="1"><tspan x="28" dy="0">APP</tspan></text>
+<text x="200" y="206" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#5F6366" font-weight="bold" letter-spacing="1"><tspan x="200" dy="0">READS</tspan></text>
+<text x="392" y="206" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#5F6366" font-weight="bold" letter-spacing="1"><tspan x="392" dy="0">SENDS</tspan></text>
+<text x="568" y="206" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#5F6366" font-weight="bold" letter-spacing="1"><tspan x="568" dy="0">GOOD TO KNOW</tspan></text>
+<text x="28" y="255.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Gajim</tspan></text>
+<rect x="200" y="237.0" width="84" height="26" fill="#0098D4" rx="13"/>
+<text x="242.0" y="255.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle"><tspan x="242.0" dy="0">OMEMO 1</tspan></text>
+<rect x="292" y="237.0" width="84" height="26" fill="none" rx="13" stroke="#A0A5A9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="334.0" y="255.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" font-weight="bold" text-anchor="middle"><tspan x="334.0" dy="0">no 2</tspan></text>
+<text x="392" y="255.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#00648C" font-weight="bold"><tspan x="392" dy="0">OMEMO 1</tspan></text>
+<text x="568" y="247.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#5F6366"><tspan x="568" dy="0">Windows, Linux desktop.</tspan><tspan x="568" dy="15.0">Discover Services, no calls.</tspan></text>
+<path d="M28,280 L772,280" fill="none" stroke="#D9D2C5" stroke-width="1"/>
+<text x="28" y="315.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Kaidan</tspan></text>
+<rect x="200" y="297.0" width="84" height="26" fill="none" rx="13" stroke="#A0A5A9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="242.0" y="315.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366" font-weight="bold" text-anchor="middle"><tspan x="242.0" dy="0">no 1</tspan></text>
+<rect x="292" y="297.0" width="84" height="26" fill="#6950A1" rx="13"/>
+<text x="334.0" y="315.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle"><tspan x="334.0" dy="0">OMEMO 2</tspan></text>
+<text x="392" y="315.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#6950A1" font-weight="bold"><tspan x="392" dy="0">OMEMO 2</tspan></text>
+<text x="568" y="307.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#5F6366"><tspan x="568" dy="0">OMEMO 1 messages:</tspan><tspan x="568" dy="15.0">not shown at all.</tspan></text>
+<path d="M28,340 L772,340" fill="none" stroke="#D9D2C5" stroke-width="1"/>
+<text x="28" y="375.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Converse.js</tspan></text>
+<rect x="200" y="357.0" width="84" height="26" fill="#0098D4" rx="13"/>
+<text x="242.0" y="375.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle"><tspan x="242.0" dy="0">OMEMO 1</tspan></text>
+<rect x="292" y="357.0" width="84" height="26" fill="#6950A1" rx="13"/>
+<text x="334.0" y="375.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle"><tspan x="334.0" dy="0">OMEMO 2</tspan></text>
+<text x="392" y="375.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#6950A1" font-weight="bold"><tspan x="392" dy="0">OMEMO 2 by default</tspan></text>
+<text x="568" y="367.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#5F6366"><tspan x="568" dy="0">The web chat, /web.</tspan><tspan x="568" dy="15.0">Typing notifications: OMEMO 2.</tspan></text>
+<path d="M28,400 L772,400" fill="none" stroke="#D9D2C5" stroke-width="1"/>
+<text x="28" y="435.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Thunderbird OMEMO</tspan></text>
+<rect x="200" y="417.0" width="84" height="26" fill="#0098D4" rx="13"/>
+<text x="242.0" y="435.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle"><tspan x="242.0" dy="0">OMEMO 1</tspan></text>
+<rect x="292" y="417.0" width="84" height="26" fill="#6950A1" rx="13"/>
+<text x="334.0" y="435.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle"><tspan x="334.0" dy="0">OMEMO 2</tspan></text>
+<text x="392" y="435.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A" font-weight="bold"><tspan x="392" dy="0">the version it got</tspan></text>
+<text x="568" y="427.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#5F6366"><tspan x="568" dy="0">No setting for it:</tspan><tspan x="568" dy="15.0">the other side writes first.</tspan></text>
+<path d="M28,460 L772,460" fill="none" stroke="#D9D2C5" stroke-width="1"/>
+<text x="28" y="495.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5F6366" font-weight="bold"><tspan x="28" dy="0">(none tested)</tspan></text>
+<rect x="200" y="477.0" width="84" height="26" fill="none" rx="13" stroke="#0098D4" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="242.0" y="495.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#00648C" font-weight="bold" text-anchor="middle"><tspan x="242.0" dy="0">OMEMO 1</tspan></text>
+<rect x="292" y="477.0" width="84" height="26" fill="none" rx="13" stroke="#6950A1" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="334.0" y="495.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#6950A1" font-weight="bold" text-anchor="middle"><tspan x="334.0" dy="0">OMEMO 2</tspan></text>
+<text x="392" y="495.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#00648C" font-weight="bold"><tspan x="392" dy="0">OMEMO 1 by default</tspan></text>
+<text x="568" y="487.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#5F6366"><tspan x="568" dy="0">The fourth kind.</tspan><tspan x="568" dy="15.0">No app found in testing.</tspan></text>
+</g>
+<!-- 02 which pairs work -->
+<g id="pairs">
+<rect x="12" y="542" width="776" height="488" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="572" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" letter-spacing="1"><tspan x="28" dy="0">02 WHICH PAIRS WORK</tspan></text>
+<path d="M28,582 L772,582" fill="none" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="604" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="28" dy="0">Encrypted chat between two people, both directions. Read across or down: the grid is symmetric.</tspan></text>
+<text x="234.0" y="648.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A" font-weight="bold" text-anchor="middle"><tspan x="234.0" dy="0">Gajim</tspan></text>
+<text x="382.0" y="648.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A" font-weight="bold" text-anchor="middle"><tspan x="382.0" dy="0">Kaidan</tspan></text>
+<text x="530.0" y="648.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A" font-weight="bold" text-anchor="middle"><tspan x="530.0" dy="0">Converse.js</tspan></text>
+<text x="678.0" y="631.75" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A" font-weight="bold" text-anchor="middle"><tspan x="678.0" dy="0">Thunderbird</tspan><tspan x="678.0" dy="16.25">OMEMO</tspan></text>
+<text x="28" y="710.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Gajim</tspan></text>
+<text x="28" y="796.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Kaidan</tspan></text>
+<text x="28" y="882.0" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Converse.js</tspan></text>
+<text x="28" y="959.875" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A" font-weight="bold"><tspan x="28" dy="0">Thunderbird</tspan><tspan x="28" dy="16.25">OMEMO</tspan></text>
+<rect x="163" y="665" width="142" height="80" fill="#E3F0E6" rx="8" stroke="#00782A" stroke-width="2"/>
+<text x="234.0" y="697" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#00782A" font-weight="bold" text-anchor="middle"><tspan x="234.0" dy="0">YES</tspan></text>
+<text x="234.0" y="717" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="234.0" dy="0">same version (1)</tspan></text>
+<rect x="311" y="665" width="142" height="80" fill="#F8E1E0" rx="8" stroke="#DC241F" stroke-width="2"/>
+<text x="382.0" y="691" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#A81A16" font-weight="bold" text-anchor="middle"><tspan x="382.0" dy="0">NO</tspan></text>
+<text x="382.0" y="711" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="382.0" dy="0">no shared version,</tspan><tspan x="382.0" dy="15.0">either way</tspan></text>
+<rect x="459" y="665" width="142" height="80" fill="#FBEBD9" rx="8" stroke="#EE7C0E" stroke-width="2"/>
+<text x="530.0" y="691" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#A85400" font-weight="bold" text-anchor="middle"><tspan x="530.0" dy="0">YES, NOISY</tspan></text>
+<text x="530.0" y="711" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="530.0" dy="0">"could not be</tspan><tspan x="530.0" dy="15.0">decrypted" lines</tspan></text>
+<rect x="607" y="665" width="142" height="80" fill="#E3F0E6" rx="8" stroke="#00782A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="678.0" y="697" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#00782A" font-weight="bold" text-anchor="middle"><tspan x="678.0" dy="0">YES *</tspan></text>
+<text x="678.0" y="717" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="678.0" dy="0">Gajim writes first</tspan></text>
+<rect x="163" y="751" width="142" height="80" fill="#F8E1E0" rx="8" stroke="#DC241F" stroke-width="2"/>
+<text x="234.0" y="777" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#A81A16" font-weight="bold" text-anchor="middle"><tspan x="234.0" dy="0">NO</tspan></text>
+<text x="234.0" y="797" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="234.0" dy="0">no shared version,</tspan><tspan x="234.0" dy="15.0">either way</tspan></text>
+<rect x="311" y="751" width="142" height="80" fill="#E3F0E6" rx="8" stroke="#00782A" stroke-width="2"/>
+<text x="382.0" y="783" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#00782A" font-weight="bold" text-anchor="middle"><tspan x="382.0" dy="0">YES</tspan></text>
+<text x="382.0" y="803" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="382.0" dy="0">same version (2)</tspan></text>
+<rect x="459" y="751" width="142" height="80" fill="#E3F0E6" rx="8" stroke="#00782A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="530.0" y="783" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#00782A" font-weight="bold" text-anchor="middle"><tspan x="530.0" dy="0">YES *</tspan></text>
+<text x="530.0" y="803" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="530.0" dy="0">both speak 2</tspan></text>
+<rect x="607" y="751" width="142" height="80" fill="#E3F0E6" rx="8" stroke="#00782A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="678.0" y="783" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#00782A" font-weight="bold" text-anchor="middle"><tspan x="678.0" dy="0">YES *</tspan></text>
+<text x="678.0" y="803" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="678.0" dy="0">Kaidan writes first</tspan></text>
+<rect x="163" y="837" width="142" height="80" fill="#FBEBD9" rx="8" stroke="#EE7C0E" stroke-width="2"/>
+<text x="234.0" y="863" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#A85400" font-weight="bold" text-anchor="middle"><tspan x="234.0" dy="0">YES, NOISY</tspan></text>
+<text x="234.0" y="883" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="234.0" dy="0">"could not be</tspan><tspan x="234.0" dy="15.0">decrypted" lines</tspan></text>
+<rect x="311" y="837" width="142" height="80" fill="#E3F0E6" rx="8" stroke="#00782A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="382.0" y="869" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#00782A" font-weight="bold" text-anchor="middle"><tspan x="382.0" dy="0">YES *</tspan></text>
+<text x="382.0" y="889" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="382.0" dy="0">both speak 2</tspan></text>
+<rect x="459" y="837" width="142" height="80" fill="#E3F0E6" rx="8" stroke="#00782A" stroke-width="2"/>
+<text x="530.0" y="869" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#00782A" font-weight="bold" text-anchor="middle"><tspan x="530.0" dy="0">YES</tspan></text>
+<text x="530.0" y="889" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="530.0" dy="0">same app</tspan></text>
+<rect x="607" y="837" width="142" height="80" fill="#E3F0E6" rx="8" stroke="#00782A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="678.0" y="863" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#00782A" font-weight="bold" text-anchor="middle"><tspan x="678.0" dy="0">YES *</tspan></text>
+<text x="678.0" y="883" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="678.0" dy="0">Converse.js</tspan><tspan x="678.0" dy="15.0">writes first</tspan></text>
+<rect x="163" y="923" width="142" height="80" fill="#E3F0E6" rx="8" stroke="#00782A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="234.0" y="955" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#00782A" font-weight="bold" text-anchor="middle"><tspan x="234.0" dy="0">YES *</tspan></text>
+<text x="234.0" y="975" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="234.0" dy="0">Gajim writes first</tspan></text>
+<rect x="311" y="923" width="142" height="80" fill="#E3F0E6" rx="8" stroke="#00782A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="382.0" y="955" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#00782A" font-weight="bold" text-anchor="middle"><tspan x="382.0" dy="0">YES *</tspan></text>
+<text x="382.0" y="975" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="382.0" dy="0">Kaidan writes first</tspan></text>
+<rect x="459" y="923" width="142" height="80" fill="#E3F0E6" rx="8" stroke="#00782A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="530.0" y="949" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#00782A" font-weight="bold" text-anchor="middle"><tspan x="530.0" dy="0">YES *</tspan></text>
+<text x="530.0" y="969" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="530.0" dy="0">Converse.js</tspan><tspan x="530.0" dy="15.0">writes first</tspan></text>
+<rect x="607" y="923" width="142" height="80" fill="#ECEAE6" rx="8" stroke="#A0A5A9" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="678.0" y="949" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5F6366" font-weight="bold" text-anchor="middle"><tspan x="678.0" dy="0">NOT KNOWN *</tspan></text>
+<text x="678.0" y="969" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1A1A1A" text-anchor="middle"><tspan x="678.0" dy="0">both wait for a</tspan><tspan x="678.0" dy="15.0">first message</tspan></text>
+</g>
+<!-- 03 when versions do not match -->
+<g id="errors">
+<rect x="12" y="1046" width="776" height="270" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1076" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" letter-spacing="1"><tspan x="28" dy="0">03 WHAT YOU SEE WHEN THEY DO NOT MATCH</tspan></text>
+<path d="M28,1086 L772,1086" fill="none" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1120" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A81A16" font-weight="bold"><tspan x="28" dy="0">01</tspan></text>
+<text x="62" y="1120" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="62" dy="0">In the app you write in, when the other person has no device in your version:</tspan></text>
+<rect x="62" y="1130" width="710" height="30" fill="#FFFFFF" rx="4" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="74" y="1150" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#1A1A1A"><tspan x="74" dy="0">No devices found to encrypt this message to. Querying for devices now…</tspan></text>
+<text x="28" y="1190" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A81A16" font-weight="bold"><tspan x="28" dy="0">02</tspan></text>
+<text x="62" y="1190" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="62" dy="0">In Gajim, for an OMEMO 2 message or a Converse.js typing notification:</tspan></text>
+<rect x="62" y="1200" width="710" height="30" fill="#FFFFFF" rx="4" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="74" y="1220" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#1A1A1A"><tspan x="74" dy="0">This message was encrypted with OMEMO2 and could not be decrypted.</tspan></text>
+<text x="28" y="1260" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A81A16" font-weight="bold"><tspan x="28" dy="0">03</tspan></text>
+<text x="62" y="1260" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="62" dy="0">In Kaidan, for an OMEMO 1 message:</tspan></text>
+<rect x="62" y="1270" width="710" height="30" fill="#FFFFFF" rx="4" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="74" y="1290" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#5F6366"><tspan x="74" dy="0">(nothing at all: no error, no placeholder)</tspan></text>
+</g>
+<!-- key -->
+<g id="key">
+<rect x="12" y="1332" width="776" height="130" fill="#FBF8F2" rx="10" stroke="#D9D2C5" stroke-width="1.5"/>
+<text x="28" y="1360" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#1A1A1A" font-weight="bold" letter-spacing="1"><tspan x="28" dy="0">KEY</tspan></text>
+<rect x="28" y="1374" width="34" height="18" fill="#E3F0E6" rx="4" stroke="#00782A" stroke-width="2"/>
+<text x="74" y="1388" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="74" dy="0">YES: encrypted both ways</tspan></text>
+<rect x="412" y="1374" width="34" height="18" fill="#FBEBD9" rx="4" stroke="#EE7C0E" stroke-width="2"/>
+<text x="458" y="1388" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="458" dy="0">YES, NOISY: works, extra lines</tspan></text>
+<rect x="28" y="1402" width="34" height="18" fill="#F8E1E0" rx="4" stroke="#DC241F" stroke-width="2"/>
+<text x="74" y="1416" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="74" dy="0">NO: no shared version</tspan></text>
+<rect x="412" y="1402" width="34" height="18" fill="#ECEAE6" rx="4" stroke="#A0A5A9" stroke-width="2"/>
+<text x="458" y="1416" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="458" dy="0">NOT KNOWN: nothing decides who starts</tspan></text>
+<rect x="28" y="1430" width="34" height="18" fill="#E3F0E6" rx="4" stroke="#00782A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="74" y="1444" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1A1A1A"><tspan x="74" dy="0">*  expected, not tested as a pair</tspan></text>
+</g>
+<!-- footer -->
+<g id="footer">
+<text x="16" y="1484" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#5F6366"><tspan x="16" dy="0">Sources: test session, December 2026 (Gajim, Kaidan, Converse.js, Thunderbird OMEMO);</tspan><tspan x="16" dy="16.25">Gajim issue 12790. Apps change: test your own pairs (guide: "Encryption: OMEMO 1 and OMEMO 2").</tspan></text>
+</g>
+</svg>
